@@ -495,3 +495,8 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .btn-review{display:inline-block;margin-top:6px;border-color:var(--acc);font-weight:800}
 .btn-review:hover{background:var(--acc);color:#111}
 .rv-note{display:block;margin-top:6px;font-size:12px;opacity:.75}
+/* Formularz rezerwacji: krótkie podświetlenie po przewinięciu z kalendarza */
+@keyframes formFlash{0%{box-shadow:inset 0 0 0 3px var(--acc)}100%{box-shadow:inset 0 0 0 3px transparent}}
+.band.flash{animation:formFlash 1.6s ease-out}
+.chg-date{display:none;margin:4px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer}
+@media(max-width:760px){.chg-date{display:inline-block}}

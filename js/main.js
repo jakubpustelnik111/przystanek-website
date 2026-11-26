@@ -161,7 +161,7 @@ function draw(){const cal=$("cal");cal.innerHTML="";
   if(k<todayKey||(isBusy&&!admFree)||isR4)b.disabled=true;if(isBusy){b.classList.add("busy");b.title=VEV[k]||busy.get(k)||"Zajęty"}
   if(isR4){b.classList.add(k>=todayKey?"r4":"r4past");b.title="r4b4n: "+EV[k]}
   if(k===todayKey)b.classList.add("today");if(k===sel)b.classList.add("sel");
-  b.onclick=()=>{sel=k;showSel();draw()};cal.appendChild(b)}}
+  b.onclick=()=>{sel=k;showSel();draw();goToForm()};cal.appendChild(b)}}
 $("prev").onclick=()=>{m--;if(m<0){m=11;y--}draw()};
 $("next").onclick=()=>{m++;if(m>11){m=0;y++}draw()};
 // panel administratora: logowanie przez Supabase Auth; potwierdzanie, opis publiczny, usuwanie
@@ -192,6 +192,12 @@ async function editDesc(r){
  const v=prompt("Opis widoczny na stronie obok daty (zostaw puste, jeśli wydarzenie jest prywatne):",r.public_desc||"");
  if(v===null)return;const t=v.trim().slice(0,200);
  if(await adminCall("id=eq."+r.id,"PATCH",{is_public:!!t,public_desc:t||null}))await loadBusy()}
+// telefon: po wybraniu daty przewiń od razu do formularza (administrator zostaje przy kalendarzu i panelu)
+function goToForm(){if(!window.matchMedia("(max-width:760px)").matches)return;try{if(isAdmin())return}catch(e){}
+ const f=$("form-req");if(!f)return;const box=f.closest(".band");
+ f.scrollIntoView({behavior:"smooth",block:"start"});
+ if(box){box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash")}}
+(function(){const c=$("chg-date");if(c)c.onclick=()=>{const k=$("cal");if(k)k.scrollIntoView({behavior:"smooth",block:"center"})}})();
 function mkBtn(txt,fn){const b=document.createElement("button");b.className="btn";b.textContent=txt;b.style.padding="6px 10px";b.onclick=fn;return b}
 function list(){const l=$("list");l.innerHTML="";
  const adm=isAdmin()&&adminRows;
