@@ -491,3 +491,7 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .vbody h3{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .vdate,.vdesc{overflow-wrap:anywhere}
 .vposter{min-width:0}
+/* Kontakt: przycisk opinii w Google */
+.btn-review{display:inline-block;margin-top:6px;border-color:var(--acc);font-weight:800}
+.btn-review:hover{background:var(--acc);color:#111}
+.rv-note{display:block;margin-top:6px;font-size:12px;opacity:.75}
