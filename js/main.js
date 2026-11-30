@@ -112,9 +112,27 @@ document.getElementById("evm-share").onclick=async()=>{if(!evmCur)return;const b
 // otwarcie wydarzenia z linku (#wydarzenie/RRRR-MM-DD), gdy dane są już wczytane
 function openFromHash(){const m=location.hash.match(/^#wydarzenie\/(\d{4}-\d{2}-\d{2})$/);if(m&&eventByDate(m[1]))openEvent(m[1])}
 addEventListener("hashchange",openFromHash);
+// Pasek "jak w wiadomościach" pod nagłówkiem r4b4n: najbliższe wydarzenie z kalendarza r4b4n
+function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
+ const n=new Date(),today=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+ const ks=Object.keys(EV).filter(k=>k>=today).sort();if(!ks.length){a.hidden=true;return}
+ const tba=s=>/^\s*tba\s*$/i.test(s||"");const k=ks.find(x=>!tba(EV[x]))||ks[0];const r=EVD[k]||{},d=new Date(k+"T12:00:00");
+ const day=["nd","pn","wt","śr","czw","pt","sob"][d.getDay()]+" "+d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0");
+ const items=[];
+ if(tba(EV[k]))items.push("Kolejna impreza r4b4n: "+day,"szczegóły wkrótce");
+ else{items.push(EV[k],k===today?"DZIŚ":day);
+  if(r.doors)items.push("bramki "+r.doors);
+  if(r.time_text&&/\d{1,2}[:.]\d{2}/.test(r.time_text))items.push(r.time_text);
+  if(r.entry)items.push("tax "+r.entry+(/^\s*[\d\/ ]+\s*$/.test(r.entry)?" zł":""));
+  if(r.lineup)items.push(r.lineup.replace(/^\s*stage\s*\d+\s*:\s*/i,"line-up: "));}
+ items.push("szczegóły ↗");
+ t.textContent="";for(let i=0;i<2;i++){const g=document.createElement("span");g.className="tk-g";if(i)g.setAttribute("aria-hidden","true");
+  items.forEach(s=>{const e=document.createElement("span");e.className="tk-i";e.textContent=s;g.append(e)});t.append(g)}
+ const len=items.join(" ").length;t.style.setProperty("--tk-dur",Math.max(14,Math.round(len*0.28))+"s");
+ a.hidden=false;a.onclick=ev=>{ev.preventDefault();try{openEvent(k)}catch(e){}}}
 async function loadEvents(keep){
  if(DB_ON){try{const x=await fetch(SUPABASE_URL+"/rest/v1/r4b4n_events?select=*&order=event_date.asc",{headers:HDR});
-  if(x.ok){const rows=await x.json();EV={};EVID={};EVD={};rows.forEach(r=>{const k=String(r.event_date).slice(0,10);EV[k]=r.title;EVID[k]=r.id;EVD[k]=r})}}catch(e){console.error("r4b4n_events:",e)}}
+  if(x.ok){const rows=await x.json();EV={};EVID={};EVD={};rows.forEach(r=>{const k=String(r.event_date).slice(0,10);EV[k]=r.title;EVID[k]=r.id;EVD[k]=r})}try{drawTicker()}catch(e){}}catch(e){console.error("r4b4n_events:",e)}}
  if(!keep||!EV[picked])pickFirst();
  drawE();
  // wydarzenia r4b4n blokują też kalendarz rezerwacji
