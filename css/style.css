@@ -517,3 +517,11 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 @media(prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-g[aria-hidden]{display:none}.tk-win{overflow-x:auto}.tk-lab::before{animation:none}}
 @media(max-width:600px){.ticker{font-size:12px}.tk-lab{padding:10px;font-size:10px}.tk-i{padding:10px 0}}
 .tk-rep{display:none}
+/* pasek r4b4n: większy */
+.ticker{font-size:18px}
+.tk-lab{padding:16px 18px;font-size:13px}
+.tk-lab::before{width:10px;height:10px}
+.tk-i{padding:16px 0}
+.tk-i::after{margin:0 22px}
+@media(max-width:600px){.ticker{font-size:15px}.tk-lab{padding:13px 12px;font-size:11px}.tk-i{padding:13px 0}.tk-i::after{margin:0 16px}}
+@media(max-width:600px){.tk-long{display:none}}

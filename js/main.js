@@ -117,7 +117,7 @@ function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
  const n=new Date(),today=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
  const ks=Object.keys(EV).filter(k=>k>=today).sort();if(!ks.length){a.hidden=true;return}
  const tba=s=>/^\s*tba\s*$/i.test(s||"");const k=ks.find(x=>!tba(EV[x]))||ks[0];const r=EVD[k]||{},d=new Date(k+"T12:00:00");
- const day=["nd","pn","wt","śr","czw","pt","sob"][d.getDay()]+" "+d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0");
+ const day=d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0");
  const items=[];
  if(tba(EV[k]))items.push("Kolejna impreza r4b4n: "+day,"szczegóły wkrótce");
  else{items.push(EV[k],k===today?"DZIŚ":day);
