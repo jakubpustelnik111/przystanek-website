@@ -120,7 +120,7 @@ function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
  const day=["nd","pn","wt","śr","czw","pt","sob"][d.getDay()]+" "+d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0");
  const items=[];
  if(tba(EV[k]))items.push("Kolejna impreza r4b4n: "+day,"szczegóły wkrótce");
- else{items.push(EV[k]);
+ else{items.push(EV[k],k===today?"DZIŚ":day);
   // same ksywy: bez "Stage 1:", "line-up:", rozdzielone przecinkami, ukośnikami, "|" lub nowymi liniami
   String(r.lineup||"").replace(/\b(stage|scena)\s*\d+\s*:/gi,",").replace(/line-?up\s*:/gi,",")
    .split(/[,|\/\n;]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>items.push(s))}
