@@ -516,3 +516,4 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 @keyframes tkPulse{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-g[aria-hidden]{display:none}.tk-win{overflow-x:auto}.tk-lab::before{animation:none}}
 @media(max-width:600px){.ticker{font-size:12px}.tk-lab{padding:10px;font-size:10px}.tk-i{padding:10px 0}}
+.tk-rep{display:none}
