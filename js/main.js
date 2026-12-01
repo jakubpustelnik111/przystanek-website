@@ -51,15 +51,18 @@ document.getElementById("enext").onclick=()=>{em++;if(em>11){em=0;ey++}drawE()};
 // okno wydarzenia (pop-up) – wydarzenia r4b4n i wydarzenia sali; link bezpośredni: #wydarzenie/RRRR-MM-DD
 const evm=document.getElementById("evm");let evmBack=null,evmCur=null;
 const VENUE_ADDR="Przystanek Duży Pokój, Rondo Kaponiera, 60-829 Poznań";
-function eventByDate(k){
+function eventByDate(k,id){
+ if(id){const v=(typeof VROWS!=="undefined"?VROWS:[]).find(x=>String(x.id)===String(id));if(v)return {...v,event_date:String(v.event_date).slice(0,10),_src:"sala"}}
  if(EV[k])return {...(EVD[k]||{}),event_date:k,title:EV[k],_src:"r4"};
  const v=(typeof VROWS!=="undefined"?VROWS:[]).find(x=>String(x.event_date).slice(0,10)===k);
  return v?{...v,event_date:k,_src:"sala"}:null}
-function eventUrl(k){return location.origin+location.pathname+"#wydarzenie/"+k}
+function evKey(k,r){return k+(r&&r._src==="sala"&&r.id&&salaCount(k)>1?"/"+r.id:"")}
+function salaCount(k){return (typeof VROWS!=="undefined"?VROWS:[]).filter(x=>String(x.event_date).slice(0,10)===k).length}
+function eventUrl(k,r){return location.origin+location.pathname+"#wydarzenie/"+evKey(k,r||evmCur)}
 // opis wydarzenia: adresy https:// stają się klikalnymi linkami (tekst wstawiany bezpiecznie, bez HTML)
 function linkify(el,txt){el.textContent="";String(txt).split(/(https?:\/\/[^\s]+)/g).forEach((s,i)=>{
  if(i%2){const a=document.createElement("a");a.href=s;a.target="_blank";a.rel="noopener";a.textContent=s.replace(/^https?:\/\/(www\.)?/,"");el.append(a)}else if(s)el.append(s)})}
-function openEvent(k){const r=eventByDate(k);if(!r)return;evmCur=r;
+function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  const dt=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
  document.getElementById("evm-date").textContent=(r._src==="r4"?"r4b4n · ":"")+DNE[dt.getDay()]+", "+fmt(k);
  document.getElementById("evm-title").textContent=r.title;
@@ -77,7 +80,7 @@ function openEvent(k){const r=eventByDate(k);if(!r)return;evmCur=r;
  if(link){post.href=link;post.textContent=r._src==="r4"?"Zobacz post na Instagramie ↗":"Wydarzenie na Facebooku ↗";post.hidden=false}else post.hidden=true;
  ig.hidden=r._src!=="r4"||!!r.post_url;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
  document.getElementById("evm-share").textContent="Udostępnij ↗";
- if(location.hash!=="#wydarzenie/"+k)history.replaceState(null,"","#wydarzenie/"+k);
+ const hk="#wydarzenie/"+evKey(k,r);if(location.hash!==hk)history.replaceState(null,"",hk);
  if(evm.hidden){evmBack=document.activeElement;evm.hidden=false;document.body.classList.add("modal-on");document.getElementById("evm-x").focus()}}
 function closeEvent(){evm.hidden=true;evmCur=null;document.body.classList.remove("modal-on");
  if(location.hash.startsWith("#wydarzenie/"))history.replaceState(null,"",location.pathname+location.search+(document.getElementById("v-r4b4n").classList.contains("on")?"#r4b4n":"#start"));
@@ -110,7 +113,7 @@ document.getElementById("evm-share").onclick=async()=>{if(!evmCur)return;const b
   await navigator.clipboard.writeText(url);b.textContent="Link skopiowany ✓"}
  catch(e){if(e&&e.name==="AbortError")return;prompt("Skopiuj link do wydarzenia:",url)}};
 // otwarcie wydarzenia z linku (#wydarzenie/RRRR-MM-DD), gdy dane są już wczytane
-function openFromHash(){const m=location.hash.match(/^#wydarzenie\/(\d{4}-\d{2}-\d{2})$/);if(m&&eventByDate(m[1]))openEvent(m[1])}
+function openFromHash(){const m=location.hash.match(/^#wydarzenie\/(\d{4}-\d{2}-\d{2})(?:\/(\d+))?$/);if(m&&eventByDate(m[1],m[2]))openEvent(m[1],m[2])}
 addEventListener("hashchange",openFromHash);
 // Pasek "jak w wiadomościach" pod nagłówkiem r4b4n: najbliższe wydarzenie z kalendarza r4b4n
 function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
@@ -431,8 +434,8 @@ function drawV(){
   if(r.description){const t=document.createElement("p");t.className="vdesc";t.textContent=r.description;body.append(t)}
   if(r._r4){const t=document.createElement("p");t.className="vtag";t.textContent="r4b4n";body.insertBefore(t,body.firstChild)}
   const lk=document.createElement("p");lk.className="vlinks";
-  const a=document.createElement("button");a.type="button";a.className="btn";a.textContent="Szczegóły ↗";a.onclick=()=>openEvent(k);lk.append(a);
-  ph.classList.add("click");ph.onclick=()=>openEvent(k);
+  const a=document.createElement("button");a.type="button";a.className="btn";a.textContent="Szczegóły ↗";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
+  ph.classList.add("click");ph.onclick=()=>openEvent(k,vid);
   body.append(lk);
   if(r.fb_url){const f=document.createElement("a");f.className="btn";f.href=r.fb_url;f.target="_blank";f.rel="noopener";f.textContent="Facebook ↗";lk.append(f)}
   if(isAdm&&!r._r4){const act=document.createElement("p");act.className="vadm";
