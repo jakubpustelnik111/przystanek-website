@@ -3,3 +3,8 @@ Thumbs.db
 
 # notatki projektu trzymane lokalnie (folder na Pulpicie)
 docs/
+
+# raporty strażnika (zrzuty ekranu z testów)
+raport/
+node_modules/
+package*.json

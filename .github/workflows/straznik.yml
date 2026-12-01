@@ -1,0 +1,43 @@
+name: Strażnik strony
+
+on:
+  push:            # każda wypchnięta zmiana: test kopii z repozytorium, zanim zobaczą ją goście
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"   # codziennie ok. 7:17 (czasu polskiego zimą): test strony na żywo
+  workflow_dispatch: # ręczne uruchomienie z zakładki Actions
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Składnia JavaScript
+        run: node --check js/main.js
+      - name: Instalacja przeglądarki testowej
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Test kopii z repozytorium (przy zmianach)
+        if: github.event_name != 'schedule'
+        run: |
+          python3 -m http.server 8767 >/dev/null 2>&1 &
+          sleep 2
+          node tests/straznik.mjs
+      - name: Test strony na żywo (codziennie)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          BASE_URL: https://przystanekduzypokoj.pl/
+        run: node tests/straznik.mjs
+      - name: Zrzuty ekranu i raport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raport
+          path: raport/
+          retention-days: 14
