@@ -1,6 +1,6 @@
 // zakładki strony (adres #nazwa); "prywatnosc" nie ma pozycji w menu, link jest w stopce i pod formularzem
 const V=["start","rezerwacje","r4b4n","prywatnosc"];
-function show(){let h=(location.hash||"#start").slice(1);if(h==="admin"){h="rezerwacje";setTimeout(()=>{try{openAdminLogin()}catch(e){}},300)}if(h.startsWith("wydarzenie/")){if(!document.querySelector("section.view.on"))h="start";else return}if(!V.includes(h))h="start";setTimeout(()=>trackView(h),0);
+function show(){let h=(location.hash||"#start").slice(1);if(h==="admin"){h="rezerwacje";try{if(barHidden)setTimeout(()=>setBarHidden(false),0)}catch(e){}setTimeout(()=>{try{openAdminLogin()}catch(e){}},300)}if(h.startsWith("wydarzenie/")){if(!document.querySelector("section.view.on"))h="start";else return}if(!V.includes(h))h="start";setTimeout(()=>trackView(h),0);
  V.forEach(v=>{document.getElementById("v-"+v).classList.toggle("on",v===h)});
  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));document.body.classList.toggle("g",h==="r4b4n");window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
@@ -511,17 +511,24 @@ loadVenue();
 
 // ===== Podgląd jako gość =====
 // Zalogowany administrator może ukryć wszystkie elementy panelu i zobaczyć stronę tak jak odwiedzający (bez wylogowania).
-let guestPreview=false;try{guestPreview=sessionStorage.getItem("pdp_preview")==="1"}catch(e){}
+let guestPreview=false,barHidden=false;try{guestPreview=sessionStorage.getItem("pdp_preview")==="1";barHidden=sessionStorage.getItem("pdp_barhide")==="1"}catch(e){}
 function isAdmin(){try{return !!adminTok&&!guestPreview}catch(e){return false}}
 const abar=document.createElement("div");abar.className="abar";abar.hidden=true;
-abar.innerHTML='<span class="abar-t"></span><button type="button" class="btn abar-tog"></button>';
+abar.innerHTML='<span class="abar-t"></span><button type="button" class="btn abar-tog"></button><button type="button" class="btn abar-hide" title="Ukrywa pasek i panel – strona wygląda jak dla gościa. Przywrócenie: wejdź na #admin albo naciśnij Alt+A">Ukryj (nagrywanie)</button>';
 document.body.appendChild(abar);
 function updAdminBar(){let on=false;try{on=!!adminTok}catch(e){}
- abar.hidden=!on;document.body.classList.toggle("preview",on&&guestPreview);
+ abar.hidden=!on||barHidden;document.body.classList.toggle("preview",on&&guestPreview);
  abar.querySelector(".abar-t").textContent=guestPreview?"Podgląd jako gość":"Tryb administratora";
  abar.querySelector(".abar-tog").textContent=guestPreview?"Wróć do panelu":"Podgląd jako gość"}
 abar.querySelector(".abar-tog").onclick=()=>{guestPreview=!guestPreview;try{sessionStorage.setItem("pdp_preview",guestPreview?"1":"0")}catch(e){}
  list();drawE();drawV()};
+// Ukrycie paska administratora na czas nagrywania (strona wygląda jak dla gościa)
+function setBarHidden(v){barHidden=v;try{sessionStorage.setItem("pdp_barhide",v?"1":"0")}catch(e){}
+ if(v&&!guestPreview){guestPreview=true;try{sessionStorage.setItem("pdp_preview","1")}catch(e){}}
+ if(!v&&guestPreview){guestPreview=false;try{sessionStorage.setItem("pdp_preview","0")}catch(e){}}
+ updAdminBar();try{list();drawE();drawV()}catch(e){}}
+abar.querySelector(".abar-hide").onclick=()=>setBarHidden(true);
+addEventListener("keydown",e=>{if(e.altKey&&(e.key==="a"||e.key==="A"||e.code==="KeyA")&&barHidden){e.preventDefault();setBarHidden(false)}});
 updAdminBar();
 
 // ===== Strona główna: ściana zdjęć z podglądem na pełnym ekranie =====
