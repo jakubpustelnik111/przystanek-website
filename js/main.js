@@ -78,7 +78,8 @@ function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  const post=document.getElementById("evm-post"),ig=document.getElementById("evm-ig");
  const link=r._src==="r4"?r.post_url:r.fb_url;
  if(link){post.href=link;post.textContent=r._src==="r4"?"Zobacz post na Instagramie ↗":"Wydarzenie na Facebooku ↗";post.hidden=false}else post.hidden=true;
- ig.hidden=r._src!=="r4"||!!r.post_url;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
+ ig.hidden=r._src!=="r4"||!!r.post_url;
+ const fbb=document.getElementById("evm-fb");if(r._src==="r4"&&r.fb_url){fbb.href=r.fb_url;fbb.hidden=false}else fbb.hidden=true;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
  document.getElementById("evm-share").textContent="Udostępnij ↗";
  const hk="#wydarzenie/"+evKey(k,r);if(location.hash!==hk)history.replaceState(null,"",hk);
  if(evm.hidden){evmBack=document.activeElement;evm.hidden=false;document.body.classList.add("modal-on");document.getElementById("evm-x").focus()}}
@@ -333,7 +334,7 @@ showSel();draw();
 loadBusy();
 // r4b4n: dodawanie, edycja i usuwanie wydarzeń przez administratora (z plakatem w Supabase Storage)
 let editId=null;
-const EF={date:"edate",title:"etitle",doors:"edoors",time_text:"etime",lineup:"elineup",entry:"eentry",description:"edesc",post_url:"epost"};
+const EF={date:"edate",title:"etitle",doors:"edoors",time_text:"etime",lineup:"elineup",entry:"eentry",description:"edesc",post_url:"epost",fb_url:"efb"};
 function resetEventForm(){editId=null;Object.values(EF).forEach(i=>document.getElementById(i).value="");document.getElementById("eposter").value="";
  document.getElementById("eadd").textContent="Dodaj ↗";document.getElementById("ecancel").hidden=true;document.getElementById("eform-h").textContent="Dodaj wydarzenie (panel administratora)"}
 document.getElementById("eedit").onclick=()=>{const r=EVD[picked];if(!r)return;editId=r.id;
@@ -356,7 +357,8 @@ document.getElementById("eadd").onclick=async()=>{
  const d=v("edate"),t=v("etitle");
  if(!d||!t){m.textContent="Podaj datę i nazwę wydarzenia.";return}
  const post=v("epost");if(post&&!/^https?:\/\//.test(post)){m.textContent="Link do posta musi zaczynać się od https://";return}
- const body={event_date:d,title:t,doors:v("edoors")||null,time_text:v("etime")||null,lineup:v("elineup")||null,entry:v("eentry")||null,description:v("edesc")||null,post_url:post||null};
+ const fbu=v("efb");if(fbu&&!/^https?:\/\//.test(fbu)){m.textContent="Link do Facebooka musi zaczynać się od https://";return}
+ const body={event_date:d,title:t,doors:v("edoors")||null,time_text:v("etime")||null,lineup:v("elineup")||null,entry:v("eentry")||null,description:v("edesc")||null,post_url:post||null,fb_url:fbu||null};
  btn.disabled=true;m.textContent="Zapisywanie…";
  try{const f=document.getElementById("eposter").files[0];if(f){m.textContent="Wysyłanie plakatu…";body.poster_url=await uploadPoster(f,d)}
   const x=await fetch(SUPABASE_URL+"/rest/v1/r4b4n_events"+(editId?"?id=eq."+editId:""),{method:editId?"PATCH":"POST",headers:{...AH(),"Prefer":"return=minimal"},body:JSON.stringify(body)});
