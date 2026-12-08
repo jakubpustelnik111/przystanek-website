@@ -24,7 +24,14 @@ const URZADZENIA = [
 const IGNORUJ = [/favicon/i, /ERR_BLOCKED_BY_CLIENT/i, /googletagmanager/i];
 
 const problemy = [];
-const zglos = (gdzie, co) => { problemy.push(`- **${gdzie}**: ${co}`); console.log(`✗ ${gdzie}: ${co}`); };
+const zglos = (gdzie, co) => {
+  const wpis = `- **${gdzie}**: ${co}`;
+  if (problemy.includes(wpis)) return;
+  problemy.push(wpis);
+  console.log(`✗ ${gdzie}: ${co}`);
+  // adnotacja widoczna na stronie uruchomienia w GitHub Actions także bez logowania
+  if (process.env.GITHUB_ACTIONS) console.log(`::error title=Strażnik: ${gdzie}::${String(co).replace(/\r?\n/g, " ").slice(0, 400)}`);
+};
 
 const browser = await chromium.launch();
 for (const u of URZADZENIA) {
@@ -32,7 +39,8 @@ for (const u of URZADZENIA) {
     const gdzie = `${u.nazwa} · #${w.hash}`;
     const ctx = await browser.newContext({ viewport: u.viewport, isMobile: !!u.isMobile, hasTouch: !!u.hasTouch });
     const page = await ctx.newPage();
-    // test nie nabija licznika odwiedzin
+    // test nie nabija licznika odwiedzin: strona uzna, że każda zakładka była już liczona w tej sesji
+    await ctx.addInitScript(() => { for (const v of ["start", "rezerwacje", "r4b4n", "prywatnosc", "inne"]) sessionStorage.setItem("pdp_seen_" + v, "1"); });
     await page.route(/rpc\/track_visit/, r => r.fulfill({ status: 204, body: "" }));
     page.on("pageerror", e => zglos(gdzie, `błąd JavaScript: ${e.message}`));
     page.on("console", m => { if (m.type() === "error" && !IGNORUJ.some(x => x.test(m.text()))) zglos(gdzie, `błąd w konsoli: ${m.text().slice(0, 300)}`); });

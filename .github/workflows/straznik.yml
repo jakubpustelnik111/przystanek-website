@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Składnia JavaScript
         run: node --check js/main.js
       - name: Instalacja przeglądarki testowej
@@ -29,8 +29,8 @@ jobs:
           python3 -m http.server 8767 >/dev/null 2>&1 &
           sleep 2
           node tests/straznik.mjs
-      - name: Test strony na żywo (codziennie)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Test strony na żywo (codziennie; przy zmianach tylko informacyjnie)
+        continue-on-error: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         env:
           BASE_URL: https://przystanekduzypokoj.pl/
         run: node tests/straznik.mjs
