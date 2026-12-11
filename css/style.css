@@ -525,3 +525,7 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .tk-i::after{margin:0 22px}
 @media(max-width:600px){.ticker{font-size:15px}.tk-lab{padding:13px 12px;font-size:11px}.tk-i{padding:13px 0}.tk-i::after{margin:0 16px}}
 @media(max-width:600px){.tk-long{display:none}}
+
+/* podtytuł pod hasłem (SEO + test 5 sekund) */
+.h-sub{position:relative;margin:10px 0 0;font-size:15px;line-height:1.45;max-width:640px}
+.h-sub a{color:inherit;font-weight:600;margin-left:4px}

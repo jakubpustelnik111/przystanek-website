@@ -15,6 +15,7 @@ const WIDOKI = [
   { hash: "rezerwacje", wymagane: ["#cal button", "#send", "#f-mail"] },
   { hash: "r4b4n", wymagane: ["#ecal .plain, #ecal button", "#v-r4b4n .gal .slide"] },
   { hash: "prywatnosc", wymagane: ["#v-prywatnosc h1, #v-prywatnosc h2"] },
+  { sciezka: "wynajem-sali/", nazwa: "wynajem-sali", wymagane: ["h1", ".faq details", "a[href='/#rezerwacje']"] },
 ];
 const URZADZENIA = [
   { nazwa: "komputer", viewport: { width: 1366, height: 900 } },
@@ -36,7 +37,7 @@ const zglos = (gdzie, co) => {
 const browser = await chromium.launch();
 for (const u of URZADZENIA) {
   for (const w of WIDOKI) {
-    const gdzie = `${u.nazwa} · #${w.hash}`;
+    const gdzie = `${u.nazwa} · ${w.sciezka ? "/" + w.sciezka : "#" + w.hash}`;
     const ctx = await browser.newContext({ viewport: u.viewport, isMobile: !!u.isMobile, hasTouch: !!u.hasTouch });
     const page = await ctx.newPage();
     // test nie nabija licznika odwiedzin: strona uzna, że każda zakładka była już liczona w tej sesji
@@ -50,7 +51,7 @@ for (const u of URZADZENIA) {
       if (r.status() >= 400 && !IGNORUJ.some(x => x.test(url))) zglos(gdzie, `HTTP ${r.status()}: ${url}`);
     });
     try {
-      await page.goto(BASE + "#" + w.hash, { waitUntil: "networkidle", timeout: 45000 });
+      await page.goto(w.sciezka ? BASE + w.sciezka : BASE + "#" + w.hash, { waitUntil: "networkidle", timeout: 45000 });
       await page.waitForTimeout(1500);
       for (const sel of w.wymagane) {
         const n = await page.locator(sel).count();
@@ -65,7 +66,7 @@ for (const u of URZADZENIA) {
     } catch (e) {
       zglos(gdzie, `strona nie załadowała się: ${e.message.split("\n")[0]}`);
     }
-    await page.screenshot({ path: `${OUT}/${u.nazwa}-${w.hash}.png`, fullPage: false });
+    await page.screenshot({ path: `${OUT}/${u.nazwa}-${w.nazwa || w.hash}.png`, fullPage: false });
     await ctx.close();
   }
 }
