@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Składnia JavaScript
         run: node --check js/main.js
+      - name: Kopie zakładek aktualne (rezerwacje/, r4b4n/, prywatnosc/)
+        run: python3 tools/zakladki.py --sprawdz
       - name: Instalacja przeglądarki testowej
         run: |
           npm init -y >/dev/null

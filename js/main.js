@@ -1,9 +1,23 @@
-// zakładki strony (adres #nazwa); "prywatnosc" nie ma pozycji w menu, link jest w stopce i pod formularzem
+// zakładki strony mają własne adresy (/rezerwacje/, /r4b4n/, /prywatnosc/), żeby Google widział je jako osobne strony.
+// Kopie index.html pod tymi adresami robi tools/zakladki.py. Stare linki #rezerwacje itd. przekierowujemy na nowe adresy.
+// "prywatnosc" nie ma pozycji w menu, link jest w stopce i pod formularzem
 const V=["start","rezerwacje","r4b4n","prywatnosc"];
-function show(){let h=(location.hash||"#start").slice(1);if(h==="admin"){h="rezerwacje";try{if(barHidden)setTimeout(()=>setBarHidden(false),0)}catch(e){}setTimeout(()=>{try{openAdminLogin()}catch(e){}},300)}if(h.startsWith("wydarzenie/")){if(!document.querySelector("section.view.on"))h="start";else return}if(!V.includes(h))h="start";setTimeout(()=>trackView(h),0);
+const PATH={start:"/",rezerwacje:"/rezerwacje/",r4b4n:"/r4b4n/",prywatnosc:"/prywatnosc/"};
+const TITLE={start:"Przystanek Duży Pokój – sala na imprezy w centrum Poznania (Rondo Kaponiera)",rezerwacje:"Wynajem sali na imprezę w Poznaniu – rezerwacja online | Przystanek Duży Pokój",r4b4n:"r4b4n – kolektyw DJ-ski z Poznania, cykl 2FACES | Przystanek Duży Pokój",prywatnosc:"Polityka prywatności | Przystanek Duży Pokój"};
+function viewFromPath(){const p=location.pathname.replace(/index\.html$/,"");return V.find(v=>PATH[v]===p)||"start"}
+let curView=null;
+function show(){let h=viewFromPath();const hs=location.hash.slice(1);
+ if(V.includes(hs)){history.replaceState(null,"",PATH[hs]+location.search);h=hs}
+ else if(hs==="admin"){h="rezerwacje";history.replaceState(null,"",PATH.rezerwacje+location.search);try{if(barHidden)setTimeout(()=>setBarHidden(false),0)}catch(e){}setTimeout(()=>{try{openAdminLogin()}catch(e){}},300)}
+ else if(hs&&curView&&h===curView)return; // #wydarzenie/… albo kotwica w obrębie strony: zostajemy w zakładce
+ const changed=h!==curView;curView=h;if(changed)setTimeout(()=>trackView(h),0);
  V.forEach(v=>{document.getElementById("v-"+v).classList.toggle("on",v===h)});
- document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));document.body.classList.toggle("g",h==="r4b4n");window.scrollTo(0,0)}
-addEventListener("hashchange",show);show();
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));document.body.classList.toggle("g",h==="r4b4n");document.title=TITLE[h];if(changed)window.scrollTo(0,0)}
+// przejścia między zakładkami bez przeładowania strony
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==="_blank")return;
+ let u;try{u=new URL(a.href)}catch(x){return}if(u.origin!==location.origin||u.hash)return;const v=V.find(x=>PATH[x]===u.pathname);if(!v)return;
+ e.preventDefault();if(location.pathname!==u.pathname||location.hash)history.pushState(null,"",u.pathname);show()});
+addEventListener("popstate",show);addEventListener("hashchange",show);show();
 // galeria
 function initGallery(root){
  const tr=root.querySelector(".track"),sl=[...tr.children],dots=root.querySelector(".dots");
@@ -84,7 +98,7 @@ function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  const hk="#wydarzenie/"+evKey(k,r);if(location.hash!==hk)history.replaceState(null,"",hk);
  if(evm.hidden){evmBack=document.activeElement;evm.hidden=false;document.body.classList.add("modal-on");document.getElementById("evm-x").focus()}}
 function closeEvent(){evm.hidden=true;evmCur=null;document.body.classList.remove("modal-on");
- if(location.hash.startsWith("#wydarzenie/"))history.replaceState(null,"",location.pathname+location.search+(document.getElementById("v-r4b4n").classList.contains("on")?"#r4b4n":"#start"));
+ if(location.hash.startsWith("#wydarzenie/"))history.replaceState(null,"",location.pathname+location.search);
  if(evmBack&&evmBack.focus)evmBack.focus()}
 document.getElementById("evm-x").onclick=closeEvent;
 evm.addEventListener("click",e=>{if(e.target===evm)closeEvent()});

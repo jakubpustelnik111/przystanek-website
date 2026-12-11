@@ -11,11 +11,13 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // Co musi być widoczne w każdej zakładce
 const WIDOKI = [
-  { hash: "start", wymagane: ["#wall .wtile", "#start-wydarzenia", "#kontakt", "nav a"] },
-  { hash: "rezerwacje", wymagane: ["#cal button", "#send", "#f-mail"] },
-  { hash: "r4b4n", wymagane: ["#ecal .plain, #ecal button", "#v-r4b4n .gal .slide"] },
-  { hash: "prywatnosc", wymagane: ["#v-prywatnosc h1, #v-prywatnosc h2"] },
-  { sciezka: "wynajem-sali/", nazwa: "wynajem-sali", wymagane: ["h1", ".faq details", "a[href='/#rezerwacje']"] },
+  { sciezka: "", nazwa: "start", wymagane: ["#v-start.on #wall .wtile", "#start-wydarzenia", "#kontakt", "nav a"] },
+  { sciezka: "rezerwacje/", nazwa: "rezerwacje", wymagane: ["#v-rezerwacje.on #cal button", "#send", "#f-mail", "#v-rezerwacje .faq details"], tytul: /Wynajem sali/ },
+  { sciezka: "r4b4n/", nazwa: "r4b4n", wymagane: ["#v-r4b4n.on #ecal .plain, #v-r4b4n.on #ecal button", "#v-r4b4n .gal .slide"], tytul: /r4b4n/ },
+  { sciezka: "prywatnosc/", nazwa: "prywatnosc", wymagane: ["#v-prywatnosc.on h1"] },
+  // stare linki z # (np. w bio Instagrama) mają przenosić na nowe adresy
+  { sciezka: "#rezerwacje", nazwa: "stary-link-rezerwacje", wymagane: ["#v-rezerwacje.on #cal button"], adres: /\/rezerwacje\/$/ },
+  { sciezka: "wynajem-sali/", nazwa: "stary-link-wynajem", wymagane: ["#v-rezerwacje.on #cal button"], adres: /\/rezerwacje\/$/ },
 ];
 const URZADZENIA = [
   { nazwa: "komputer", viewport: { width: 1366, height: 900 } },
@@ -37,7 +39,7 @@ const zglos = (gdzie, co) => {
 const browser = await chromium.launch();
 for (const u of URZADZENIA) {
   for (const w of WIDOKI) {
-    const gdzie = `${u.nazwa} · ${w.sciezka ? "/" + w.sciezka : "#" + w.hash}`;
+    const gdzie = `${u.nazwa} · /${w.sciezka}`;
     const ctx = await browser.newContext({ viewport: u.viewport, isMobile: !!u.isMobile, hasTouch: !!u.hasTouch });
     const page = await ctx.newPage();
     // test nie nabija licznika odwiedzin: strona uzna, że każda zakładka była już liczona w tej sesji
@@ -51,12 +53,14 @@ for (const u of URZADZENIA) {
       if (r.status() >= 400 && !IGNORUJ.some(x => x.test(url))) zglos(gdzie, `HTTP ${r.status()}: ${url}`);
     });
     try {
-      await page.goto(w.sciezka ? BASE + w.sciezka : BASE + "#" + w.hash, { waitUntil: "networkidle", timeout: 45000 });
+      await page.goto(BASE + w.sciezka, { waitUntil: "networkidle", timeout: 45000 });
       await page.waitForTimeout(1500);
       for (const sel of w.wymagane) {
         const n = await page.locator(sel).count();
         if (!n) zglos(gdzie, `brak elementu na stronie: \`${sel}\``);
       }
+      if (w.tytul && !w.tytul.test(await page.title())) zglos(gdzie, `zły tytuł strony: ${await page.title()}`);
+      if (w.adres && !w.adres.test(page.url())) zglos(gdzie, `stary link nie przeniósł na nowy adres (jest: ${page.url()})`);
       // zdjęcia, które się nie wyświetliły (zepsuty plik lub zła ścieżka)
       const zepsute = await page.$$eval("img", imgs => imgs.filter(i => i.complete && i.naturalWidth === 0 && i.getAttribute("src")).map(i => i.getAttribute("src")));
       zepsute.forEach(s => zglos(gdzie, `zdjęcie się nie wyświetla: ${s}`));
@@ -66,7 +70,7 @@ for (const u of URZADZENIA) {
     } catch (e) {
       zglos(gdzie, `strona nie załadowała się: ${e.message.split("\n")[0]}`);
     }
-    await page.screenshot({ path: `${OUT}/${u.nazwa}-${w.nazwa || w.hash}.png`, fullPage: false });
+    await page.screenshot({ path: `${OUT}/${u.nazwa}-${w.nazwa}.png`, fullPage: false });
     await ctx.close();
   }
 }
