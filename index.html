@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=63"><link rel="canonical" href="https://przystanekduzypokoj.pl/">
+<link rel="stylesheet" href="/css/style.css?v=64"><link rel="canonical" href="https://przystanekduzypokoj.pl/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["NightClub","EventVenue"],"@id":"https://przystanekduzypokoj.pl/#sala","name":"Przystanek Duży Pokój",
 "description":"Sala na imprezy i klub w centrum Poznania, pod rondem Kaponiera: wynajem sali 116 m² na urodziny, imprezy prywatne, koncerty, DJ sety i turnieje darta. Bez limitu godzin, własny alkohol.",
@@ -144,11 +144,14 @@
    <label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email" maxlength="200">
    <label for="f-phone">Numer telefonu</label><input id="f-phone" type="tel" autocomplete="tel" maxlength="30">
    <label for="f-note">Szczegóły rezerwacji</label><textarea id="f-note" rows="4" maxlength="1000" placeholder="Godziny, liczba osób, sprzęt, rodzaj wydarzenia…"></textarea>
-   <label class="chk"><input type="checkbox" id="f-open"> Wydarzenie otwarte (opis pojawi się na stronie obok daty)</label>
+   <p class="opt-h">Opcje rezerwacji</p>
+   <label class="opt opt-wide"><input type="checkbox" id="f-open"><span class="opt-t"><b>Wydarzenie otwarte</b><small>opis pojawi się na stronie obok daty</small></span></label>
    <div id="f-pub-wrap" hidden><label for="f-pub">Opis wydarzenia widoczny na stronie</label><textarea id="f-pub" rows="2" maxlength="200" placeholder="np. Techno night – wstęp wolny"></textarea></div>
-   <label class="chk"><input type="checkbox" id="f-cat" aria-controls="f-cat-info"> Catering</label>
+   <div class="opts">
+    <label class="opt"><input type="checkbox" id="f-cat" aria-controls="f-cat-info"><span class="opt-t"><b>Catering</b><small>jedzenie na imprezę</small></span></label>
+    <label class="opt"><input type="checkbox" id="f-dj" aria-controls="f-dj-info"><span class="opt-t"><b>DJ na imprezę</b><small>Pusty lub Grajek z r4b4n</small></span></label>
+   </div>
    <p class="chk-info" id="f-cat-info" hidden aria-live="polite">Catering ustalamy prywatnie – szczegóły i cenę dogadamy z Tobą osobno po wysłaniu prośby.</p>
-   <label class="chk"><input type="checkbox" id="f-dj" aria-controls="f-dj-info"> DJ na imprezę (Pusty lub Grajek z r4b4n)</label>
    <p class="chk-info" id="f-dj-info" hidden aria-live="polite">Cena DJ-a: <b>100 zł za 1 godzinę grania</b>. Godziny grania wpisz w szczegółach rezerwacji.</p>
    <p><button class="btn" id="send">Zarezerwuj ↗</button></p><p class="resp">Odpowiadamy zwykle w ciągu 24 h.</p><div class="msg" id="msg"></div>
    <p class="rodo">Administratorem danych podanych w formularzu (tytuł, e-mail, telefon, szczegóły) jest Paweł Rosół, prowadzący Przystanek Duży Pokój. Dane przetwarzamy wyłącznie w celu obsługi prośby o rezerwację i kontaktu w jej sprawie (art. 6 ust. 1 lit. b RODO). Więcej, w tym o Twoich prawach: <a href="/prywatnosc/">Polityka prywatności</a>.</p></div>
