@@ -577,3 +577,30 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .rq-send:disabled{opacity:.6;cursor:wait}
 .rq .resp{text-align:center;margin-top:8px}
 @media(max-width:600px){.rq{padding:18px 16px}.rq-head{gap:10px}.rq-head h2{font-size:18px}.rq-price b{font-size:21px}.rq-price span{max-width:110px}.rq-2{grid-template-columns:1fr;gap:0}.pr-row span{flex:1}.pr-row em{display:block}.pr-row b{font-size:13px}.rq-send{font-size:14px}}
+/* formularz rezerwacji w mniejszej skali, żeby nie dominował nad resztą strony */
+.rq{padding:16px 18px}
+.rq-head{gap:12px}
+.rq-head h2{font-size:16px}
+.rq-sub{font-size:12px;margin-top:4px}
+.rq-price b{font-size:20px}
+.rq-price span{font-size:11px;margin-top:2px}
+.rq-steps{margin:12px 0 2px;gap:6px}
+.rq-steps li{font-size:10px;padding-top:5px;border-top-width:2px}
+.rq-date{padding:7px 10px;margin:10px 0 0;font-size:13px}
+.rq-date .chg-date{font-size:12px}
+.rq label{margin:9px 0 3px;font-size:11.5px}
+.rq input:not([type=checkbox]),.rq textarea{padding:7px 9px;font-size:13px}
+.rq-2{gap:10px}
+.rq .opt-h{margin:12px 0 6px;font-size:10.5px}
+.rq .opts{gap:8px 18px}
+.rq .opt{font-size:11.5px;gap:8px;min-height:26px}
+.rq .opt input{flex:0 0 18px;width:18px;height:18px;background-size:13px}
+.rq .price{margin-top:10px}
+.rq .pr-row{padding:5px 0;font-size:12.5px}
+.rq .pr-row b{font-size:12.5px}
+.rq .pr-row em{font-size:11px}
+.rq-send{margin-top:12px;padding:11px 14px;font-size:13px}
+.rq .resp{font-size:11px;margin-top:6px}
+.rq .msg{font-size:13px}
+.rq .rodo{font-size:10.5px;margin-top:10px}
+@media(max-width:600px){.rq{padding:14px}.rq input:not([type=checkbox]),.rq textarea{font-size:16px;padding:9px 10px}.rq-price b{font-size:19px}.rq .opt{font-size:10.5px}}
