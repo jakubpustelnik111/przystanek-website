@@ -179,7 +179,8 @@ const todayKey=iso(now.getFullYear(),now.getMonth(),now.getDate());
 let sel=todayKey;
 const $=id=>document.getElementById(id);
 function showSel(){
- $("chosen").textContent="Wybrana data: "+(sel?fmtD(sel)+(sel===todayKey?" (dziś)":""):"brak");
+ $("chosen").textContent=sel?new Date(sel+"T12:00:00").toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel===todayKey?" (dziś)":""):"Wybierz dzień w kalendarzu";
+ $("chg-date").textContent=sel?"Zmień datę":"Wybierz datę";try{rqSteps()}catch(e){}
  $("subj").textContent=sel?"Temat: Rezerwacja – "+fmtD(sel):"";try{drawAdmBlk()}catch(e){}}
 async function loadBusy(){
  try{const x=await fetch(SUPABASE_URL+"/rest/v1/rpc/busy_dates",{method:"POST",headers:HDR,body:"{}"});
@@ -308,6 +309,9 @@ async function adminLogin(){
  finally{btn.disabled=false}}
 $("f-open").onchange=()=>{$("f-pub-wrap").hidden=!$("f-open").checked};
 // catering i DJ: po zaznaczeniu pokazujemy informację (catering prywatnie, DJ 100 zł/h)
+// pasek kroków formularza: 1 termin, 2 kontakt, 3 opcje (opcjonalne – gotowe, gdy 1 i 2 są gotowe)
+function rqSteps(){const s1=!!sel,s2=["f-title","f-mail","f-phone"].every(i=>$(i).value.trim());$("st-1").classList.toggle("done",s1);$("st-2").classList.toggle("done",s2);$("st-3").classList.toggle("done",s1&&s2)}
+["f-title","f-mail","f-phone"].forEach(i=>$(i).addEventListener("input",rqSteps));
 $("f-cat").onchange=()=>{$("f-cat-info").hidden=!$("f-cat").checked};
 $("f-dj").onchange=()=>{$("f-dj-info").hidden=!$("f-dj").checked};
 async function sendMail(p){
@@ -328,7 +332,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
  if(EV[sel]||busy.has(sel)||VEV[sel]){msg.textContent="Ten termin jest zajęty. Wybierz inną datę.";sel=null;showSel();draw();return}
  const r={date:sel,title:g("f-title"),mail:g("f-mail"),phone:g("f-phone"),details:g("f-note"),open:$("f-open").checked,pub:g("f-pub")};
  {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (100 zł za 1 h grania)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
- if(!r.title||!r.mail||!r.phone){msg.textContent="Uzupełnij tytuł wydarzenia, e-mail i numer telefonu.";return}
+ if(!r.title||!r.mail||!r.phone){msg.textContent="Napisz, jaka to impreza, i podaj e-mail oraz numer telefonu.";return}
  if(!/^\S+@\S+\.\S+$/.test(r.mail)){msg.textContent="Sprawdź adres e-mail.";return}
  if(r.phone.replace(/\D/g,"").length<6){msg.textContent="Podaj poprawny numer telefonu.";return}
  if(r.open&&!r.pub){msg.textContent="Dopisz opis wydarzenia otwartego albo odznacz tę opcję.";return}
@@ -343,7 +347,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
    details:r.details||"-",event_type:r.open?"otwarte":"prywatne",public_desc:r.open?r.pub:"-"})}
   catch(e){console.error("powiadomienie e-mail:",e)}   // prośba i tak jest zapisana w panelu administratora
   msg.textContent="Dziękujemy! Prośba o rezerwację na "+fmtD(r.date)+" została wysłana. Termin zostanie potwierdzony przez właściciela – odpowiemy na podany e-mail zwykle w ciągu 24 h.";
-  sel=null;showSel();["f-title","f-mail","f-phone","f-note","f-pub"].forEach(i=>$(i).value="");$("f-open").checked=false;$("f-pub-wrap").hidden=true;["f-cat","f-dj"].forEach(i=>{$(i).checked=false;$(i+"-info").hidden=true});
+  sel=null;showSel();["f-title","f-mail","f-phone","f-note","f-pub"].forEach(i=>$(i).value="");$("f-open").checked=false;$("f-pub-wrap").hidden=true;["f-cat","f-dj"].forEach(i=>{$(i).checked=false;$(i+"-info").hidden=true});rqSteps();
   await loadAdmin();draw();list();
  }catch(e){console.error("reservation:",e);msg.textContent="Nie udało się wysłać prośby ("+e.message+"). Spróbuj ponownie za chwilę albo zadzwoń: 607 415 412."}
  finally{btn.disabled=false}};

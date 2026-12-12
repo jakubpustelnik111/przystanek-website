@@ -545,20 +545,35 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .opt input:checked{border-color:transparent;background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--pink),var(--acc));background-size:15px,cover;background-position:center}
 .opt input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:600px){.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.opt{font-size:11px;gap:8px;align-items:center}.opt input{flex:0 0 20px;width:20px;height:20px;min-height:0;min-width:0;padding:0;box-sizing:border-box}}
-/* podsumowanie ceny nad przyciskiem rezerwacji */
-.price{margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--card)}
-.price-h{font:800 12px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
-.pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 35%,transparent);font-size:14px}
+/* formularz rezerwacji jako osobna, jaśniejsza karta */
+:root{--price:#b56c00}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--price:#f2a72a}}
+:root[data-theme="dark"]{--price:#f2a72a}
+.rq{background:color-mix(in srgb,var(--bg),#fff 9%);border:1px solid color-mix(in srgb,var(--line) 45%,transparent);padding:22px 24px}
+.rq-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:16px}
+.rq-head h2{font:800 20px/1.2 Unbounded,sans-serif;margin:0;scroll-margin-top:12px}
+.rq-sub{margin:6px 0 0;font-size:13px;opacity:.85}
+.rq-price{text-align:right;margin-left:auto}
+.rq-price b{display:block;font:800 26px/1.1 Unbounded,sans-serif;color:var(--price)}
+.rq-price span{display:block;font-size:12px;margin-top:4px;opacity:.85;max-width:190px;margin-left:auto}
+.rq-steps{display:flex;gap:8px;list-style:none;padding:0;margin:18px 0 4px;counter-reset:none}
+.rq-steps li{flex:1;border-top:3px solid color-mix(in srgb,var(--line) 30%,transparent);padding-top:6px;font:800 11px Unbounded,sans-serif;opacity:.7;transition:border-color .2s,opacity .2s}
+.rq-steps li.done{border-top-color:var(--acc);opacity:1}
+.rq-date{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--acc);padding:10px 12px;margin:12px 0 2px;font-weight:600;font-size:14px}
+.rq-date .chg-date{display:inline-block;margin:0;color:var(--price);font-size:13px;white-space:nowrap}
+.rq-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.price{margin:16px 0 0}
+.pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 30%,transparent);font-size:14px}
 .pr-row[hidden]{display:none}
 .pr-row span{min-width:0}
 .pr-row em{font-style:normal;font-size:12px;opacity:.75}
-.pr-row b{font:800 15px Unbounded,sans-serif;white-space:nowrap;text-align:right}
-.pr-note{margin:10px 0 0;font-size:12.5px;line-height:1.45}
-@media(max-width:600px){.pr-row span{flex:1}.pr-row em{display:block}.pr-row b{font-size:13px}}
-/* wyróżniona cena */
-.pr-hot{display:inline-block;padding:4px 10px;background:linear-gradient(90deg,var(--pink),var(--acc));color:#111!important;font:800 15px/1.2 Unbounded,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(232,87,143,.35)}
-.pr-row.pr-main{padding:10px 0}
-.pr-row.pr-main span{font-weight:600}
-.pr-row b.pr-hot{font-size:18px}
-.facts .pr-hot{font-size:14px;padding:3px 8px;margin-bottom:2px}
-@media(max-width:600px){.pr-row b.pr-hot{font-size:16px}}
+.pr-row b{font:800 14px Unbounded,sans-serif;white-space:nowrap;text-align:right}
+.pr-hot{color:var(--price)}
+.facts b.pr-hot{color:var(--price)}
+.rq-send{display:block;width:100%;margin:18px 0 0;padding:15px 18px;border:0;background:var(--acc);color:#1b1300;font:800 15px Unbounded,sans-serif;cursor:pointer;transition:filter .15s,transform .1s}
+.rq-send:hover{filter:brightness(1.08)}
+.rq-send:active{transform:scale(.99)}
+.rq-send:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.rq-send:disabled{opacity:.6;cursor:wait}
+.rq .resp{text-align:center;margin-top:8px}
+@media(max-width:600px){.rq{padding:18px 16px}.rq-head{gap:10px}.rq-head h2{font-size:18px}.rq-price b{font-size:21px}.rq-price span{max-width:110px}.rq-2{grid-template-columns:1fr;gap:0}.pr-row span{flex:1}.pr-row em{display:block}.pr-row b{font-size:13px}.rq-send{font-size:14px}}

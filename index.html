@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=67"><link rel="canonical" href="https://przystanekduzypokoj.pl/">
+<link rel="stylesheet" href="/css/style.css?v=68"><link rel="canonical" href="https://przystanekduzypokoj.pl/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["NightClub","EventVenue"],"@id":"https://przystanekduzypokoj.pl/#sala","name":"Przystanek Duży Pokój",
 "description":"Sala na imprezy i klub w centrum Poznania, pod rondem Kaponiera: wynajem sali 116 m² na urodziny, imprezy prywatne, koncerty, DJ sety i turnieje darta. Bez limitu godzin, własny alkohol.",
@@ -132,19 +132,25 @@
     <div><b>Własny alkohol</b><span>możesz przynieść swoje napoje</span></div>
     <div class="k"><b>Światło i scena</b><span>sam ustawiasz jasność i grę świateł w całej sali, łącznie ze sceną</span></div>
     <div class="k"><b>DJ na imprezę</b><span>do rezerwacji: <a href="/r4b4n/">Pusty i Grajek (r4b4n)</a> – zaznacz w formularzu</span></div>
-    <div class="k"><b><span class="pr-hot">od 1100 zł</span></b><span>za wynajem sali + 1000 zł kaucji, którą zwracamy po imprezie</span></div>
+    <div class="k"><b class="pr-hot">od 1100 zł</b><span>za wynajem sali + 1000 zł kaucji, którą zwracamy po imprezie</span></div>
    </div>
   </div>
-  <div class="band"><div class="blob" style="width:300px;height:300px;right:-100px;top:-60px"></div>
-   <div style="position:relative">
-   <h2 style="font-size:18px;scroll-margin-top:12px" id="form-req">Prośba o rezerwację</h2>
-   <p id="chosen" style="font-weight:600;margin-bottom:0">Wybrana data: brak</p><button type="button" class="chg-date" id="chg-date">Zmień datę ↑</button><p id="subj" class="subj"></p>
+  <div class="band rq-band">
+   <div class="rq">
+   <div class="rq-head">
+    <div><h2 id="form-req">Zarezerwuj salę</h2><p class="rq-sub">116 m², bez limitu godzin, własny alkohol</p></div>
+    <div class="rq-price"><b>od 1100 zł</b><span>+ 1000 zł zwrotnej kaucji</span></div>
+   </div>
+   <ol class="rq-steps" aria-label="Kroki rezerwacji"><li id="st-1">1 Termin</li><li id="st-2">2 Kontakt</li><li id="st-3">3 Opcje</li></ol>
+   <div class="rq-date"><span id="chosen">Wybierz dzień w kalendarzu</span><button type="button" class="chg-date" id="chg-date">Wybierz datę</button></div><p id="subj" class="subj" hidden></p>
    <div class="hp" aria-hidden="true"><label for="f-www">Zostaw to pole puste</label><input id="f-www" tabindex="-1" autocomplete="off"></div>
-   <label for="f-title">Tytuł wydarzenia</label><input id="f-title" maxlength="120">
-   <label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email" maxlength="200">
-   <label for="f-phone">Numer telefonu</label><input id="f-phone" type="tel" autocomplete="tel" maxlength="30">
-   <label for="f-note">Szczegóły rezerwacji</label><textarea id="f-note" rows="4" maxlength="1000" placeholder="Godziny, liczba osób, sprzęt, rodzaj wydarzenia…"></textarea>
-   <p class="opt-h">Opcje rezerwacji</p>
+   <label for="f-title">Jaka impreza?</label><input id="f-title" maxlength="120" placeholder="np. 30. urodziny Ani">
+   <div class="rq-2">
+    <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email" maxlength="200"></div>
+    <div><label for="f-phone">Telefon</label><input id="f-phone" type="tel" autocomplete="tel" maxlength="30"></div>
+   </div>
+   <label for="f-note">Szczegóły (opcjonalnie)</label><textarea id="f-note" rows="3" maxlength="1000" placeholder="Godziny, liczba osób, sprzęt…"></textarea>
+   <p class="opt-h">Opcje</p>
    <div class="opts">
     <label class="opt"><input type="checkbox" id="f-open" aria-controls="f-pub-wrap"><span>Wydarzenie otwarte</span></label>
     <label class="opt"><input type="checkbox" id="f-cat" aria-controls="f-cat-info"><span>Catering</span></label>
@@ -152,14 +158,13 @@
    </div>
    <div id="f-pub-wrap" hidden><label for="f-pub">Opis wydarzenia – pojawi się na stronie obok daty</label><textarea id="f-pub" rows="2" maxlength="200" placeholder="np. Techno night – wstęp wolny"></textarea></div>
    <div class="price" aria-live="polite">
-    <p class="price-h">Ile to kosztuje</p>
-    <div class="pr-row pr-main"><span>Wynajem sali na wydarzenie</span><b class="pr-hot">od 1100 zł</b></div>
-    <div class="pr-row"><span>Kaucja <em>– zwracamy ją po imprezie</em></span><b>1000 zł</b></div>
+    <div class="pr-row"><span>Wynajem sali</span><b class="pr-hot">od 1100 zł</b></div>
+    <div class="pr-row"><span>Kaucja, zwracana po imprezie</span><b>1000 zł</b></div>
     <div class="pr-row" id="f-dj-info" hidden><span>DJ <em>– godziny grania wpisz w szczegółach</em></span><b>100 zł / 1 h grania</b></div>
     <div class="pr-row" id="f-cat-info" hidden><span>Catering</span><b>ustalamy prywatnie</b></div>
-    <p class="pr-note">Teraz nic nie płacisz – wysyłasz tylko prośbę o termin. Cenę i szczegóły potwierdzimy mailem lub telefonicznie.</p>
    </div>
-   <p><button class="btn" id="send">Zarezerwuj ↗</button></p><p class="resp">Odpowiadamy zwykle w ciągu 24 h.</p><div class="msg" id="msg"></div>
+   <button type="button" class="rq-send" id="send">Wyślij prośbę o rezerwację</button>
+   <p class="resp">Teraz nic nie płacisz · odpowiadamy zwykle w ciągu 24 h · termin potwierdza właściciel</p><div class="msg" id="msg" aria-live="polite"></div>
    <p class="rodo">Administratorem danych podanych w formularzu (tytuł, e-mail, telefon, szczegóły) jest Paweł Rosół, prowadzący Przystanek Duży Pokój. Dane przetwarzamy wyłącznie w celu obsługi prośby o rezerwację i kontaktu w jej sprawie (art. 6 ust. 1 lit. b RODO). Więcej, w tym o Twoich prawach: <a href="/prywatnosc/">Polityka prywatności</a>.</p></div>
   </div>
  </div>
@@ -298,4 +303,4 @@
   </div>
  </div>
 </div>
-<script src="/js/main.js?v=63"></script></body></html>
+<script src="/js/main.js?v=64"></script></body></html>
