@@ -307,6 +307,9 @@ async function adminLogin(){
  catch(e){msg.textContent="Nie udało się zalogować. Sprawdź e-mail i hasło."}
  finally{btn.disabled=false}}
 $("f-open").onchange=()=>{$("f-pub-wrap").hidden=!$("f-open").checked};
+// catering i DJ: po zaznaczeniu pokazujemy informację (catering prywatnie, DJ 100 zł/h)
+$("f-cat").onchange=()=>{$("f-cat-info").hidden=!$("f-cat").checked};
+$("f-dj").onchange=()=>{$("f-dj-info").hidden=!$("f-dj").checked};
 async function sendMail(p){
  const x=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:p})});
@@ -324,6 +327,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
  if(!sel){msg.textContent="Najpierw wybierz datę w kalendarzu.";return}
  if(EV[sel]||busy.has(sel)||VEV[sel]){msg.textContent="Ten termin jest zajęty. Wybierz inną datę.";sel=null;showSel();draw();return}
  const r={date:sel,title:g("f-title"),mail:g("f-mail"),phone:g("f-phone"),details:g("f-note"),open:$("f-open").checked,pub:g("f-pub")};
+ {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (100 zł za 1 h grania)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
  if(!r.title||!r.mail||!r.phone){msg.textContent="Uzupełnij tytuł wydarzenia, e-mail i numer telefonu.";return}
  if(!/^\S+@\S+\.\S+$/.test(r.mail)){msg.textContent="Sprawdź adres e-mail.";return}
  if(r.phone.replace(/\D/g,"").length<6){msg.textContent="Podaj poprawny numer telefonu.";return}
@@ -339,7 +343,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
    details:r.details||"-",event_type:r.open?"otwarte":"prywatne",public_desc:r.open?r.pub:"-"})}
   catch(e){console.error("powiadomienie e-mail:",e)}   // prośba i tak jest zapisana w panelu administratora
   msg.textContent="Dziękujemy! Prośba o rezerwację na "+fmtD(r.date)+" została wysłana. Termin zostanie potwierdzony przez właściciela – odpowiemy na podany e-mail zwykle w ciągu 24 h.";
-  sel=null;showSel();["f-title","f-mail","f-phone","f-note","f-pub"].forEach(i=>$(i).value="");$("f-open").checked=false;$("f-pub-wrap").hidden=true;
+  sel=null;showSel();["f-title","f-mail","f-phone","f-note","f-pub"].forEach(i=>$(i).value="");$("f-open").checked=false;$("f-pub-wrap").hidden=true;["f-cat","f-dj"].forEach(i=>{$(i).checked=false;$(i+"-info").hidden=true});
   await loadAdmin();draw();list();
  }catch(e){console.error("reservation:",e);msg.textContent="Nie udało się wysłać prośby ("+e.message+"). Spróbuj ponownie za chwilę albo zadzwoń: 607 415 412."}
  finally{btn.disabled=false}};

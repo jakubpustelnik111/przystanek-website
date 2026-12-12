@@ -536,3 +536,5 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .faq summary{cursor:pointer;font-weight:600;font-size:15px}
 .faq details p{margin:8px 0 0;line-height:1.6;max-width:760px}
 .faq a{color:inherit}
+/* informacje po zaznaczeniu cateringu / DJ-a */
+.chk-info{margin:4px 0 6px 28px;padding:8px 12px;border-left:3px solid var(--acc);background:rgba(222,145,0,.10);font-size:13px;line-height:1.45}

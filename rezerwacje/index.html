@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=62"><link rel="canonical" href="https://przystanekduzypokoj.pl/rezerwacje/">
+<link rel="stylesheet" href="/css/style.css?v=63"><link rel="canonical" href="https://przystanekduzypokoj.pl/rezerwacje/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["NightClub","EventVenue"],"@id":"https://przystanekduzypokoj.pl/#sala","name":"Przystanek Duży Pokój",
 "description":"Sala na imprezy i klub w centrum Poznania, pod rondem Kaponiera: wynajem sali 116 m² na urodziny, imprezy prywatne, koncerty, DJ sety i turnieje darta. Bez limitu godzin, własny alkohol.",
@@ -132,7 +132,7 @@
     <div><b>Bez limitu</b><span>godzin – sala jest Twoja na cały wieczór</span></div>
     <div><b>Własny alkohol</b><span>możesz przynieść swoje napoje</span></div>
     <div class="k"><b>Światło i scena</b><span>sam ustawiasz jasność i grę świateł w całej sali, łącznie ze sceną</span></div>
-    <div class="k"><b>DJ na imprezę</b><span>do rezerwacji: <a href="/r4b4n/">Pusty i Grajek (r4b4n)</a> – napisz w szczegółach</span></div>
+    <div class="k"><b>DJ na imprezę</b><span>do rezerwacji: <a href="/r4b4n/">Pusty i Grajek (r4b4n)</a> – zaznacz w formularzu</span></div>
     <div><b>Cena</b><span>ustalana indywidualnie – zależy od terminu i rodzaju wydarzenia</span></div>
    </div>
   </div>
@@ -147,6 +147,10 @@
    <label for="f-note">Szczegóły rezerwacji</label><textarea id="f-note" rows="4" maxlength="1000" placeholder="Godziny, liczba osób, sprzęt, rodzaj wydarzenia…"></textarea>
    <label class="chk"><input type="checkbox" id="f-open"> Wydarzenie otwarte (opis pojawi się na stronie obok daty)</label>
    <div id="f-pub-wrap" hidden><label for="f-pub">Opis wydarzenia widoczny na stronie</label><textarea id="f-pub" rows="2" maxlength="200" placeholder="np. Techno night – wstęp wolny"></textarea></div>
+   <label class="chk"><input type="checkbox" id="f-cat" aria-controls="f-cat-info"> Catering</label>
+   <p class="chk-info" id="f-cat-info" hidden aria-live="polite">Catering ustalamy prywatnie – szczegóły i cenę dogadamy z Tobą osobno po wysłaniu prośby.</p>
+   <label class="chk"><input type="checkbox" id="f-dj" aria-controls="f-dj-info"> DJ na imprezę (Pusty lub Grajek z r4b4n)</label>
+   <p class="chk-info" id="f-dj-info" hidden aria-live="polite">Cena DJ-a: <b>100 zł za 1 godzinę grania</b>. Godziny grania wpisz w szczegółach rezerwacji.</p>
    <p><button class="btn" id="send">Zarezerwuj ↗</button></p><p class="resp">Odpowiadamy zwykle w ciągu 24 h.</p><div class="msg" id="msg"></div>
    <p class="rodo">Administratorem danych podanych w formularzu (tytuł, e-mail, telefon, szczegóły) jest Paweł Rosół, prowadzący Przystanek Duży Pokój. Dane przetwarzamy wyłącznie w celu obsługi prośby o rezerwację i kontaktu w jej sprawie (art. 6 ust. 1 lit. b RODO). Więcej, w tym o Twoich prawach: <a href="/prywatnosc/">Polityka prywatności</a>.</p></div>
   </div>
@@ -173,7 +177,7 @@
   <details><summary>Czy mogę przynieść własny alkohol?</summary><p>Tak, na imprezę możesz przynieść własne napoje.</p></details>
   <details><summary>Do której można się bawić?</summary><p>Nie ma limitu godzin – sala jest Twoja na cały wieczór. Godziny ustalasz przy rezerwacji.</p></details>
   <details><summary>Czy w sali jest nagłośnienie?</summary><p>Tak, nagłośnienie jest na miejscu. Sam ustawiasz też jasność i grę świateł w całej sali, łącznie ze sceną. Brakujący sprzęt pomożemy załatwić.</p></details>
-  <details><summary>Czy możecie zapewnić DJ-a?</summary><p>Tak, do rezerwacji są rezydenci sali, DJ-e Pusty i Grajek z kolektywu <a href="/r4b4n/">r4b4n</a>. Napisz o tym w szczegółach rezerwacji.</p></details>
+  <details><summary>Czy możecie zapewnić DJ-a?</summary><p>Tak, do rezerwacji są rezydenci sali, DJ-e Pusty i Grajek z kolektywu <a href="/r4b4n/">r4b4n</a>. Zaznacz „DJ na imprezę” w formularzu rezerwacji – zobaczysz cenę za godzinę grania.</p></details>
   <details><summary>Jak zarezerwować salę?</summary><p>Wybierz wolny dzień w kalendarzu powyżej i wyślij prośbę o rezerwację albo zadzwoń pod numer <a href="tel:+48607415412">607 415 412</a>. Termin potwierdza właściciel sali.</p></details>
  </div>
  <div class="band"><h2 style="font-size:16px" id="list-h">Zajęte terminy</h2><div class="list" id="list"></div>
@@ -286,4 +290,4 @@
   </div>
  </div>
 </div>
-<script src="/js/main.js?v=62"></script></body></html>
+<script src="/js/main.js?v=63"></script></body></html>
