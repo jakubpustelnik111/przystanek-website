@@ -555,3 +555,10 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .pr-row b{font:800 15px Unbounded,sans-serif;white-space:nowrap;text-align:right}
 .pr-note{margin:10px 0 0;font-size:12.5px;line-height:1.45}
 @media(max-width:600px){.pr-row span{flex:1}.pr-row em{display:block}.pr-row b{font-size:13px}}
+/* wyróżniona cena */
+.pr-hot{display:inline-block;padding:4px 10px;background:linear-gradient(90deg,var(--pink),var(--acc));color:#111!important;font:800 15px/1.2 Unbounded,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(232,87,143,.35)}
+.pr-row.pr-main{padding:10px 0}
+.pr-row.pr-main span{font-weight:600}
+.pr-row b.pr-hot{font-size:18px}
+.facts .pr-hot{font-size:14px;padding:3px 8px;margin-bottom:2px}
+@media(max-width:600px){.pr-row b.pr-hot{font-size:16px}}
