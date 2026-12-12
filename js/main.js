@@ -12,11 +12,13 @@ function show(){let h=viewFromPath();const hs=location.hash.slice(1);
  else if(hs&&curView&&h===curView)return; // #wydarzenie/… albo kotwica w obrębie strony: zostajemy w zakładce
  const changed=h!==curView;curView=h;if(changed)setTimeout(()=>trackView(h),0);
  V.forEach(v=>{document.getElementById("v-"+v).classList.toggle("on",v===h)});
- document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));document.body.classList.toggle("g",h==="r4b4n");document.title=TITLE[h];if(changed)window.scrollTo(0,0)}
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));document.body.classList.toggle("g",h==="r4b4n");document.title=TITLE[h];
+ if(changed){const el=hs&&!V.includes(hs)&&hs!=="admin"&&document.getElementById(hs);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),60);else window.scrollTo(0,0)}}
 // przejścia między zakładkami bez przeładowania strony
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==="_blank")return;
- let u;try{u=new URL(a.href)}catch(x){return}if(u.origin!==location.origin||u.hash)return;const v=V.find(x=>PATH[x]===u.pathname);if(!v)return;
- e.preventDefault();if(location.pathname!==u.pathname||location.hash)history.pushState(null,"",u.pathname);show()});
+ let u;try{u=new URL(a.href)}catch(x){return}if(u.origin!==location.origin)return;const v=V.find(x=>PATH[x]===u.pathname);if(!v)return;
+ if(u.hash&&u.pathname===location.pathname)return; // kotwica w tej samej zakładce – przewija przeglądarka
+ e.preventDefault();if(location.pathname!==u.pathname||location.hash!==u.hash)history.pushState(null,"",u.pathname+u.hash);show()});
 addEventListener("popstate",show);addEventListener("hashchange",show);show();
 // galeria
 function initGallery(root){
@@ -261,9 +263,14 @@ try{drawAdmBlk()}catch(e){}
    d.append(t,a);l.appendChild(d)});return}
  const ds=[...new Set([...busy.keys(),...Object.keys(EV),...Object.keys(VEV)])].filter(k=>k>=todayKey).sort();
  if(!ds.length){l.textContent="Brak zajętych terminów.";return}
- ds.forEach(k=>{const d=document.createElement("div");const r4=!busy.has(k)&&!VEV[k]&&!!EV[k],desc=VEV[k]?"Wydarzenie: "+VEV[k]:r4?"r4b4n: "+EV[k]:busy.get(k);
-  const b=document.createElement("b");b.textContent=fmtD(k);d.append(b,document.createTextNode(" · "+(desc||"zajęty")));
-  if(r4)d.className="r4";else if(desc)d.className="open";l.appendChild(d)})}
+ // dla gości: zwarta lista w kolumnach (data, dzień tygodnia, co się dzieje)
+ const ul=document.createElement("ul");ul.className="blist";
+ ds.forEach(k=>{const li=document.createElement("li");const r4=!busy.has(k)&&!VEV[k]&&!!EV[k],desc=VEV[k]?VEV[k]:r4?"r4b4n: "+EV[k]:busy.get(k);
+  const b=document.createElement("b");b.textContent=k.slice(8,10)+"."+k.slice(5,7);
+  const w=document.createElement("span");w.className="bw";w.textContent=new Date(k+"T12:00:00").toLocaleDateString("pl-PL",{weekday:"short"});
+  const t=document.createElement("span");t.className="bt";t.textContent=desc||"zajęty";t.title=desc||"zajęty";
+  li.append(b,w,t);li.className=r4?"r4":desc?"open":"busy";ul.appendChild(li)});
+ l.appendChild(ul)}
 // Panel: szybkie oznaczanie terminu jako zajętego (wydarzenia ustalone bezpośrednio, np. przez Pawła lub Dominika)
 const SALA_MAIL="przystanekduzypokoj@gmail.com";
 function drawAdmBlk(){const box=$("admblk");if(!box)return;
