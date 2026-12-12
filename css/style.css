@@ -536,20 +536,14 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .faq summary{cursor:pointer;font-weight:600;font-size:15px}
 .faq details p{margin:8px 0 0;line-height:1.6;max-width:760px}
 .faq a{color:inherit}
-/* opcje rezerwacji jako kafelki (wydarzenie otwarte, catering, DJ) */
-.opt-h{font:800 12px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.opt{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.04));cursor:pointer;transition:border-color .2s,background .2s,transform .15s;margin:0}
-.opt:hover{border-color:var(--acc)}
-.opt:active{transform:scale(.99)}
-.opt input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;margin:0;border:2px solid currentColor;background:transparent no-repeat center/16px;cursor:pointer;transition:background-color .15s}
-.opt input:checked{background-color:#111;border-color:#111;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* opcje rezerwacji w jednej linii (wydarzenie otwarte, catering, DJ) */
+.opt-h{font:800 12px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.opt{display:inline-flex;align-items:center;gap:10px;margin:0;cursor:pointer;font:800 13px/1.2 Unbounded,sans-serif;min-height:32px}
+.opt input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;min-height:0;min-width:0;padding:0;box-sizing:border-box;margin:0;border:2px solid currentColor;background:transparent no-repeat center/15px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.opt:hover input{border-color:var(--acc)}
+.opt input:checked{border-color:transparent;background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--pink),var(--acc));background-size:15px,cover;background-position:center}
 .opt input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.opt-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.opt-t b{font:800 14px/1.2 Unbounded,sans-serif}
-.opt-t small{font:500 12px/1.35 Montserrat,sans-serif;opacity:.8}
-.opt:has(input:checked){background:linear-gradient(90deg,var(--pink),var(--acc));border-color:transparent;color:#111}
-.opt:has(input:checked) small{opacity:.9}
 /* informacja po zaznaczeniu cateringu / DJ-a */
 .chk-info{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--acc);background:rgba(222,145,0,.12);font-size:13px;line-height:1.45}
-@media(max-width:360px){.opts{grid-template-columns:1fr}}
+@media(max-width:600px){.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.opt{font-size:11px;gap:8px;align-items:center}.opt input{flex:0 0 20px;width:20px;height:20px;min-height:0;min-width:0;padding:0;box-sizing:border-box}}
