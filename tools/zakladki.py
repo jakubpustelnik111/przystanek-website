@@ -15,7 +15,7 @@ DOMENA = "https://przystanekduzypokoj.pl"
 ZAKLADKI = {
     "rezerwacje": {
         "title": "Wynajem sali na imprezę w Poznaniu – rezerwacja online | Przystanek Duży Pokój",
-        "desc": "Zarezerwuj salę 116 m² w centrum Poznania, pod rondem Kaponiera: urodziny, imprezy prywatne, koncerty, DJ sety. Bez limitu godzin, własny alkohol. Sprawdź wolne terminy w kalendarzu.",
+        "desc": "Wynajem sali 116 m² w centrum Poznania od 1100 zł: urodziny, imprezy prywatne, koncerty, DJ sety. Bez limitu godzin, własny alkohol, zwrotna kaucja. Sprawdź wolne terminy w kalendarzu.",
         "og": "Wynajem sali na imprezę w centrum Poznania – Przystanek Duży Pokój",
     },
     "r4b4n": {

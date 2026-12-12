@@ -544,6 +544,14 @@ nav a:not(.on):hover{background:var(--navy);color:#fff}
 .opt:hover input{border-color:var(--acc)}
 .opt input:checked{border-color:transparent;background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--pink),var(--acc));background-size:15px,cover;background-position:center}
 .opt input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-/* informacja po zaznaczeniu cateringu / DJ-a */
-.chk-info{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--acc);background:rgba(222,145,0,.12);font-size:13px;line-height:1.45}
 @media(max-width:600px){.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.opt{font-size:11px;gap:8px;align-items:center}.opt input{flex:0 0 20px;width:20px;height:20px;min-height:0;min-width:0;padding:0;box-sizing:border-box}}
+/* podsumowanie ceny nad przyciskiem rezerwacji */
+.price{margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--card)}
+.price-h{font:800 12px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 35%,transparent);font-size:14px}
+.pr-row[hidden]{display:none}
+.pr-row span{min-width:0}
+.pr-row em{font-style:normal;font-size:12px;opacity:.75}
+.pr-row b{font:800 15px Unbounded,sans-serif;white-space:nowrap;text-align:right}
+.pr-note{margin:10px 0 0;font-size:12.5px;line-height:1.45}
+@media(max-width:600px){.pr-row span{flex:1}.pr-row em{display:block}.pr-row b{font-size:13px}}

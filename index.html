@@ -18,13 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=65"><link rel="canonical" href="https://przystanekduzypokoj.pl/">
+<link rel="stylesheet" href="/css/style.css?v=66"><link rel="canonical" href="https://przystanekduzypokoj.pl/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["NightClub","EventVenue"],"@id":"https://przystanekduzypokoj.pl/#sala","name":"Przystanek Duży Pokój",
 "description":"Sala na imprezy i klub w centrum Poznania, pod rondem Kaponiera: wynajem sali 116 m² na urodziny, imprezy prywatne, koncerty, DJ sety i turnieje darta. Bez limitu godzin, własny alkohol.",
 "url":"https://przystanekduzypokoj.pl/","image":["https://przystanekduzypokoj.pl/img/og.jpg","https://przystanekduzypokoj.pl/img/start/start-04.jpg"],
 "logo":"https://przystanekduzypokoj.pl/img/logo.png",
-"telephone":"+48607415412","email":"przystanekduzypokoj@gmail.com",
+"telephone":"+48607415412","priceRange":"od 1100 zł","email":"przystanekduzypokoj@gmail.com",
 "address":{"@type":"PostalAddress","streetAddress":"Rondo Kaponiera, lok. 9.4 (wejście przez przystanek Kaponiera, poziom −2)","postalCode":"60-829","addressLocality":"Poznań","addressRegion":"wielkopolskie","addressCountry":"PL"},
 "geo":{"@type":"GeoCoordinates","latitude":52.4066,"longitude":16.9116},
 "hasMap":"https://www.google.com/maps/search/?api=1&query=Przystanek+Du%C5%BCy+Pok%C3%B3j+Pozna%C5%84",
@@ -119,7 +119,7 @@
 
 <section class="view" id="v-rezerwacje">
  <div class="band"><h1 class="big">Rezerwacje</h1>
-  <p class="h-sub">Wynajem sali na imprezę w centrum Poznania, pod rondem Kaponiera. Wybierz wolny dzień w kalendarzu i wyślij prośbę – odpowiadamy zwykle w ciągu 24 h.</p></div>
+  <p class="h-sub">Wynajem sali na imprezę w centrum Poznania, pod rondem Kaponiera – od 1100 zł. Wybierz wolny dzień w kalendarzu i wyślij prośbę – odpowiadamy zwykle w ciągu 24 h.</p></div>
  <div class="grid2">
   <div class="band">
    <div class="cal-h"><button id="prev">←</button><h3 id="mon" style="font-size:16px"></h3><button id="next">→</button></div>
@@ -132,7 +132,7 @@
     <div><b>Własny alkohol</b><span>możesz przynieść swoje napoje</span></div>
     <div class="k"><b>Światło i scena</b><span>sam ustawiasz jasność i grę świateł w całej sali, łącznie ze sceną</span></div>
     <div class="k"><b>DJ na imprezę</b><span>do rezerwacji: <a href="/r4b4n/">Pusty i Grajek (r4b4n)</a> – zaznacz w formularzu</span></div>
-    <div><b>Cena</b><span>ustalana indywidualnie – zależy od terminu i rodzaju wydarzenia</span></div>
+    <div class="k"><b>Od 1100 zł</b><span>za wynajem sali + 1000 zł kaucji, którą zwracamy po imprezie</span></div>
    </div>
   </div>
   <div class="band"><div class="blob" style="width:300px;height:300px;right:-100px;top:-60px"></div>
@@ -151,8 +151,14 @@
     <label class="opt"><input type="checkbox" id="f-dj" aria-controls="f-dj-info"><span>DJ na imprezę</span></label>
    </div>
    <div id="f-pub-wrap" hidden><label for="f-pub">Opis wydarzenia – pojawi się na stronie obok daty</label><textarea id="f-pub" rows="2" maxlength="200" placeholder="np. Techno night – wstęp wolny"></textarea></div>
-   <p class="chk-info" id="f-cat-info" hidden aria-live="polite">Catering ustalamy prywatnie – szczegóły i cenę dogadamy z Tobą osobno po wysłaniu prośby.</p>
-   <p class="chk-info" id="f-dj-info" hidden aria-live="polite">Cena DJ-a: <b>100 zł za 1 godzinę grania</b>. Godziny grania wpisz w szczegółach rezerwacji.</p>
+   <div class="price" aria-live="polite">
+    <p class="price-h">Ile to kosztuje</p>
+    <div class="pr-row"><span>Wynajem sali na wydarzenie</span><b>od 1100 zł</b></div>
+    <div class="pr-row"><span>Kaucja <em>– zwracamy ją po imprezie</em></span><b>1000 zł</b></div>
+    <div class="pr-row" id="f-dj-info" hidden><span>DJ <em>– godziny grania wpisz w szczegółach</em></span><b>100 zł / 1 h grania</b></div>
+    <div class="pr-row" id="f-cat-info" hidden><span>Catering</span><b>ustalamy prywatnie</b></div>
+    <p class="pr-note">Teraz nic nie płacisz – wysyłasz tylko prośbę o termin. Cenę i szczegóły potwierdzimy mailem lub telefonicznie.</p>
+   </div>
    <p><button class="btn" id="send">Zarezerwuj ↗</button></p><p class="resp">Odpowiadamy zwykle w ciągu 24 h.</p><div class="msg" id="msg"></div>
    <p class="rodo">Administratorem danych podanych w formularzu (tytuł, e-mail, telefon, szczegóły) jest Paweł Rosół, prowadzący Przystanek Duży Pokój. Dane przetwarzamy wyłącznie w celu obsługi prośby o rezerwację i kontaktu w jej sprawie (art. 6 ust. 1 lit. b RODO). Więcej, w tym o Twoich prawach: <a href="/prywatnosc/">Polityka prywatności</a>.</p></div>
   </div>
@@ -175,7 +181,7 @@
  </div>
  <div class="band faq">
   <h2>Najczęstsze pytania o wynajem sali</h2>
-  <details><summary>Ile kosztuje wynajem sali?</summary><p>Cenę ustalamy indywidualnie – zależy od terminu i rodzaju wydarzenia. Napisz, co planujesz, a odpowiemy z wyceną, zwykle w ciągu 24 godzin.</p></details>
+  <details><summary>Ile kosztuje wynajem sali?</summary><p>Cena wyjściowa to 1100 zł za wydarzenie. Do tego dochodzi 1000 zł kaucji, którą zwracamy po imprezie. Ostateczną cenę potwierdzamy przy rezerwacji. DJ-a i catering możesz dodać w formularzu.</p></details>
   <details><summary>Czy mogę przynieść własny alkohol?</summary><p>Tak, na imprezę możesz przynieść własne napoje.</p></details>
   <details><summary>Do której można się bawić?</summary><p>Nie ma limitu godzin – sala jest Twoja na cały wieczór. Godziny ustalasz przy rezerwacji.</p></details>
   <details><summary>Czy w sali jest nagłośnienie?</summary><p>Tak, nagłośnienie jest na miejscu. Sam ustawiasz też jasność i grę świateł w całej sali, łącznie ze sceną. Brakujący sprzęt pomożemy załatwić.</p></details>
