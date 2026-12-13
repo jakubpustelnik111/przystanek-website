@@ -643,14 +643,14 @@ footer.site-foot{display:block;padding:28px 22px 18px}
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
  /* menu przeniesione na dół ekranu */
  header nav:not(.mbar){display:none}
- .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr);align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;color:var(--ink);text-decoration:none;font:600 10px/1.1 Montserrat,sans-serif}
  .mbar a:not(.mbar-rez),.mbar a.on:not(.mbar-rez){background:none!important;border:0!important;padding:0!important;font-weight:600}
  .mbar a.on:not(.mbar-rez){font-weight:800;color:var(--ink)}
  .mbar a.on:not(.mbar-rez)::after{content:"";width:18px;height:3px;background:linear-gradient(90deg,var(--pink),var(--acc));margin-top:1px}
  .mbar a.on:not(.mbar-rez) svg{stroke-width:2.4}
  .mbar-rez{background:linear-gradient(90deg,var(--pink),var(--acc));border:1px solid var(--line);color:#111!important;margin:0 2px;min-height:50px!important}
- .mbar-rez span{font:800 10.5px Unbounded,sans-serif;letter-spacing:-.02em}
+ .mbar-rez span{font:800 10px Unbounded,sans-serif;letter-spacing:-.03em;white-space:nowrap}
  .abar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .zgoda{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
  /* pierwszy ekran: dwa przyciski pod hasłem */
