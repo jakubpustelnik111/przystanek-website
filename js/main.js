@@ -96,6 +96,7 @@ function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  if(link){post.href=link;post.textContent=r._src==="r4"?"Zobacz post na Instagramie ↗":"Wydarzenie na Facebooku ↗";post.hidden=false}else post.hidden=true;
  ig.hidden=r._src!=="r4"||!!r.post_url;
  const fbb=document.getElementById("evm-fb");if(r._src==="r4"&&r.fb_url){fbb.href=r.fb_url;fbb.hidden=false}else fbb.hidden=true;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
+ try{const lb=$("evm-lista"),L=r._src==="r4"?listaOtwarta(k):null;if(L){lb.href="/lista/?d="+k;lb.textContent="Wpisz się na listę – "+L.price_list+" zł zamiast "+L.price_door+" →";lb.hidden=false}else lb.hidden=true}catch(e){}
  document.getElementById("evm-share").textContent="Udostępnij ↗";
  const hk="#wydarzenie/"+evKey(k,r);if(location.hash!==hk)history.replaceState(null,"",hk);
  if(evm.hidden){evmBack=document.activeElement;evm.hidden=false;document.body.classList.add("modal-on");document.getElementById("evm-x").focus()}}
@@ -154,7 +155,7 @@ function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
  a.onclick=ev=>{ev.preventDefault();try{openEvent(k)}catch(e){}}}
 async function loadEvents(keep){
  if(DB_ON){try{const x=await fetch(SUPABASE_URL+"/rest/v1/r4b4n_events?select=*&order=event_date.asc",{headers:HDR});
-  if(x.ok){const rows=await x.json();EV={};EVID={};EVD={};rows.forEach(r=>{const k=String(r.event_date).slice(0,10);EV[k]=r.title;EVID[k]=r.id;EVD[k]=r})}try{drawTicker()}catch(e){}}catch(e){console.error("r4b4n_events:",e)}}
+  if(x.ok){const rows=await x.json();EV={};EVID={};EVD={};rows.forEach(r=>{const k=String(r.event_date).slice(0,10);EV[k]=r.title;EVID[k]=r.id;EVD[k]=r})}try{drawTicker()}catch(e){}try{drawListaLink()}catch(e){}}catch(e){console.error("r4b4n_events:",e)}}
  if(!keep||!EV[picked])pickFirst();
  drawE();
  // wydarzenia r4b4n blokują też kalendarz rezerwacji
@@ -489,7 +490,7 @@ function drawV(){
   const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=vAll?"Pokaż mniej":"Pokaż wszystkie ("+pub.length+") ↓";
   b.onclick=()=>{vAll=!vAll;drawV();if(!vAll)$("start-wydarzenia").scrollIntoView({behavior:"smooth",block:"start"})};p.append(b);box.append(p)}
  vKropki(mobV&&shown.length>1?shown.length:0);
- $("vadm").hidden=!isAdm;updAdminBar()}
+ $("vadm").hidden=!isAdm;updAdminBar();try{drawLista()}catch(e){}}
 // Galeria wydarzeń na telefonie: aktywna karta na środku, kropki pod spodem
 function vKropki(n){
  const box=$("vlist");let d=$("vdots");
@@ -626,7 +627,7 @@ function trackView(v){
   const key="pdp_seen_"+v;if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}
  if(/^(localhost|127\.)/.test(location.hostname))return;
  fetch(SUPABASE_URL+"/rest/v1/rpc/track_visit",{method:"POST",headers:HDR,body:JSON.stringify({p_view:v}),keepalive:true}).catch(()=>{})}
-const VIEW_PL={start:"Start",rezerwacje:"Rezerwacje",r4b4n:"r4b4n",prywatnosc:"Prywatność",inne:"inne"};
+const VIEW_PL={start:"Start",rezerwacje:"Rezerwacje",r4b4n:"r4b4n",prywatnosc:"Prywatność",lista:"Lista",inne:"inne"};
 async function loadStats(){const box=document.getElementById("abar-stats");if(!box)return;
  try{const x=await fetch(SUPABASE_URL+"/rest/v1/rpc/visit_stats",{method:"POST",headers:AH(),body:"{}"});
   if(!x.ok)throw new Error(x.status);const s=(await x.json())[0]||{};
@@ -645,3 +646,87 @@ async function loadStats(){const box=document.getElementById("abar-stats");if(!b
  const upd=updAdminBar;updAdminBar=function(){upd();if(!abar.hidden&&!box.dataset.loaded){box.dataset.loaded="1";loadStats()}if(abar.hidden)delete box.dataset.loaded};
  updAdminBar()})();
 
+
+// ===== Lista na wejście (13.12.2026): przyciski dla gości i panel dla administratora =====
+// Gość zapisuje się na podstronie /lista/ (funkcja lista_zapisz w bazie pilnuje limitu, terminu i duplikatów).
+var LISTY={},LROWS=null,LDATE=null,LSZUKAJ="";
+function listaOtwarta(k){const L=LISTY[k];return L&&L.active&&new Date(L.closes_at)>new Date()?L:null}
+async function loadListy(){
+ try{const x=await fetch(SUPABASE_URL+"/rest/v1/guest_list_events?select=*&order=event_date.asc",{headers:HDR});
+  if(x.ok){LISTY={};(await x.json()).forEach(r=>{LISTY[r.event_date]=r})}}catch(e){}
+ drawListaLink();try{drawLista()}catch(e){}}
+function drawListaLink(){const a=$("r4lista");if(!a)return;
+ const k=Object.keys(LISTY).sort().find(d=>listaOtwarta(d));if(!k){a.hidden=true;return}
+ const L=LISTY[k],t=(typeof EV!=="undefined"&&EV[k])||"najbliższą imprezę";
+ $("r4lista-k").textContent="Lista na "+t+" · "+(+k.slice(8,10))+"."+k.slice(5,7);
+ $("r4lista-b").textContent="Z listą wbijasz za "+L.price_list+" zł zamiast "+L.price_door;
+ a.href="/lista/?d="+k;a.hidden=false}
+function lNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l")}
+async function lCall(path,method,body){
+ const x=await fetch(SUPABASE_URL+"/rest/v1/"+path,{method,headers:{...AH(),"Prefer":"return=minimal"},body:body?JSON.stringify(body):undefined});
+ if(x.status===401||x.status===403){logoutAdmin();alert("Sesja wygasła. Zaloguj się ponownie.");return false}
+ if(x.status===409){alert("Ta osoba już jest na liście.");return false}
+ if(!x.ok){alert("Nie udało się (HTTP "+x.status+"). Spróbuj ponownie.");return false}
+ return true}
+async function loadLista(){if(!LDATE){LROWS=[];return}
+ try{const x=await fetch(SUPABASE_URL+"/rest/v1/guest_list?select=id,first_name,last_name,position,checked_in,added_by_admin,created_at&event_date=eq."+LDATE,{headers:AH()});
+  if(x.status===401||x.status===403){LROWS=null;return}LROWS=x.ok?await x.json():null}catch(e){LROWS=null}}
+function drawLista(){const box=$("ladm");if(!box)return;
+ if(!isAdmin()){box.hidden=true;box.innerHTML="";LROWS=null;return}
+ const ks=Object.keys(LISTY).sort();if(!ks.length){box.hidden=true;return}
+ const today=new Date(Date.now()-864e5).toISOString().slice(0,10);
+ if(!LDATE||!LISTY[LDATE])LDATE=ks.find(k=>k>=today)||ks[ks.length-1];
+ box.hidden=false;
+ if(LROWS===null&&!box.dataset.loading){box.dataset.loading="1";loadLista().then(()=>{delete box.dataset.loading;drawLista()});
+  if(!box.innerHTML)box.textContent="Wczytywanie listy…";return}
+ const L=LISTY[LDATE],rows=(LROWS||[]).slice().sort((a,b)=>lNorm(a.last_name+" "+a.first_name)<lNorm(b.last_name+" "+b.first_name)?-1:1);
+ const weszlo=rows.filter(r=>r.checked_in).length,otw=listaOtwarta(LDATE);
+ const zt=new Date(L.closes_at).toLocaleString("pl-PL",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"});
+ const fokus=document.activeElement&&document.activeElement.id==="l-q";
+ box.innerHTML="";
+ const h=document.createElement("h2");h.textContent="Lista na wejście · "+((typeof EV!=="undefined"&&EV[LDATE])||"")+" ("+(+LDATE.slice(8,10))+"."+LDATE.slice(5,7)+")";
+ const st=document.createElement("p");st.className="l-stat";
+ st.innerHTML="Wpisanych: <b></b> · Weszło: <b></b> · Zapisy: <span></span>";
+ st.children[0].textContent=rows.length+"/"+L.max_spots;st.children[1].textContent=weszlo+"/"+rows.length;
+ st.children[2].textContent=(otw?"otwarte do ":(L.active?"zakończone ":"wstrzymane, termin "))+zt;
+ const bar=document.createElement("div");bar.className="l-bar";
+ if(ks.length>1){const s=document.createElement("select");ks.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;if(k===LDATE)o.selected=true;s.append(o)});
+  s.onchange=()=>{LDATE=s.value;LROWS=null;drawLista()};bar.append(s)}
+ const q=document.createElement("input");q.id="l-q";q.type="search";q.placeholder="Szukaj nazwiska lub imienia…";q.value=LSZUKAJ;q.setAttribute("aria-label","Szukaj na liście");
+ q.oninput=()=>{LSZUKAJ=q.value;filtr()};
+ bar.append(q,
+  mkBtn("Odśwież",async()=>{LROWS=null;await loadLista();drawLista()}),
+  mkBtn("Drukuj listę",()=>lDrukuj(rows,L)),
+  mkBtn(L.active?"Wstrzymaj zapisy":"Wznów zapisy",async()=>{if(await lCall("guest_list_events?event_date=eq."+LDATE,"PATCH",{active:!L.active})){L.active=!L.active;drawListaLink();drawLista()}}));
+ const a=document.createElement("a");a.href="/lista/?d="+LDATE;a.target="_blank";a.rel="noopener";a.textContent="Strona listy ↗";a.style.fontSize="12px";a.style.color="inherit";bar.append(a);
+ const list=document.createElement("div");list.className="l-list";
+ if(!rows.length){const e=document.createElement("p");e.className="l-empty";e.textContent="Nikt jeszcze się nie wpisał.";list.append(e)}
+ rows.forEach(r=>{const row=document.createElement("label");row.className="l-row"+(r.checked_in?" in":"");row.dataset.q=lNorm(r.first_name+" "+r.last_name+" "+r.last_name+" "+r.first_name);
+  const c=document.createElement("input");c.type="checkbox";c.checked=r.checked_in;c.title="Wszedł";
+  c.onchange=async()=>{const v=c.checked;if(await lCall("guest_list?id=eq."+r.id,"PATCH",{checked_in:v})){r.checked_in=v;row.classList.toggle("in",v);
+   const w=rows.filter(x=>x.checked_in).length;st.children[1].textContent=w+"/"+rows.length}else c.checked=!v};
+  const n=document.createElement("span");n.className="l-n";const b=document.createElement("b");b.textContent=r.last_name;n.append(b," "+r.first_name);
+  const m=document.createElement("span");m.className="l-m";m.textContent="#"+(r.position||"–")+(r.added_by_admin?" · dopisany":"");
+  const d=document.createElement("button");d.type="button";d.className="btn";d.textContent="Usuń";
+  d.onclick=async ev=>{ev.preventDefault();if(!confirm("Usunąć z listy: "+r.first_name+" "+r.last_name+"?"))return;
+   if(await lCall("guest_list?id=eq."+r.id,"DELETE")){LROWS=LROWS.filter(x=>x.id!==r.id);drawLista()}};
+  row.append(c,n,m,d);list.append(row)});
+ const add=document.createElement("form");add.className="l-add";
+ const fi=document.createElement("input");fi.placeholder="Imię";fi.maxLength=40;fi.required=true;
+ const la=document.createElement("input");la.placeholder="Nazwisko";la.maxLength=60;la.required=true;
+ const sb=document.createElement("button");sb.className="btn";sb.textContent="Dopisz";
+ add.onsubmit=async ev=>{ev.preventDefault();const f=fi.value.trim().replace(/\s+/g," "),l=la.value.trim().replace(/\s+/g," ");if(!f||!l)return;
+  const pos=Math.max(0,...(LROWS||[]).map(x=>x.position||0))+1;
+  if(await lCall("guest_list","POST",{event_date:LDATE,first_name:f,last_name:l,position:pos,added_by_admin:true})){LROWS=null;await loadLista();drawLista()}};
+ add.append(fi,la,sb);
+ box.append(h,st,bar,list,add);
+ function filtr(){const t=lNorm(LSZUKAJ.trim());list.querySelectorAll(".l-row").forEach(x=>{x.hidden=!!t&&!x.dataset.q.includes(t)})}
+ filtr();if(fokus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+function lDrukuj(rows,L){const w=window.open("","_blank");if(!w){alert("Przeglądarka zablokowała nowe okno.");return}
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const t=((typeof EV!=="undefined"&&EV[LDATE])||"Lista")+" – "+LDATE;
+ w.document.write("<!doctype html><html lang=pl><meta charset=utf-8><title>"+esc(t)+"</title><style>body{font:14px Arial,sans-serif;margin:24px}h1{font-size:18px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px 8px;text-align:left}td.c{width:40px}</style><h1>Lista na wejście: "+esc(t)+" · "+rows.length+"/"+L.max_spots+" · cena z listy "+L.price_list+" zł</h1><table><tr><th>#</th><th>Nazwisko</th><th>Imię</th><th>Wszedł</th></tr>"+
+  rows.map((r,i)=>"<tr><td>"+(i+1)+"</td><td><b>"+esc(r.last_name)+"</b></td><td>"+esc(r.first_name)+"</td><td class=c>"+(r.checked_in?"✓":"")+"</td></tr>").join("")+"</table><script>print()<\/script>");
+ w.document.close()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&isAdmin()&&LROWS!==null){LROWS=null;drawLista()}});
+loadListy();

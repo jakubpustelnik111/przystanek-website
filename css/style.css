@@ -693,3 +693,29 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 .skad-opts input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 .rq .skad #f-skad-inne{margin-top:6px;padding:6px 9px;font-size:13px}
 @media(max-width:600px){.rq .skad-opts label{font-size:12px}.skad-opts span{padding:8px 11px}.rq .skad #f-skad-inne{font-size:16px}}
+
+/* ===== Lista na wejście (13.12.2026) ===== */
+.evm-links .evm-lista{flex:1 1 100%;background:linear-gradient(90deg,#1fa35c,#a6e34a);color:#111;font:800 14px/1.2 Unbounded,sans-serif;padding:14px 16px;border:1px solid var(--line)}
+.r4lista{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#16803f,#1fa35c 55%,#a6e34a);color:#fff;text-decoration:none}
+.r4lista .rl-k{font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.r4lista b{font:800 clamp(15px,2.2vw,20px)/1.2 Unbounded,sans-serif}
+.r4lista .rl-c{font:800 13px/1 Unbounded,sans-serif;background:#111;color:#fff;padding:10px 14px;white-space:nowrap}
+.r4lista:hover .rl-c{background:#fff;color:#111}
+@media(max-width:600px){.r4lista{grid-template-columns:1fr auto}.r4lista .rl-k{grid-column:1/-1}}
+.ladm h2{font-size:18px;margin:0 0 6px}
+.ladm .l-stat{font-size:13px;margin:0 0 12px}
+.ladm .l-stat b{font-family:Unbounded,sans-serif}
+.ladm .l-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ladm .l-bar input{flex:1 1 200px;width:auto;margin:0}
+.ladm .l-bar .btn,.ladm .l-add .btn{padding:8px 12px;font-size:12px}
+.ladm .l-list{border-top:1px solid var(--line);max-height:60vh;overflow:auto}
+.ladm .l-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px dashed color-mix(in srgb,var(--line) 35%,transparent);font-size:14px}
+.ladm .l-row.in{opacity:.55}
+.ladm .l-row.in .l-n{text-decoration:line-through}
+.ladm .l-row input{width:24px;height:24px;margin:0;accent-color:#16803f}
+.ladm .l-n b{font-weight:700}
+.ladm .l-m{font-size:11.5px;opacity:.75;white-space:nowrap}
+.ladm .l-row button{padding:4px 8px;font-size:11px}
+.ladm .l-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ladm .l-add input{flex:1 1 140px;width:auto;margin:0}
+.ladm .l-empty{padding:12px 0;font-size:13px;opacity:.8}

@@ -1,0 +1,16 @@
+-- 13.12.2026: lista na wejście (pierwsza: 2FACES vol. 2, 19.12.2026). Uruchomione w Supabase jako migracje
+-- "lista_na_wejscie" i "track_visit_lista". Ten plik to kopia do wglądu.
+-- Tabele: guest_list_events (ustawienia listy: limit, termin zamknięcia zapisów, ceny, line-up 1st/2nd face, active)
+--         guest_list (wpisy: imię, nazwisko, numer, wszedł, dopisany przez admina, hash IP)
+-- Gość zapisuje się tylko przez funkcję lista_zapisz(p_event, p_imie, p_nazwisko), która pilnuje:
+--   terminu (closes_at), limitu (max_spots), duplikatów imię+nazwisko, poprawności imienia i nazwiska,
+--   max 3 wpisów z jednego IP na wydarzenie, max 2 z jednego IP w 10 minut, max 12 wpisów na 10 minut łącznie.
+-- Publicznie widać tylko liczbę wpisów: lista_stan(p_event). Nazwiska widzi wyłącznie administrator (RLS is_admin()).
+-- Wpisy kasuje codziennie zadanie pg_cron "lista-sprzatanie" (7 dni po wydarzeniu).
+--
+-- Nowa lista na kolejne wydarzenie r4b4n (np. 16.01.2027):
+-- insert into public.guest_list_events(event_date, max_spots, closes_at, price_list, price_door, face1, face2)
+-- values ('2027-01-16', 35, '2027-01-16 15:00:00 Europe/Warsaw', 20, 30, null, null);
+--
+-- Podgląd listy w bazie:
+-- select position, last_name, first_name, checked_in, created_at from public.guest_list where event_date='2026-12-19' order by last_name;
