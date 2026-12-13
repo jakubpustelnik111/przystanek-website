@@ -2,7 +2,7 @@
 // Wybór zapisujemy w localStorage („pdp_zgoda”) na 12 miesięcy; zmienić go można linkiem „Ustawienia prywatności” w stopce.
 (function () {
   "use strict";
-  var CLARITY_ID = ""; // identyfikator projektu z clarity.microsoft.com (puste = Clarity wyłączone)
+  var CLARITY_ID = "zshdasx978"; // identyfikator projektu z clarity.microsoft.com (puste = Clarity wyłączone)
   var KLUCZ = "pdp_zgoda", WAZNOSC = 365 * 864e5;
   var KONFIG = {
     endpoint: "https://pdexenoprsleniazvxic.supabase.co/rest/v1/ux_events",
