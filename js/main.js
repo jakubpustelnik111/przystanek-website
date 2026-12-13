@@ -338,7 +338,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
  if(!sel){msg.textContent="Najpierw wybierz datę w kalendarzu.";return}
  if(EV[sel]||busy.has(sel)||VEV[sel]){msg.textContent="Ten termin jest zajęty. Wybierz inną datę.";sel=null;showSel();draw();return}
  const r={date:sel,title:g("f-title"),mail:g("f-mail"),phone:g("f-phone"),details:g("f-note"),open:$("f-open").checked,pub:g("f-pub")};
- {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (100 zł za 1 h grania)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
+ {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (od 100 zł za 1 h grania, cena do ustalenia indywidualnie)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
  if(!r.title||!r.mail||!r.phone){msg.textContent="Napisz, jaka to impreza, i podaj e-mail oraz numer telefonu.";return}
  if(!/^\S+@\S+\.\S+$/.test(r.mail)){msg.textContent="Sprawdź adres e-mail.";return}
  if(r.phone.replace(/\D/g,"").length<6){msg.textContent="Podaj poprawny numer telefonu.";return}
