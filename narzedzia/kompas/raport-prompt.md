@@ -6,6 +6,9 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
 1. Supabase, projekt `pdexenoprsleniazvxic`:
    - `select kompas_raport('przystanek', now() - interval '7 days', now());` (bieżący tydzień)
    - to samo dla poprzedniego tygodnia (`now() - interval '14 days'`, `now() - interval '7 days'`) – do porównania
+   - **osobno telefon i komputer** (od 13.12 strona ma inny układ na telefonie – menu na dole, galerie przewijane palcem; na komputerze bez zmian):
+     `select kompas_raport('przystanek', now() - interval '7 days', now(), 'mobile');` i to samo z `'desktop'` (bez 4. argumentu = wszystkie urządzenia).
+     Clarity: wymiar `Device` w `clarity_dzien` (Mobile / PC / Tablet).
    - odpowiedzi „Skąd o nas wiesz?” (kolumna `reservations.source`, od 13.12) – tylko zliczenia, bez danych osób:
      `select coalesce(nullif(trim(source),''),'(bez odpowiedzi)') skad, count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com' group by 1 order by 2 desc;`
      to samo od 13.12 do dziś (narastająco). Jeśli są odpowiedzi: słupki „Skąd klienci o nas wiedzą” i zdanie w „Najważniejsze w skrócie”; porównaj z wejściami z Google/Instagrama w Kompasie i Clarity. Przy kilku odpowiedziach pisz, że to pojedyncze głosy. Brak odpowiedzi też jest informacją (ile zgłoszeń pole pominęło).
@@ -24,6 +27,12 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
 - Konkretnie i szczerze, bez komplementów. Liczby z danych, z porównaniem do poprzedniego tygodnia.
 - Przy małej liczbie wizyt (mniej niż ok. 30) napisz wprost w „Skąd są te liczby”, że to wskazówki, nie pewne wnioski.
 - Nie wymyślaj przyczyn, których dane nie pokazują; hipotezę nazwij hipotezą.
+
+## Telefon i komputer
+- W każdym raporcie tabela „Telefon i komputer” (pole `tabela` albo drugi blok słupków): wiersze = kroki i wskaźniki, kolumny = Telefon, Komputer, „Co to znaczy”. Wskaźniki: wizyty, doszli do połowy strony głównej, obejrzeli opinie, otworzyli Rezerwacje, wybrali datę, zaczęli formularz, wysłali, czas aktywny (mediana), wściekłe i martwe kliknięcia, błędy JS.
+- Porównuj odsetki, nie same liczby (telefonów jest więcej). Jeśli któreś urządzenie ma mniej niż ok. 10 wizyt w tygodniu, napisz, że dla niego to pojedyncze przypadki.
+- Zalecenia przypisuj do urządzenia („na telefonie…”), gdy problem występuje tylko na jednym z nich.
+- Do zmian wersji na telefon (commity od 2e40764, 12–13.12) porównuj tygodnie przed i po tylko tam, gdzie dane sprzed zmiany istnieją (Kompas zbiera od 13.12, więc „przed” jest tylko w Google Search Console i liczniku zakładek, bez podziału na urządzenia).
 
 ## Forma: raport HTML z szablonu
 1. Przygotuj plik JSON w formacie `narzedzia/kompas/przyklad-raportu.json` (ten sam układ pól):

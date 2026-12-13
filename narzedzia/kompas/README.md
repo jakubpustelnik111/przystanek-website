@@ -42,7 +42,7 @@ Zbudowane tak, żeby dało się wstawić na stronę dowolnego klienta: zmieniasz
 
 ## Raport
 
-`select kompas_raport('przystanek', now() - interval '7 days', now());` zwraca jeden JSON z:
+`select kompas_raport('przystanek', now() - interval '7 days', now());` (opcjonalny 4. argument: `'mobile'` albo `'desktop'` – tylko telefon lub komputer) zwraca jeden JSON z:
 sesjami, urządzeniami, odsłonami, źródłami, lejkiem rezerwacji, przewinięciem, sekcjami (zasięg i czas), kliknięciami, wściekłymi i martwymi kliknięciami, polami formularza, opcjami, komunikatami formularza, błędami JS i czasem aktywnym.
 
 Wnioski z tego JSON-a pisze Claude według `raport-prompt.md` (co tydzień automatycznie albo na żądanie). Funkcja jest dostępna tylko dla właściciela bazy, nie dla gości strony.

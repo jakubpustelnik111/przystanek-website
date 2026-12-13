@@ -26,9 +26,11 @@ grant insert on public.ux_events to anon, authenticated;
 grant select on public.ux_events to authenticated;
 
 -- Podsumowanie za okres (do raportów). Tylko dla właściciela bazy (MCP / panel SQL), nie dla gości.
-create or replace function public.kompas_raport(p_site text, p_od timestamptz, p_do timestamptz)
+-- p_urz: null = wszystkie urządzenia, 'mobile' = telefon, 'desktop' = komputer.
+drop function if exists public.kompas_raport(text, timestamptz, timestamptz);
+create or replace function public.kompas_raport(p_site text, p_od timestamptz, p_do timestamptz, p_urz text default null)
 returns jsonb language sql stable security definer set search_path = public as $$
-with e as (select * from ux_events where site = p_site and at >= p_od and at < p_do),
+with e as (select * from ux_events where site = p_site and at >= p_od and at < p_do and (p_urz is null or device = p_urz)),
 s as (select sid, min(device) device, min(at) start, max(at) koniec,
              bool_or(type='goal' and target='wybor_daty') data_wybrana,
              bool_or(type='form_start') form_start,
@@ -38,6 +40,7 @@ s as (select sid, min(device) device, min(at) start, max(at) koniec,
       from e group by sid)
 select jsonb_build_object(
  'okres', jsonb_build_object('od', p_od, 'do', p_do),
+ 'urzadzenie', coalesce(p_urz, 'wszystkie'),
  'sesje', (select count(*) from s),
  'urzadzenia', (select coalesce(jsonb_object_agg(coalesce(device,'?'), n),'{}') from (select device, count(*) n from s group by device) x),
  'odslony', (select coalesce(jsonb_object_agg(path, n),'{}') from (select path, count(*) n from e where type='view' group by path order by n desc limit 15) x),
@@ -61,7 +64,7 @@ select jsonb_build_object(
  'czas_aktywny_s', (select jsonb_build_object('mediana', percentile_cont(0.5) within group (order by val), 'srednia', round(avg(val))) from (select sid, sum(val) val from e where type='time' group by sid) x)
 );
 $$;
-revoke all on function public.kompas_raport(text, timestamptz, timestamptz) from public, anon, authenticated;
+revoke all on function public.kompas_raport(text, timestamptz, timestamptz, text) from public, anon, authenticated;
 
 -- Sprzątanie: zdarzenia starsze niż 180 dni (wywoływane przez raport tygodniowy).
 create or replace function public.kompas_sprzatanie() returns integer language sql security definer set search_path = public as $$
