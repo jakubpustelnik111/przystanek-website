@@ -449,7 +449,9 @@ function drawV(){
   .sort((a,b)=>String(a.event_date)<String(b.event_date)?-1:1);
  // gość widzi 3 najbliższe wydarzenia; reszta po kliknięciu "Pokaż wszystkie"
  const pub=rows,MAXV=3;
- const shown=isAdm||vAll?pub:pub.slice(0,MAXV),more=pub.length-shown.length;
+ // na telefonie: wszystkie nadchodzące w galerii przewijanej palcem (bez "Pokaż wszystkie")
+ const mobV=!isAdm&&matchMedia("(max-width:600px)").matches;
+ const shown=isAdm||vAll||mobV?pub:pub.slice(0,MAXV),more=pub.length-shown.length;
  if(!rows.length){const p=document.createElement("p");p.className="vempty";p.append("Brak zaplanowanych wydarzeń. Zajrzyj na ");
   const a=document.createElement("a");a.href=FB_PAGE;a.target="_blank";a.rel="noopener";a.textContent="nasz Facebook ↗";p.append(a);box.append(p)}
  shown.forEach(r=>{const k=String(r.event_date).slice(0,10);
@@ -478,7 +480,23 @@ function drawV(){
  if(!isAdm&&(more>0||vAll&&pub.length>MAXV)){const p=document.createElement("p");p.className="vmore";
   const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=vAll?"Pokaż mniej":"Pokaż wszystkie ("+pub.length+") ↓";
   b.onclick=()=>{vAll=!vAll;drawV();if(!vAll)$("start-wydarzenia").scrollIntoView({behavior:"smooth",block:"start"})};p.append(b);box.append(p)}
+ vKropki(mobV&&shown.length>1?shown.length:0);
  $("vadm").hidden=!isAdm;updAdminBar()}
+// Galeria wydarzeń na telefonie: aktywna karta na środku, kropki pod spodem
+function vKropki(n){
+ const box=$("vlist");let d=$("vdots");
+ if(!n){if(d)d.remove();box.classList.remove("vgal");box.onscroll=null;return}
+ if(!d){d=document.createElement("div");d.id="vdots";d.className="vdots";box.after(d)}
+ d.innerHTML="";box.classList.add("vgal");
+ const karty=[...box.querySelectorAll(".vcard")];
+ karty.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Wydarzenie "+(i+1)+" z "+n);
+  b.onclick=()=>box.scrollTo({left:c.offsetLeft-(box.clientWidth-c.offsetWidth)/2,behavior:"smooth"});d.append(b)});
+ const ustaw=()=>{const s=box.scrollLeft+box.clientWidth/2;let best=0,bd=1e9;
+  karty.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft+c.offsetWidth/2-s);if(dd<bd){bd=dd;best=i}});
+  karty.forEach((c,i)=>c.classList.toggle("cur",i===best));[...d.children].forEach((b,i)=>b.classList.toggle("on",i===best))};
+ let raf=0;box.onscroll=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(ustaw)};
+ box.scrollLeft=0;ustaw()}
+try{matchMedia("(max-width:600px)").addEventListener("change",()=>{try{drawV()}catch(e){}})}catch(e){}
 async function loadVenue(){
  try{const x=await fetch(SUPABASE_URL+"/rest/v1/venue_events?select=*&order=event_date.asc",{headers:HDR});
   if(x.ok){VROWS=await x.json();VEV={};VROWS.forEach(r=>{VEV[String(r.event_date).slice(0,10)]=r.title})}}

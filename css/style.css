@@ -664,6 +664,13 @@ footer.site-foot{display:block;padding:28px 22px 18px}
  /* wydarzenia i opinie: karty przewijane w bok */
  .vlist{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
  .vlist>.vcard{flex:0 0 86%;scroll-snap-align:start}
+ /* galeria wydarzeń: aktywna karta na środku, sąsiednie wychodzą po bokach */
+ .vlist.vgal{gap:8px;padding:4px 10vw 8px;scroll-padding:0 10vw}
+ .vlist.vgal>.vcard{flex:0 0 80vw;scroll-snap-align:center;scroll-snap-stop:always;transition:transform .25s,opacity .25s;transform:scale(.93);opacity:.5}
+ .vlist.vgal>.vcard.cur{transform:none;opacity:1}
+ .vdots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+ .vdots button{width:8px;height:8px;padding:0;border:1px solid var(--line);background:transparent;border-radius:50%;cursor:pointer;transition:width .2s}
+ .vdots button.on{width:22px;border-radius:4px;background:linear-gradient(90deg,var(--pink),var(--acc));border-color:transparent}
  .vlist>.vmore{flex:0 0 auto;display:flex;align-items:center;margin:0;scroll-snap-align:end}
  .vlist>.vmore .btn{white-space:nowrap}
  .op-list{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
