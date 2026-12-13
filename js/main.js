@@ -212,7 +212,7 @@ const AH=()=>({"apikey":SUPABASE_KEY,"Content-Type":"application/json","Authoriz
 function logoutAdmin(){adminTok=null;adminRows=null;try{sessionStorage.removeItem("pdp_adm")}catch(e){}list();drawE();try{drawV()}catch(e){}}
 async function loadAdmin(){
  if(!adminTok){adminRows=null;return}
- try{const x=await fetch(SUPABASE_URL+"/rest/v1/reservations?select=id,event_date,title,email,phone,note,status,is_public,public_desc&order=event_date.asc",{headers:AH()});
+ try{const x=await fetch(SUPABASE_URL+"/rest/v1/reservations?select=id,event_date,title,email,phone,note,source,status,is_public,public_desc&order=event_date.asc",{headers:AH()});
   if(x.status===401||x.status===403){logoutAdmin();return}
   if(!x.ok)throw new Error("HTTP "+x.status);
   adminRows=await x.json()}
@@ -255,7 +255,7 @@ try{drawAdmBlk()}catch(e){}
    const h=document.createElement("b");h.textContent=fmtD(r.event_date)+" · "+r.title;
    const st=document.createElement("span");st.className="st";st.textContent=r.status==="pending"?"oczekuje":(r.is_public?"potwierdzona · otwarte":"potwierdzona · prywatne");
    const info=document.createElement("small");
-   info.textContent=[r.email,r.phone,r.note,r.public_desc?"Opis publiczny: "+r.public_desc:""].filter(Boolean).join(" · ");
+   info.textContent=[r.email,r.phone,r.note,r.public_desc?"Opis publiczny: "+r.public_desc:"","Skąd o nas wie: "+(r.source||"nie podano")].filter(Boolean).join(" · ");
    t.append(h,st,info);
    const a=document.createElement("div");a.className="acts";
    if(r.status==="pending")a.append(mkBtn("Potwierdź",()=>confirmRes(r)));
@@ -321,6 +321,14 @@ function rqSteps(){const s1=!!sel,s2=["f-title","f-mail","f-phone"].every(i=>$(i
 ["f-title","f-mail","f-phone"].forEach(i=>$(i).addEventListener("input",rqSteps));
 $("f-cat").onchange=()=>{$("f-cat-info").hidden=!$("f-cat").checked};
 $("f-dj").onchange=()=>{$("f-dj-info").hidden=!$("f-dj").checked};
+// „Skąd o nas wiesz?” – nieobowiązkowe; drugie kliknięcie odznacza, „Inne” pokazuje pole tekstowe
+function skadVal(){const r=document.querySelector('input[name="skad"]:checked');if(!r)return null;
+ if(r.value==="Inne"){const t=$("f-skad-inne").value.trim();return ("Inne"+(t?": "+t:"")).slice(0,80)}return r.value}
+function skadUpd(){const r=document.querySelector('input[name="skad"]:checked');$("f-skad-inne").hidden=!(r&&r.value==="Inne");$("f-skad").classList.toggle("has",!!r)}
+document.querySelectorAll('input[name="skad"]').forEach(i=>{
+ i.closest("label").addEventListener("pointerdown",()=>{i.dataset.was=i.checked?"1":""});
+ i.addEventListener("click",()=>{if(i.dataset.was==="1"){i.checked=false;i.dataset.was=""}skadUpd();if(i.checked&&i.value==="Inne")$("f-skad-inne").focus()})});
+function skadReset(){document.querySelectorAll('input[name="skad"]').forEach(i=>i.checked=false);$("f-skad-inne").value="";skadUpd()}
 async function sendMail(p){
  const x=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:p})});
@@ -337,7 +345,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
  if($("f-www").value||Date.now()-FORM_T0<4000){msg.textContent="Dziękujemy! Prośba o rezerwację została wysłana.";return}
  if(!sel){msg.textContent="Najpierw wybierz datę w kalendarzu.";return}
  if(EV[sel]||busy.has(sel)||VEV[sel]){msg.textContent="Ten termin jest zajęty. Wybierz inną datę.";sel=null;showSel();draw();return}
- const r={date:sel,title:g("f-title"),mail:g("f-mail"),phone:g("f-phone"),details:g("f-note"),open:$("f-open").checked,pub:g("f-pub")};
+ const r={date:sel,title:g("f-title"),mail:g("f-mail"),phone:g("f-phone"),details:g("f-note"),open:$("f-open").checked,pub:g("f-pub"),skad:skadVal()};
  {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (cena do ustalenia indywidualnie)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
  if(!r.title||!r.mail||!r.phone){msg.textContent="Napisz, jaka to impreza, i podaj e-mail oraz numer telefonu.";return}
  if(!/^\S+@\S+\.\S+$/.test(r.mail)){msg.textContent="Sprawdź adres e-mail.";return}
@@ -346,15 +354,15 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
  const btn=$("send");btn.disabled=true;msg.textContent="Wysyłanie…";
  try{
   const x=await fetch(SUPABASE_URL+"/rest/v1/reservations",{method:"POST",headers:{...HDR,"Prefer":"return=minimal"},
-   body:JSON.stringify({event_date:r.date,title:r.title,email:r.mail,phone:r.phone,note:r.details||null,is_public:r.open,public_desc:r.open?r.pub:null,status:"pending"})});
+   body:JSON.stringify({event_date:r.date,title:r.title,email:r.mail,phone:r.phone,note:r.details||null,source:r.skad,is_public:r.open,public_desc:r.open?r.pub:null,status:"pending"})});
   if(!x.ok){const t=await x.text();const code=(t.match(/BAD_EMAIL|BAD_PHONE|DATE_TAKEN|DUPLICATE|LIMIT_EMAIL|LIMIT_GLOBAL|LIMIT_PENDING/)||[])[0];
    if(code){msg.textContent=GUARD_MSG[code];if(code==="DATE_TAKEN"){sel=null;showSel();await loadBusy()}return}
    throw new Error("HTTP "+x.status+" "+t.slice(0,160))}
   try{await sendMail({subject:"Rezerwacja – "+fmtD(r.date)+" – "+r.title,date:fmtD(r.date),title:r.title,email:r.mail,reply_to:r.mail,phone:r.phone,
-   details:r.details||"-",event_type:r.open?"otwarte":"prywatne",public_desc:r.open?r.pub:"-"})}
+   details:(r.details?r.details+"\n\n":"")+"Skąd o nas wie: "+(r.skad||"nie podano"),event_type:r.open?"otwarte":"prywatne",public_desc:r.open?r.pub:"-"})}
   catch(e){console.error("powiadomienie e-mail:",e)}   // prośba i tak jest zapisana w panelu administratora
   msg.textContent="Dziękujemy! Prośba o rezerwację na "+fmtD(r.date)+" została wysłana. Termin zostanie potwierdzony przez właściciela – odpowiemy na podany e-mail zwykle w ciągu 24 h.";
-  sel=null;showSel();["f-title","f-mail","f-phone","f-note","f-pub"].forEach(i=>$(i).value="");$("f-open").checked=false;$("f-pub-wrap").hidden=true;["f-cat","f-dj"].forEach(i=>{$(i).checked=false;$(i+"-info").hidden=true});rqSteps();
+  sel=null;showSel();["f-title","f-mail","f-phone","f-note","f-pub"].forEach(i=>$(i).value="");$("f-open").checked=false;$("f-pub-wrap").hidden=true;["f-cat","f-dj"].forEach(i=>{$(i).checked=false;$(i+"-info").hidden=true});rqSteps();skadReset();
   await loadAdmin();draw();list();
  }catch(e){console.error("reservation:",e);msg.textContent="Nie udało się wysłać prośby ("+e.message+"). Spróbuj ponownie za chwilę albo zadzwoń: 607 415 412."}
  finally{btn.disabled=false}};

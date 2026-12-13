@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=74"><link rel="canonical" href="https://przystanekduzypokoj.pl/rezerwacje/">
+<link rel="stylesheet" href="/css/style.css?v=75"><link rel="canonical" href="https://przystanekduzypokoj.pl/rezerwacje/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["NightClub","EventVenue"],"@id":"https://przystanekduzypokoj.pl/#sala","name":"Przystanek Duży Pokój",
 "description":"Sala na imprezy i klub w centrum Poznania, pod rondem Kaponiera: wynajem sali 116 m² na urodziny, imprezy prywatne, koncerty, DJ sety i turnieje darta. Bez limitu godzin, własny alkohol.",
@@ -164,6 +164,10 @@
     <label class="opt"><input type="checkbox" id="f-dj" aria-controls="f-dj-info"><span>DJ na imprezę</span></label>
    </div>
    <div id="f-pub-wrap" hidden><label for="f-pub">Opis wydarzenia – pojawi się na stronie obok daty</label><textarea id="f-pub" rows="2" maxlength="200" placeholder="np. Techno night – wstęp wolny"></textarea></div>
+   <fieldset class="skad" id="f-skad"><legend>Skąd o nas wiesz? <span>(opcjonalnie)</span></legend>
+    <div class="skad-opts"><label><input type="radio" name="skad" value="Google"><span>Google</span></label><label><input type="radio" name="skad" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="skad" value="Facebook"><span>Facebook</span></label><label><input type="radio" name="skad" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="skad" value="Od znajomych"><span>Od znajomych</span></label><label><input type="radio" name="skad" value="Byłem/am tu na wydarzeniu"><span>Byłem/am tu na wydarzeniu</span></label><label><input type="radio" name="skad" value="Inne"><span>Inne</span></label></div>
+    <input id="f-skad-inne" maxlength="60" placeholder="Napisz, skąd" aria-label="Skąd o nas wiesz – inne" hidden>
+   </fieldset>
    <div class="price" aria-live="polite">
     <div class="pr-row"><span>Wynajem sali</span><b class="pr-hot">od 1100 zł</b></div>
     <div class="pr-row"><span>Kaucja, zwracana po imprezie</span><b>1000 zł</b></div>
@@ -172,7 +176,7 @@
    </div>
    <button type="button" class="rq-send" id="send">Wyślij prośbę o rezerwację</button>
    <p class="resp">Teraz nic nie płacisz · odpowiadamy zwykle w ciągu 24 h · termin potwierdza właściciel</p><div class="msg" id="msg" aria-live="polite"></div>
-   <p class="rodo">Administratorem danych podanych w formularzu (tytuł, e-mail, telefon, szczegóły) jest Paweł Rosół, prowadzący Przystanek Duży Pokój. Dane przetwarzamy wyłącznie w celu obsługi prośby o rezerwację i kontaktu w jej sprawie (art. 6 ust. 1 lit. b RODO). Więcej, w tym o Twoich prawach: <a href="/prywatnosc/">Polityka prywatności</a>.</p></div>
+   <p class="rodo">Administratorem danych podanych w formularzu (tytuł, e-mail, telefon, szczegóły, skąd o nas wiesz) jest Paweł Rosół, prowadzący Przystanek Duży Pokój. Dane przetwarzamy wyłącznie w celu obsługi prośby o rezerwację i kontaktu w jej sprawie (art. 6 ust. 1 lit. b RODO). Więcej, w tym o Twoich prawach: <a href="/prywatnosc/">Polityka prywatności</a>.</p></div>
   </div>
  </div>
  <div class="grid2 wyn">
@@ -353,6 +357,6 @@
  <a href="/r4b4n/" data-v="r4b4n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></svg><span>r4b4n</span></a>
  <a href="/#kontakt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Kontakt</span></a>
 </nav>
-<script src="/js/main.js?v=68"></script>
+<script src="/js/main.js?v=69"></script>
 <script src="/narzedzia/kompas/kompas.js?v=2" defer></script>
 <script src="/js/zgoda.js?v=2" defer></script></body></html>
