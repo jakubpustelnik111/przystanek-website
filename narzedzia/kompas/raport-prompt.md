@@ -10,8 +10,9 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
      `select kompas_raport('przystanek', now() - interval '7 days', now(), 'mobile');` i to samo z `'desktop'` (bez 4. argumentu = wszystkie urządzenia).
      Clarity: wymiar `Device` w `clarity_dzien` (Mobile / PC / Tablet).
    - odpowiedzi „Skąd o nas wiesz?” (kolumna `reservations.source`, od 13.12) – tylko zliczenia, bez danych osób:
-     `select coalesce(nullif(trim(source),''),'(bez odpowiedzi)') skad, count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com' group by 1 order by 2 desc;`
-     to samo od 13.12 do dziś (narastająco). Jeśli są odpowiedzi: słupki „Skąd klienci o nas wiedzą” i zdanie w „Najważniejsze w skrócie”; porównaj z wejściami z Google/Instagrama w Kompasie i Clarity. Przy kilku odpowiedziach pisz, że to pojedyncze głosy. Brak odpowiedzi też jest informacją (ile zgłoszeń pole pominęło).
+     `select coalesce(nullif(split_part(trim(source),':',1),''),'(bez odpowiedzi)') skad, count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com' group by 1 order by 2 desc;`
+     Opcje w formularzu: Google, Instagram, Facebook, TikTok, Od znajomych, Byłem/am tu na wydarzeniu, Inne (z dopiskiem „Inne: …”, maks. 60 znaków – w raporcie tylko ogólny sens dopisków, bez cytowania, jeśli mogą wskazać osobę).
+     To samo od 13.12 do dziś (narastająco). Jeśli są odpowiedzi: słupki „Skąd klienci o nas wiedzą” i zdanie w „Najważniejsze w skrócie”; porównaj z wejściami z Google/Instagrama w Kompasie i Clarity. Przy kilku odpowiedziach pisz, że to pojedyncze głosy. Brak odpowiedzi też jest informacją (ile zgłoszeń pole pominęło).
    - liczba rezerwacji z formularza w tym czasie: `select count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com';` (tylko liczba, bez danych osób)
 2. Microsoft Clarity – dane pobierane automatycznie raz na dobę do tabeli `clarity_dzien` (funkcja `clarity-pobierz`, patrz `clarity/clarity.sql`):
    - `select dzien, m->>'metricName' metryka, m->'information'->0 wartosc from clarity_dzien, jsonb_array_elements(dane) m where site='przystanek' and wymiar='ogolem' and dzien > current_date - 7 order by dzien;`
