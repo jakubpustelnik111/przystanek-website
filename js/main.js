@@ -315,7 +315,7 @@ async function adminLogin(){
  catch(e){msg.textContent="Nie udało się zalogować. Sprawdź e-mail i hasło."}
  finally{btn.disabled=false}}
 $("f-open").onchange=()=>{$("f-pub-wrap").hidden=!$("f-open").checked};
-// catering i DJ: po zaznaczeniu pokazujemy informację (catering prywatnie, DJ 100 zł/h)
+// catering i DJ: po zaznaczeniu pokazujemy informację (catering i DJ: cena ustalana indywidualnie)
 // pasek kroków formularza: 1 termin, 2 kontakt, 3 opcje (opcjonalne – gotowe, gdy 1 i 2 są gotowe)
 function rqSteps(){const s1=!!sel,s2=["f-title","f-mail","f-phone"].every(i=>$(i).value.trim());$("st-1").classList.toggle("done",s1);$("st-2").classList.toggle("done",s2);$("st-3").classList.toggle("done",s1&&s2)}
 ["f-title","f-mail","f-phone"].forEach(i=>$(i).addEventListener("input",rqSteps));
@@ -338,7 +338,7 @@ $("send").onclick=async()=>{const g=id=>$(id).value.trim(),msg=$("msg");
  if(!sel){msg.textContent="Najpierw wybierz datę w kalendarzu.";return}
  if(EV[sel]||busy.has(sel)||VEV[sel]){msg.textContent="Ten termin jest zajęty. Wybierz inną datę.";sel=null;showSel();draw();return}
  const r={date:sel,title:g("f-title"),mail:g("f-mail"),phone:g("f-phone"),details:g("f-note"),open:$("f-open").checked,pub:g("f-pub")};
- {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (od 100 zł za 1 h grania, cena do ustalenia indywidualnie)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
+ {const extra=[$("f-cat").checked?"Catering: TAK (do ustalenia prywatnie)":"",$("f-dj").checked?"DJ: TAK (cena do ustalenia indywidualnie)":""].filter(Boolean).join("\n");if(extra)r.details=(extra+(r.details?"\n\n"+r.details:"")).slice(0,1000)}
  if(!r.title||!r.mail||!r.phone){msg.textContent="Napisz, jaka to impreza, i podaj e-mail oraz numer telefonu.";return}
  if(!/^\S+@\S+\.\S+$/.test(r.mail)){msg.textContent="Sprawdź adres e-mail.";return}
  if(r.phone.replace(/\D/g,"").length<6){msg.textContent="Podaj poprawny numer telefonu.";return}
