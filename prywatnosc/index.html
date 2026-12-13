@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=70"><link rel="canonical" href="https://przystanekduzypokoj.pl/prywatnosc/">
+<link rel="stylesheet" href="/css/style.css?v=71"><link rel="canonical" href="https://przystanekduzypokoj.pl/prywatnosc/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["NightClub","EventVenue"],"@id":"https://przystanekduzypokoj.pl/#sala","name":"Przystanek Duży Pokój",
 "description":"Sala na imprezy i klub w centrum Poznania, pod rondem Kaponiera: wynajem sali 116 m² na urodziny, imprezy prywatne, koncerty, DJ sety i turnieje darta. Bez limitu godzin, własny alkohol.",
@@ -270,8 +270,10 @@
   <p>Dane z prośby o rezerwację przechowujemy do czasu jej rozpatrzenia, a w przypadku potwierdzonej rezerwacji – do zakończenia wydarzenia i rozliczeń, nie dłużej niż 12 miesięcy od daty wydarzenia, chyba że dłuższy okres wynika z przepisów prawa.</p>
   <h2>5. Twoje prawa</h2>
   <p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz wniesienia sprzeciwu. Aby skorzystać z tych praw, napisz na <a href="mailto:przystanekduzypokoj@gmail.com">przystanekduzypokoj@gmail.com</a>. Przysługuje Ci też prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
-  <h2>6. Pliki cookies i pamięć przeglądarki</h2>
-  <p>Strona nie używa cookies reklamowych ani analitycznych. Liczymy jedynie anonimowo, ile razy wyświetlono poszczególne zakładki strony – bez cookies i bez zapisywania danych, które pozwalałyby Cię zidentyfikować. W pamięci Twojej przeglądarki (localStorage, sessionStorage) zapisujemy tylko wybrany motyw jasny/ciemny oraz – wyłącznie dla administratora – sesję logowania do panelu. Serwery dostawców (np. GitHub, Google Fonts) mogą technicznie rejestrować adres IP przy wyświetlaniu strony.</p>
+  <h2 id="analityka">6. Pliki cookies, pamięć przeglądarki i analityka</h2>
+  <p>Strona nie używa cookies reklamowych. Bez Twojej zgody liczymy jedynie anonimowo, ile razy wyświetlono poszczególne zakładki strony – bez zapisywania danych, które pozwalałyby Cię zidentyfikować. W pamięci przeglądarki (localStorage, sessionStorage) zapisujemy wybrany motyw jasny/ciemny, Twoją decyzję w sprawie analityki oraz – wyłącznie dla administratora – sesję logowania do panelu.</p>
+  <p><b>Analityka za Twoją zgodą.</b> Jeśli się zgodzisz, zbieramy informacje o tym, jak korzystasz ze strony, żeby ją ulepszać: które zakładki i sekcje oglądasz i jak długo, jak daleko przewijasz, w co klikasz, w których polach formularza zaczynasz pisać (bez treści, którą wpisujesz) oraz błędy strony. Każda wizyta dostaje losowy identyfikator zapisany w sessionStorage, który znika po zamknięciu karty. Dane trafiają do naszej bazy w Supabase i usuwamy je po 180 dniach. Korzystamy też z narzędzia Microsoft Clarity (mapy kliknięć i nagrania sesji z zamaskowaną treścią pól); Microsoft przetwarza te dane zgodnie ze swoim <a href="https://privacy.microsoft.com/pl-pl/privacystatement" target="_blank" rel="noopener">oświadczeniem o ochronie prywatności</a> i może używać plików cookies. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO); możesz ją w każdej chwili wycofać w <a href="#analityka" data-zgoda>ustawieniach prywatności</a>.</p>
+  <p>Serwery dostawców (np. GitHub, Google Fonts) mogą technicznie rejestrować adres IP przy wyświetlaniu strony.</p>
   <h2>7. Zmiany</h2>
   <p>Możemy aktualizować tę politykę, np. gdy zmienią się usługi, z których korzystamy. Aktualna wersja jest zawsze dostępna na tej stronie.</p>
   <p style="margin-top:22px"><a class="btn" href="/rezerwacje/" style="text-decoration:none;display:inline-block">← Wróć do rezerwacji</a></p>
@@ -310,7 +312,7 @@
    </ul>
   </div>
  </div>
- <div class="ft-bottom"><span>© 2026 Przystanek Duży Pokój</span><a href="/prywatnosc/">Polityka prywatności</a></div>
+ <div class="ft-bottom"><span>© 2026 Przystanek Duży Pokój</span><span class="ft-links"><a href="/prywatnosc/">Polityka prywatności</a><a href="/prywatnosc/#analityka" data-zgoda>Ustawienia prywatności</a></span></div>
 </footer>
 </div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia">
@@ -338,4 +340,6 @@
   </div>
  </div>
 </div>
-<script src="/js/main.js?v=67"></script></body></html>
+<script src="/js/main.js?v=67"></script>
+<script src="/narzedzia/kompas/kompas.js?v=1" defer></script>
+<script src="/js/zgoda.js?v=1" defer></script></body></html>

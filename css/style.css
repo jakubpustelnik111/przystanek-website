@@ -626,3 +626,13 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 .ft-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12px}
 @media(max-width:900px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){footer.site-foot{padding:22px 16px 14px}.ft-grid{gap:18px 16px}.blist{columns:1}}
+/* baner zgody na analitykę */
+.zgoda{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin-left:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--acc);padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;line-height:1.5}
+.zgoda[hidden]{display:none}
+.zgoda p{margin:0 0 10px}
+.zgoda a{color:inherit}
+.zg-btns{display:flex;gap:8px;flex-wrap:wrap}
+.zg-btns button{flex:1 1 140px;padding:10px 12px;font:800 12px Unbounded,sans-serif;cursor:pointer;border:1px solid var(--ink);background:transparent;color:inherit}
+.zg-btns button:hover{border-color:var(--acc)}
+.ft-links{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){.zgoda{left:8px;right:8px;bottom:8px;padding:12px}}
