@@ -58,6 +58,7 @@
 
   // --- widoki (także w stronach jednoplikowych: pushState / popstate / hashchange)
   function view() {
+    if (!C) return;
     const p = curPath();
     if (p === path) return;
     endPage();
@@ -73,7 +74,7 @@
     setTimeout(obserwujSekcje, 300);
   }
   function endPage() { sekcjeKoniec(); }
-  ["pushState", "replaceState"].forEach(f => { const o = history[f]; history[f] = function () { const r = o.apply(this, arguments); setTimeout(view, 0); return r; }; });
+  ["pushState", "replaceState"].forEach(f => { const o = history[f]; history[f] = function () { const r = o.apply(this, arguments); if (C) setTimeout(view, 0); return r; }; });
 
   // --- przewinięcie
   function scroll() {
