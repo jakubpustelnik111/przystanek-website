@@ -46,6 +46,8 @@ sesjami, urządzeniami, odsłonami, źródłami, lejkiem rezerwacji, przewinięc
 
 Wnioski z tego JSON-a pisze Claude według `raport-prompt.md` (co tydzień automatycznie albo na żądanie). Funkcja jest dostępna tylko dla właściciela bazy, nie dla gości strony.
 
+Raport dla klienta to jedna strona HTML w kolorach marki: `szablon-raportu.html` + dane w formacie `przyklad-raportu.json`, składane przez `python3 raport_html.py dane.json raport.html`. Działa bez internetu (poza czcionkami), w trybie jasnym i ciemnym, na telefonie i do druku (PDF).
+
 ## Ograniczenia, o których trzeba mówić klientowi
 
 - Dane są tylko od osób, które się zgodziły (zwykle 40–70% odwiedzających), więc liczby są zaniżone; proporcje i lejek są wiarygodne.

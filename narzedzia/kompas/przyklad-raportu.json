@@ -1,0 +1,495 @@
+{
+ "marka": {
+  "nazwa": "Przystanek Duży Pokój",
+  "kolor_glowny": "#203566",
+  "kolor_akcent": "#de9100",
+  "kolor_akcent2": "#e8578f"
+ },
+ "okres": {
+  "etykieta": "4 listopada – 13 grudnia 2026"
+ },
+ "tytul": "Ruch rośnie, ale rezerwacje dalej przychodzą głównie telefonem",
+ "podtytul": "W ostatnim tygodniu stronę odwiedzało dwa razy więcej osób niż zwykle. Najwięcej ludzi trafia z Google przez hasła o darcie, a o darcie strona prawie nic nie mówi.",
+ "kpi": [
+  {
+   "wartosc": 821,
+   "etykieta": "wizyt w 40 dni (ok. 20 dziennie)"
+  },
+  {
+   "wartosc": 31,
+   "etykieta": "wizyt dziennie w ostatnim tygodniu – rekord",
+   "wyroznij": true
+  },
+  {
+   "wartosc": "30%",
+   "etykieta": "odwiedzających zagląda do Rezerwacji"
+  },
+  {
+   "wartosc": 2,
+   "etykieta": "zgłoszenia rezerwacji od klientów przez stronę"
+  },
+  {
+   "wartosc": "3 z 4",
+   "etykieta": "osób z Google przychodzi z telefonu"
+  }
+ ],
+ "skrot": [
+  "Strona przyciąga coraz więcej osób: zwykle 15–20 wizyt dziennie, w tygodniu 7–13 grudnia już 31. Skoki widać w dni rolek i wydarzeń.",
+  "Ludzie oglądają salę, ale prawie nie wysyłają zgłoszeń: 2 rezerwacje przez stronę w 40 dni, a 8 kolejnych terminów Paweł ustalił poza stroną.",
+  "Najwięcej osób szuka w Google darta: „dart poznań” to ponad 400 wyświetleń na 2. miejscu, ale klika tylko co 13. osoba – opis strony mówi o wynajmie, nie o grze.",
+  "Ludzie wciąż wpisują starą nazwę „Przystanek Dartera”, a strona nie jest na nią pierwsza w wynikach."
+ ],
+ "dzienne": {
+  "tytul": "Wizyty dzień po dniu",
+  "opis": "Ile osób weszło na stronę każdego dnia. Wyraźne skoki pokrywają się z publikacjami i wydarzeniami.",
+  "punkty": [
+   {
+    "d": "2026-11-04",
+    "v": 22
+   },
+   {
+    "d": "2026-11-05",
+    "v": 26
+   },
+   {
+    "d": "2026-11-06",
+    "v": 7
+   },
+   {
+    "d": "2026-11-07",
+    "v": 17
+   },
+   {
+    "d": "2026-11-08",
+    "v": 5
+   },
+   {
+    "d": "2026-11-09",
+    "v": 9
+   },
+   {
+    "d": "2026-11-10",
+    "v": 12
+   },
+   {
+    "d": "2026-11-11",
+    "v": 12
+   },
+   {
+    "d": "2026-11-12",
+    "v": 10
+   },
+   {
+    "d": "2026-11-13",
+    "v": 27
+   },
+   {
+    "d": "2026-11-14",
+    "v": 15
+   },
+   {
+    "d": "2026-11-15",
+    "v": 16
+   },
+   {
+    "d": "2026-11-16",
+    "v": 12
+   },
+   {
+    "d": "2026-11-17",
+    "v": 45
+   },
+   {
+    "d": "2026-11-18",
+    "v": 30
+   },
+   {
+    "d": "2026-11-19",
+    "v": 39
+   },
+   {
+    "d": "2026-11-20",
+    "v": 36
+   },
+   {
+    "d": "2026-11-21",
+    "v": 16
+   },
+   {
+    "d": "2026-11-22",
+    "v": 20
+   },
+   {
+    "d": "2026-11-23",
+    "v": 9
+   },
+   {
+    "d": "2026-11-24",
+    "v": 21
+   },
+   {
+    "d": "2026-11-25",
+    "v": 19
+   },
+   {
+    "d": "2026-11-26",
+    "v": 18
+   },
+   {
+    "d": "2026-11-27",
+    "v": 13
+   },
+   {
+    "d": "2026-11-28",
+    "v": 9
+   },
+   {
+    "d": "2026-11-29",
+    "v": 14
+   },
+   {
+    "d": "2026-11-30",
+    "v": 28
+   },
+   {
+    "d": "2026-12-01",
+    "v": 16
+   },
+   {
+    "d": "2026-12-02",
+    "v": 18
+   },
+   {
+    "d": "2026-12-03",
+    "v": 11
+   },
+   {
+    "d": "2026-12-04",
+    "v": 28
+   },
+   {
+    "d": "2026-12-05",
+    "v": 6
+   },
+   {
+    "d": "2026-12-06",
+    "v": 15
+   },
+   {
+    "d": "2026-12-07",
+    "v": 23
+   },
+   {
+    "d": "2026-12-08",
+    "v": 37
+   },
+   {
+    "d": "2026-12-09",
+    "v": 29
+   },
+   {
+    "d": "2026-12-10",
+    "v": 30
+   },
+   {
+    "d": "2026-12-11",
+    "v": 32
+   },
+   {
+    "d": "2026-12-12",
+    "v": 40
+   },
+   {
+    "d": "2026-12-13",
+    "v": 29
+   }
+  ],
+  "adnotacje": [
+   {
+    "d": "2026-11-17",
+    "tekst": "17.11: 45 wizyt"
+   },
+   {
+    "d": "2026-12-08",
+    "tekst": "8.12: rolka"
+   },
+   {
+    "d": "2026-12-12",
+    "tekst": "12.12: Reggae"
+   }
+  ]
+ },
+ "slupki": [
+  {
+   "tytul": "Które zakładki ludzie otwierają",
+   "opis": "Na 821 wizyt. Rezerwacje otwiera co trzecia osoba.",
+   "elementy": [
+    {
+     "etykieta": "Start",
+     "wartosc": 821
+    },
+    {
+     "etykieta": "Rezerwacje",
+     "wartosc": 249,
+     "wyroznij": true
+    },
+    {
+     "etykieta": "r4b4n",
+     "wartosc": 123
+    },
+    {
+     "etykieta": "Prywatność",
+     "wartosc": 5
+    }
+   ]
+  },
+  {
+   "tytul": "Kiedy ludzie wchodzą",
+   "opis": "Średnio wizyt dziennie. Najlepszy dzień na ważne posty to wtorek.",
+   "elementy": [
+    {
+     "etykieta": "poniedziałek",
+     "wartosc": 16
+    },
+    {
+     "etykieta": "wtorek",
+     "wartosc": 26,
+     "wyroznij": true
+    },
+    {
+     "etykieta": "środa",
+     "wartosc": 22
+    },
+    {
+     "etykieta": "czwartek",
+     "wartosc": 22
+    },
+    {
+     "etykieta": "piątek",
+     "wartosc": 24
+    },
+    {
+     "etykieta": "sobota",
+     "wartosc": 17
+    },
+    {
+     "etykieta": "niedziela",
+     "wartosc": 17
+    }
+   ]
+  },
+  {
+   "tytul": "Skąd przychodzą z Google",
+   "opis": "Kliknięcia w wyniki wyszukiwania według urządzenia.",
+   "elementy": [
+    {
+     "etykieta": "telefon",
+     "wartosc": 130,
+     "wyroznij": true
+    },
+    {
+     "etykieta": "komputer",
+     "wartosc": 45
+    },
+    {
+     "etykieta": "tablet",
+     "wartosc": 1
+    }
+   ]
+  },
+  {
+   "tytul": "Czego szukają w Google",
+   "opis": "Wyświetlenia strony w wynikach według rodzaju hasła (1,5 tys. rozpoznanych z 2,6 tys.; resztę Google ukrywa).",
+   "elementy": [
+    {
+     "etykieta": "dart",
+     "wartosc": 844,
+     "wyroznij": true
+    },
+    {
+     "etykieta": "„kaponiera”",
+     "wartosc": 172
+    },
+    {
+     "etykieta": "„social club”",
+     "wartosc": 145
+    },
+    {
+     "etykieta": "stara nazwa",
+     "wartosc": 134
+    },
+    {
+     "etykieta": "nazwa sali",
+     "wartosc": 132
+    },
+    {
+     "etykieta": "imprezy, kluby",
+     "wartosc": 51
+    }
+   ]
+  }
+ ],
+ "lejek": {
+  "tytul": "Droga do rezerwacji",
+  "opis": "Ile osób przechodzi kolejne kroki. Największa luka jest między obejrzeniem Rezerwacji a wysłaniem zgłoszenia.",
+  "kroki": [
+   {
+    "etykieta": "Weszli na stronę",
+    "wartosc": 821
+   },
+   {
+    "etykieta": "Otworzyli Rezerwacje",
+    "wartosc": 249,
+    "opis": "Interesuje ich sala albo wolne terminy."
+   },
+   {
+    "etykieta": "Wysłali zgłoszenie przez stronę",
+    "wartosc": 2,
+    "opis": "Cena i nowy formularz są na stronie dopiero od 12.12 – efekt pokaże kolejny raport."
+   }
+  ]
+ },
+ "tabela": {
+  "tytul": "Najczęstsze hasła w Google",
+  "opis": "Pozycja 1–3 to góra wyników. Klikalność mówi, jaki odsetek osób, które zobaczyły stronę, w nią kliknął.",
+  "kolumny": [
+   "Hasło",
+   "Wyświetlenia",
+   "Kliknięcia",
+   "Klikalność",
+   "Pozycja",
+   "Co to znaczy"
+  ],
+  "wiersze": [
+   {
+    "k": [
+     "dart (samo słowo)",
+     309,
+     0,
+     "0%",
+     "6,9",
+     "Szukają gry, strona jest za nisko"
+    ],
+    "wyroznij": true
+   },
+   {
+    "k": [
+     "dart poznań",
+     221,
+     18,
+     "8%",
+     "1,8",
+     "Wysoko, ale mało kliknięć – opis nie mówi o darcie"
+    ],
+    "wyroznij": true
+   },
+   {
+    "k": [
+     "dart poznan",
+     204,
+     13,
+     "6%",
+     "2,2",
+     "To samo bez polskich znaków"
+    ],
+    "wyroznij": true
+   },
+   {
+    "k": [
+     "kaponiera",
+     170,
+     0,
+     "0%",
+     "2,4",
+     "Szukają przystanku – inna potrzeba"
+    ]
+   },
+   {
+    "k": [
+     "social club",
+     122,
+     0,
+     "0%",
+     "3,3",
+     "Prawdopodobnie inne lokale"
+    ]
+   },
+   {
+    "k": [
+     "przystanek duży pokój",
+     86,
+     22,
+     "26%",
+     "1,4",
+     "Znają nazwę – działa dobrze"
+    ]
+   },
+   {
+    "k": [
+     "przystanek dartera",
+     79,
+     13,
+     "16%",
+     "4,1",
+     "Stara nazwa – strona powinna być pierwsza"
+    ]
+   },
+   {
+    "k": [
+     "przystanek dartera poznań",
+     54,
+     12,
+     "22%",
+     "2,6",
+     "Stara nazwa z miastem"
+    ]
+   }
+  ]
+ },
+ "zalecenia": [
+  {
+   "priorytet": "Najpierw",
+   "tytul": "Dodać na stronę informacje o darcie",
+   "dlaczego": "Hasła o darcie to ponad połowa rozpoznanych wyświetleń w Google, ale klika tylko 6–8% osób, bo opis strony mówi o wynajmie sali.",
+   "efekt": "Więcej wejść od graczy, którzy potem wracają na wydarzenia i polecają salę.",
+   "sprawdzenie": "Klikalność haseł „dart poznań” w Google powyżej 15%."
+  },
+  {
+   "priorytet": "Najpierw",
+   "tytul": "Dopisać „dawniej Przystanek Dartera”",
+   "dlaczego": "25 osób kliknęło w wyniki po starej nazwie, a strona jest dopiero na 2.–4. miejscu.",
+   "efekt": "Strona na pierwszym miejscu dla starej nazwy, mniej zagubionych gości.",
+   "sprawdzenie": "Pozycja dla „przystanek dartera” bliżej 1."
+  },
+  {
+   "priorytet": "Najpierw",
+   "tytul": "Sprawdzać, skąd przychodzą rezerwacje",
+   "dlaczego": "Przez stronę przyszły 2 zgłoszenia, poza nią 8. Nie wiemy, co przekonało pozostałych.",
+   "efekt": "Wiadomo, w co inwestować czas: stronę, Instagram czy polecenia.",
+   "sprawdzenie": "Odpowiedź „skąd o nas wiesz” przy każdej rezerwacji przez 3 tygodnie."
+  },
+  {
+   "priorytet": "Później",
+   "tytul": "Projektować najpierw pod telefon",
+   "dlaczego": "3 z 4 osób z Google przychodzi z telefonu.",
+   "efekt": "Mniej osób rezygnuje przez niewygodną stronę.",
+   "sprawdzenie": "Lejek rezerwacji z Kompasu osobno dla telefonu i komputera."
+  },
+  {
+   "priorytet": "Później",
+   "tytul": "Ważne posty w poniedziałek wieczorem lub we wtorek",
+   "dlaczego": "We wtorek na stronę wchodzi średnio 26 osób, w poniedziałek i weekend 16–17.",
+   "efekt": "Więcej osób zobaczy ofertę wynajmu i nowe wydarzenia.",
+   "sprawdzenie": "Porównanie wizyt w dniach publikacji."
+  }
+ ],
+ "zrodla": [
+  "Wizyty: licznik zakładek na stronie (od 4.11). Każda zakładka liczy się raz na wizytę, bez wizyt administratora.",
+  "Google: Search Console (od 6.11). Kliknięcia i wyświetlenia w wynikach wyszukiwania.",
+  "Rezerwacje: baza strony, same liczby, bez danych osób.",
+  "Od 11.12 zakładki mają własne adresy – wejście prosto na Rezerwacje nie liczy się jako wejście na Start, więc odsetek dla Rezerwacji z ostatnich dni jest trochę zawyżony.",
+  "Szczegóły zachowania (przewijanie, kliknięcia, porzucanie formularza) zbieramy od 13.12 – pojawią się w kolejnym raporcie.",
+  "Przy tak małej liczbie rezerwacji wnioski o nich to wskazówki, nie pewne liczby."
+ ],
+ "stopka": "Raport przygotowany narzędziem Kompas · 13 grudnia 2026"
+}

@@ -10,20 +10,29 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
 2. Jeśli jest Microsoft Clarity, uwzględnij to, co użytkownik wklei z jego panelu (mapy kliknięć, nagrania, „Insights”).
 3. Raz w tygodniu: `select kompas_sprzatanie();` (usuwa zdarzenia starsze niż 180 dni).
 
-## Jak pisać
-- Po polsku, konkretnie, bez komplementów. Liczby z danych, z porównaniem do poprzedniego tygodnia.
-- Przy małej liczbie sesji (mniej niż ok. 30) napisz wprost, że to wskazówki, nie pewne wnioski.
-- Nie wymyślaj przyczyn, których dane nie pokazują; zaznacz, co jest hipotezą i jak ją sprawdzić.
+## Jak pisać (raport ma się nadawać do pokazania klientowi)
+- Po polsku, **prostym językiem**: jak do właściciela lokalu, nie do programisty. Bez żargonu (zamiast „CTR” – „klikalność, czyli jaki odsetek osób kliknął”, zamiast „sesja” – „wizyta”).
+- Tytuł raportu to **najważniejszy wniosek jednym zdaniem**, np. „Ruch rośnie, ale rezerwacje dalej przychodzą telefonem”.
+- Konkretnie i szczerze, bez komplementów. Liczby z danych, z porównaniem do poprzedniego tygodnia.
+- Przy małej liczbie wizyt (mniej niż ok. 30) napisz wprost w „Skąd są te liczby”, że to wskazówki, nie pewne wnioski.
+- Nie wymyślaj przyczyn, których dane nie pokazują; hipotezę nazwij hipotezą.
 
-## Struktura raportu
-1. **Najważniejsze w 3 zdaniach** – co się zmieniło i jedna rzecz do zrobienia w pierwszej kolejności.
-2. **Liczby tygodnia** – sesje, urządzenia, źródła, czas aktywny, rezerwacje z formularza.
-3. **Lejek rezerwacji** – wszystkie sesje → zobaczyły rezerwacje → wybrały datę → zaczęły formularz → kliknęły wyślij → wysłały poprawnie; procent przejścia na każdym kroku i największy spadek.
-4. **Treść** – które sekcje ludzie oglądają i jak długo, do jakiego miejsca przewijają, czego nie widzą.
-5. **Funkcje** – martwe i wściekłe kliknięcia, pola formularza porzucane lub wypełniane długo, komunikaty błędów, błędy JS, popularność opcji.
-6. **Design** – wnioski z przewinięcia, kliknięć i różnic telefon/komputer (np. ważny element poniżej miejsca, do którego dochodzi większość).
-7. **Co poprawić** – 3–5 konkretnych zmian, każda: co zmienić, dlaczego (liczba z danych), oczekiwany efekt, jak sprawdzić w kolejnym raporcie.
+## Forma: raport HTML z szablonu
+1. Przygotuj plik JSON w formacie `narzedzia/kompas/przyklad-raportu.json` (ten sam układ pól):
+   - `tytul` (wniosek), `podtytul` (2 zdania), `kpi` (4–5 liczb z krótkim opisem, najważniejszą oznacz `wyroznij`),
+   - `skrot` (3–4 zdania „Najważniejsze w skrócie”),
+   - `dzienne` (wizyty dzień po dniu + 1–3 adnotacje przy skokach),
+   - `slupki` (2–4 wykresy słupkowe: zakładki/sekcje, dni tygodnia, urządzenia, źródła lub hasła),
+   - `lejek` (droga do rezerwacji z Kompasu: wizyty → Rezerwacje → wybór daty → start formularza → wysłanie),
+   - `tabela` (np. hasła z Google albo pola formularza, z kolumną „Co to znaczy” prostym językiem),
+   - `zalecenia` (3–5: `priorytet` „Najpierw”/„Później”, `tytul`, `dlaczego` z liczbą, `efekt`, `sprawdzenie`),
+   - `zrodla` (skąd dane i ograniczenia), `stopka`.
+2. Złóż stronę: `python3 narzedzia/kompas/raport_html.py raport.json raport.html`.
+3. Opublikuj `raport.html` jako artefakt (narzędzie artefaktów, publish_files, tytuł „Przystanek Duży Pokój – raport strony RRRR-MM-DD”).
 
 ## Gdzie zapisać
-- Dokument w projekcie claude.ai: `claude/raporty-ux/RRRR-MM-DD.md`.
-- Na końcu krótkie podsumowanie (2–3 zdania) w odpowiedzi lub powiadomieniu.
+- Link do artefaktu i treść wniosków (skrót + zalecenia) jako dokument w projekcie claude.ai: `claude/raporty-ux/RRRR-MM-DD.md`.
+- Na końcu krótkie podsumowanie (2–3 zdania) z linkiem do raportu w odpowiedzi lub powiadomieniu.
+
+## U klienta
+Ten sam szablon działa dla każdej strony: w JSON zmień `marka` (nazwa i kolory klienta), a teksty pisz o jego celu (np. zapytanie ofertowe zamiast rezerwacji). Raport można wydrukować do PDF z przeglądarki.

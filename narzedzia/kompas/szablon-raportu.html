@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TYTUL_STRONY__</title>
+<meta name="claude:search" content="Raport z analizy strony internetowej: ruch, ścieżka do rezerwacji, wyszukiwania w Google i lista poprawek, opisane prostym językiem. Wykresy słupkowe i liniowe, kafelki z najważniejszymi liczbami, kolory marki. Raport UX, analityka strony, raport miesięczny dla klienta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:var(--m1,#203566);--acc:var(--m2,#de9100);--pink:var(--m3,#e8578f);--bg:light-dark(#f4f5f8,#0e1630);--card:light-dark(#fff,#16224a);--ink:light-dark(#141b33,#eef0f7);--mut:light-dark(#4d5673,#b7bfd8);--line:light-dark(#dfe3ec,#2a3766)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.1;margin:0}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:8px}
+.lead{color:var(--mut);max-width:68ch;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}section{break-inside:avoid;padding:24px 0}.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:40px 0 34px}
+.top .meta{font-size:14px;color:#c9d0e6;margin:0 0 14px}
+.top h1{font-size:clamp(28px,4.6vw,48px);max-width:20ch}
+.top .sub{font-size:17px;color:#dfe4f2;max-width:62ch;margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:rgba(255,255,255,.07);border-radius:12px;padding:16px}
+.kpi b{display:block;font:800 clamp(26px,3.4vw,34px)/1.1 Unbounded,sans-serif;color:#fff}
+.kpi span{display:block;font-size:13px;color:#c9d0e6;margin-top:6px}
+.kpi.hot b{color:var(--acc)}
+</style>
+<header class="top"><div class="w">
+ <p class="meta" id="meta"></p>
+ <h1 id="tytul"></h1>
+ <p class="sub" id="podtytul"></p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+
+<style>
+.skrot{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.skrot li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 18px;position:relative}
+.skrot li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--acc)}
+</style>
+<section><div class="w">
+ <h2>Najważniejsze w skrócie</h2>
+ <ul class="skrot" id="skrot"></ul>
+</div></section>
+
+<style>
+#wyk{width:100%;height:300px;display:block}
+.ax{font-size:12px;fill:var(--mut)}
+.ann{font-size:12px;font-weight:600;fill:var(--ink)}
+</style>
+<section style="padding-top:0"><div class="w">
+ <h2 id="d-tytul"></h2><p class="lead" id="d-opis"></p>
+ <div class="card"><svg id="wyk" role="img" aria-label="Wykres wizyt dzień po dniu"></svg></div>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.bars h3{font-size:17px;margin-bottom:4px}
+.bars p{color:var(--mut);font-size:14px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--navy) 55%,var(--card))}
+.bar.hot i{background:var(--acc)}
+.bar b{font-variant-numeric:tabular-nums}
+</style>
+<section style="padding-top:0"><div class="w"><div class="duo" id="slupki"></div></div></section>
+
+<style>
+.lejek{display:grid;gap:10px}
+.krok{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.krok .pas{grid-column:1/-1;height:30px;border-radius:8px;background:var(--navy);min-width:6px}
+.krok:last-child .pas{background:var(--acc)}
+.krok b{font:800 20px Unbounded,sans-serif}
+.krok small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.spadek{font-size:13px;color:var(--pink);font-weight:700;margin:-2px 0 2px}
+</style>
+<section style="padding-top:0"><div class="w">
+ <h2 id="l-tytul"></h2><p class="lead" id="l-opis"></p>
+ <div class="card lejek" id="lejek"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:700;color:var(--mut);border-bottom:2px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hot td:first-child{font-weight:700;color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<section style="padding-top:0"><div class="w">
+ <h2 id="t-tytul"></h2><p class="lead" id="t-opis"></p>
+ <div class="card scroll"><table id="tab"></table></div>
+</div></section>
+
+<style>
+.zal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.z{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.z .pr{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink);margin-bottom:10px}
+.z.p2 .pr{background:color-mix(in srgb,var(--navy) 22%,transparent)}
+.z h3{font-size:17px;margin-bottom:10px}
+.z dl{margin:0;font-size:14px}.z dt{font-weight:700;margin-top:8px}.z dd{margin:2px 0 0;color:var(--mut)}
+</style>
+<section style="padding-top:0"><div class="w">
+ <h2>Co zrobić</h2><p class="lead">Od najważniejszego. Każda poprawka ma powód z danych i sposób, jak sprawdzić efekt w następnym raporcie.</p>
+ <div class="zal" id="zal"></div>
+</div></section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700}
+details li{margin:6px 0;color:var(--mut);font-size:14px}
+footer{padding:26px 0 40px;color:var(--mut);font-size:13px}
+</style>
+<section style="padding-top:0"><div class="w">
+ <details><summary>Skąd są te liczby i na co uważać</summary><ul id="zrodla"></ul></details>
+</div></section>
+<footer><div class="w" id="stopka"></div></footer>
+
+<script id="dane" type="application/json">__DANE__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('dane').textContent);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fmt=n=>typeof n==='number'?n.toLocaleString('pl-PL'):e(n);
+const M=D.marka||{};const r=document.documentElement.style;
+if(M.kolor_glowny)r.setProperty('--m1',M.kolor_glowny);if(M.kolor_akcent)r.setProperty('--m2',M.kolor_akcent);if(M.kolor_akcent2)r.setProperty('--m3',M.kolor_akcent2);
+$('meta').textContent=[M.nazwa,D.okres&&D.okres.etykieta].filter(Boolean).join(' · ');
+$('tytul').textContent=D.tytul;$('podtytul').textContent=D.podtytul||'';
+$('kpis').innerHTML=(D.kpi||[]).map(k=>`<div class="kpi${k.wyroznij?' hot':''}"><b>${fmt(k.wartosc)}</b><span>${e(k.etykieta)}</span></div>`).join('');
+$('skrot').innerHTML=(D.skrot||[]).map(s=>`<li>${e(s)}</li>`).join('');
+const DZ=D.dzienne||{punkty:[]};$('d-tytul').textContent=DZ.tytul||'';$('d-opis').textContent=DZ.opis||'';
+const svg=$('wyk');
+function rys(){const W=svg.clientWidth||600,H=300,p={l:36,r:12,t:28,b:30},P=DZ.punkty;if(!P.length)return;
+ const mx=Math.max(...P.map(x=>x.v))*1.15,x=i=>p.l+i*(W-p.l-p.r)/Math.max(1,P.length-1),y=v=>H-p.b-v/mx*(H-p.t-p.b);
+ let g='';for(let k=0;k<=4;k++){const v=Math.round(mx*k/4);g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="ax" x="${p.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ const pts=P.map((q,i)=>`${x(i)},${y(q.v)}`).join(' ');
+ const area=`<polygon points="${p.l},${y(0)} ${pts} ${x(P.length-1)},${y(0)}" fill="var(--navy)" opacity=".12"/>`;
+ const line=`<polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const step=Math.max(1,Math.ceil(P.length/(W/70)));let lab='';P.forEach((q,i)=>{if(i%step===0){const d=new Date(q.d+'T12:00:00');lab+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${d.getDate()}.${d.getMonth()+1}</text>`}});
+ let an='';(DZ.adnotacje||[]).forEach(a=>{const i=P.findIndex(q=>q.d===a.d);if(i<0)return;const X=x(i),Y=y(P[i].v),anc=X>W-120?'end':X<120?'start':'middle';an+=`<circle cx="${X}" cy="${Y}" r="5" fill="var(--acc)"/><text class="ann" x="${X}" y="${Y-10}" text-anchor="${anc}">${e(a.tekst)}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g+area+line+lab+an}
+const ro=new ResizeObserver(rys);ro.observe(svg);
+$('slupki').innerHTML=(D.slupki||[]).map(s=>{const mx=Math.max(...s.elementy.map(x=>x.wartosc));return `<div class="card bars"><h3>${e(s.tytul)}</h3><p>${e(s.opis||'')}</p>${s.elementy.map(x=>`<div class="bar${x.wyroznij?' hot':''}"><span>${e(x.etykieta)}</span><i style="width:${Math.max(2,x.wartosc/mx*100)}%"></i><b>${fmt(x.wartosc)}${e(s.jednostka||'')}</b></div>`).join('')}</div>`}).join('');
+const L=D.lejek||{kroki:[]};$('l-tytul').textContent=L.tytul||'';$('l-opis').textContent=L.opis||'';
+const l0=(L.kroki[0]||{}).wartosc||1;
+$('lejek').innerHTML=L.kroki.map((k,i)=>{const prev=i?L.kroki[i-1].wartosc:null,pr=prev?Math.round(k.wartosc/prev*1000)/10:null;
+ return `${i?`<p class="spadek">↓ dalej przechodzi ${String(pr).replace('.',',')}%</p>`:''}<div class="krok"><span>${e(k.etykieta)}</span><b>${fmt(k.wartosc)}</b><div class="pas" style="width:${Math.max(1,k.wartosc/l0*100)}%"></div><small>${e(k.opis||'')}</small></div>`}).join('');
+const T=D.tabela||{kolumny:[],wiersze:[]};$('t-tytul').textContent=T.tytul||'';$('t-opis').textContent=T.opis||'';
+$('tab').innerHTML=`<thead><tr>${T.kolumny.map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${T.wiersze.map(w=>`<tr class="${w.wyroznij?'hot':''}">${w.k.map(c=>`<td class="${typeof c==='number'?'n':''}">${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('zal').innerHTML=(D.zalecenia||[]).map(z=>`<div class="z${z.priorytet==='Później'?' p2':''}"><span class="pr">${e(z.priorytet)}</span><h3>${e(z.tytul)}</h3><dl><dt>Dlaczego</dt><dd>${e(z.dlaczego)}</dd><dt>Co da</dt><dd>${e(z.efekt)}</dd><dt>Jak sprawdzimy</dt><dd>${e(z.sprawdzenie)}</dd></dl></div>`).join('');
+$('zrodla').innerHTML=(D.zrodla||[]).map(s=>`<li>${e(s)}</li>`).join('');
+$('stopka').textContent=D.stopka||'';
+}
+</script>
+</body></html>
