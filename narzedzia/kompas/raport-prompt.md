@@ -6,6 +6,9 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
 1. Supabase, projekt `pdexenoprsleniazvxic`:
    - `select kompas_raport('przystanek', now() - interval '7 days', now());` (bieżący tydzień)
    - to samo dla poprzedniego tygodnia (`now() - interval '14 days'`, `now() - interval '7 days'`) – do porównania
+   - odpowiedzi „Skąd o nas wiesz?” (kolumna `reservations.source`, od 13.12) – tylko zliczenia, bez danych osób:
+     `select coalesce(nullif(trim(source),''),'(bez odpowiedzi)') skad, count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com' group by 1 order by 2 desc;`
+     to samo od 13.12 do dziś (narastająco). Jeśli są odpowiedzi: słupki „Skąd klienci o nas wiedzą” i zdanie w „Najważniejsze w skrócie”; porównaj z wejściami z Google/Instagrama w Kompasie i Clarity. Przy kilku odpowiedziach pisz, że to pojedyncze głosy. Brak odpowiedzi też jest informacją (ile zgłoszeń pole pominęło).
    - liczba rezerwacji z formularza w tym czasie: `select count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com';` (tylko liczba, bez danych osób)
 2. Microsoft Clarity – dane pobierane automatycznie raz na dobę do tabeli `clarity_dzien` (funkcja `clarity-pobierz`, patrz `clarity/clarity.sql`):
    - `select dzien, m->>'metricName' metryka, m->'information'->0 wartosc from clarity_dzien, jsonb_array_elements(dane) m where site='przystanek' and wymiar='ogolem' and dzien > current_date - 7 order by dzien;`
