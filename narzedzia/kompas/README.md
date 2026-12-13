@@ -37,7 +37,8 @@ Zbudowane tak, żeby dało się wstawić na stronę dowolnego klienta: zmieniasz
    - `CLARITY_ID`: identyfikator projektu Microsoft Clarity klienta (opcjonalnie);
    - treść banera.
 4. **Polityka prywatności:** dopisz sekcję o analityce (wzór: sekcja 6 na przystanekduzypokoj.pl/prywatnosc/).
-5. **Sprawdzenie:** zgódź się na banerze, poklikaj, po 10 s w Supabase: `select type, target from ux_events order by id desc limit 20;`.
+5. **Clarity w raporcie (opcjonalnie):** uruchom `clarity/clarity.sql`, wdróż `clarity/clarity-pobierz.ts` jako Edge Function `clarity-pobierz` (bez weryfikacji JWT), a klient lub Ty dodajecie w Supabase → Edge Functions → Secrets sekret `CLARITY_TOKEN` (Clarity → Settings → Data Export → Generate new API token; jeden token na jeden projekt Clarity). Dane pobierają się same raz na dobę do `clarity_dzien`. Limit Clarity to 10 zapytań dziennie na projekt (funkcja zużywa 4).
+6. **Sprawdzenie:** zgódź się na banerze, poklikaj, po 10 s w Supabase: `select type, target from ux_events order by id desc limit 20;`.
 
 ## Raport
 

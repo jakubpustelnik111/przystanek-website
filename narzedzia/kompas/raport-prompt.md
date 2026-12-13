@@ -7,7 +7,12 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
    - `select kompas_raport('przystanek', now() - interval '7 days', now());` (bieżący tydzień)
    - to samo dla poprzedniego tygodnia (`now() - interval '14 days'`, `now() - interval '7 days'`) – do porównania
    - liczba rezerwacji z formularza w tym czasie: `select count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com';` (tylko liczba, bez danych osób)
-2. Jeśli jest Microsoft Clarity, uwzględnij to, co użytkownik wklei z jego panelu (mapy kliknięć, nagrania, „Insights”).
+2. Microsoft Clarity – dane pobierane automatycznie raz na dobę do tabeli `clarity_dzien` (funkcja `clarity-pobierz`, patrz `clarity/clarity.sql`):
+   - `select dzien, m->>'metricName' metryka, m->'information'->0 wartosc from clarity_dzien, jsonb_array_elements(dane) m where site='przystanek' and wymiar='ogolem' and dzien > current_date - 7 order by dzien;`
+   - wymiary `URL`, `Device`, `Source` – ta sama odpowiedź z rozbiciem (np. które strony mają wściekłe kliknięcia);
+   - liczy się `totalSessionCount` i `distinctUserCount`; `totalBotSessionCount` to roboty – pomijaj;
+   - w raporcie: wściekłe i martwe kliknięcia, szybkie powroty, błędy skryptów, średnie przewinięcie i czas aktywny, porównane z Kompasem. Gdy liczby się różnią, napisz prosto dlaczego (inne liczenie, ta sama zgoda).
+   - Mapy kliknięć i nagrania nie są w API: jeśli użytkownik wklei zrzut lub podsumowanie z panelu, uwzględnij je.
 3. Raz w tygodniu: `select kompas_sprzatanie();` (usuwa zdarzenia starsze niż 180 dni).
 
 ## Jak pisać (raport ma się nadawać do pokazania klientowi)
