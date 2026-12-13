@@ -260,7 +260,7 @@ function wczytaj(){
 
 var ERR={BAD_NAME:"Wpisz prawdziwe imię i nazwisko (same litery).",DUPLICATE:"Ta osoba jest już na liście. Do zobaczenia!",
  FULL:"Ostatnie miejsce właśnie się rozeszło – lista jest pełna.",CLOSED:"Zapisy już się zakończyły.",NO_LIST:"Na to wydarzenie nie ma teraz listy.",
- LIMIT_IP:"Z tego urządzenia wpisano już kilka osób. Niech reszta ekipy wpisze się ze swoich telefonów.",LIMIT_GLOBAL:"Dużo zapisów naraz – spróbuj za kilka minut."};
+ LIMIT_IP:"Z tego urządzenia wpisano już sporo osób. Niech reszta ekipy wpisze się ze swoich telefonów albo spróbuj za kilka minut.",LIMIT_GLOBAL:"Dużo zapisów naraz – spróbuj za kilka minut."};
 
 $("f").addEventListener("submit",function(e){e.preventDefault();
  var im=$("imie").value.trim(),nz=$("nazwisko").value.trim(),msg=$("msg");msg.textContent="";

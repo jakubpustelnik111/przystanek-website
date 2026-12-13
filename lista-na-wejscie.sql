@@ -4,7 +4,7 @@
 --         guest_list (wpisy: imię, nazwisko, numer, wszedł, dopisany przez admina, hash IP)
 -- Gość zapisuje się tylko przez funkcję lista_zapisz(p_event, p_imie, p_nazwisko), która pilnuje:
 --   terminu (closes_at), limitu (max_spots), duplikatów imię+nazwisko, poprawności imienia i nazwiska,
---   max 3 wpisów z jednego IP na wydarzenie, max 2 z jednego IP w 10 minut, max 12 wpisów na 10 minut łącznie.
+--   max 10 wpisów z jednego IP na wydarzenie, max 6 z jednego IP w 10 minut, max 25 wpisów na 10 minut łącznie (poluzowane 13.12).
 -- Publicznie widać tylko liczbę wpisów: lista_stan(p_event). Nazwiska widzi wyłącznie administrator (RLS is_admin()).
 -- Wpisy kasuje codziennie zadanie pg_cron "lista-sprzatanie" (7 dni po wydarzeniu).
 --
