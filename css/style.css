@@ -790,3 +790,17 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 :root{--bg:#dadde6;--card:rgba(255,255,255,.72)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13214a;--card:rgba(255,255,255,.04)}}
 :root[data-theme="dark"]{--bg:#13214a;--card:rgba(255,255,255,.04)}
+
+/* „Zapisz się na listę” – gruby, mocny napis (Unbounded 900, wersaliki) z przesuwającym się połyskiem (15.12.2026) */
+.evm-links .evm-lista,.vlinks .vlista,.einfo-cta{font-family:Unbounded,Montserrat,Arial,sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.01em;color:#0b1a10!important;
+ background:linear-gradient(100deg,#1fa35c 0%,#a6e34a 45%,#e8ff9a 50%,#a6e34a 55%,#1fa35c 100%)!important;background-size:250% 100%!important;animation:listaShine 3.2s ease-in-out infinite;border:2px solid #0b1a10!important;box-shadow:4px 4px 0 #0b1a10;transition:transform .12s,box-shadow .12s}
+.evm-links .evm-lista{font-size:21px!important;padding:16px!important;min-height:58px}
+.vlinks .vlista{font-size:13px!important;padding:12px 8px!important;white-space:nowrap}
+.einfo-cta{font-size:14px!important}
+.evm-links .evm-lista:hover,.vlinks .vlista:hover,.einfo-cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0b1a10}
+.evm-links .evm-lista:active,.vlinks .vlista:active,.einfo-cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0b1a10}
+:root[data-theme="dark"] .evm-links .evm-lista,:root[data-theme="dark"] .vlinks .vlista,:root[data-theme="dark"] .einfo-cta{border-color:#a6e34a!important;box-shadow:4px 4px 0 #a6e34a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .evm-links .evm-lista,:root:not([data-theme="light"]) .vlinks .vlista,:root:not([data-theme="light"]) .einfo-cta{border-color:#a6e34a!important;box-shadow:4px 4px 0 #a6e34a}}
+@keyframes listaShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.evm-links .evm-lista,.vlinks .vlista,.einfo-cta{animation:none}}
+@media(max-width:600px){.evm-links .evm-lista{font-size:18px!important}.vlinks .vlista{font-size:12px!important}}
