@@ -775,3 +775,5 @@ footer.site-foot{display:block;padding:28px 22px 18px}
  .rq-send{margin-top:9px;padding:11px 12px;font-size:13px}
  .rq .rodo{font-size:10px;margin-top:8px;line-height:1.4}
 }
+
+.vlinks .vlista{flex-direction:row;justify-content:center;align-items:center;text-align:center;padding:12px}

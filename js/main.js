@@ -98,7 +98,7 @@ function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  if(link){post.href=link;post.innerHTML=r._src==="r4"?'Zobacz post na Instagramie <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>':'Wydarzenie na Facebooku <svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>';post.hidden=false}else post.hidden=true;
  ig.hidden=r._src!=="r4"||!!r.post_url;
  const fbb=document.getElementById("evm-fb");if(r._src==="r4"&&r.fb_url){fbb.href=r.fb_url;fbb.hidden=false}else fbb.hidden=true;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
- try{const lb=$("evm-lista"),L=r._src==="r4"?listaOtwarta(k):null;if(L){lb.href="/lista/?d="+k;lb.textContent="Wpisz się na listę – "+L.price_list+" zł zamiast "+L.price_door+"";lb.hidden=false}else lb.hidden=true}catch(e){}
+ try{const lb=$("evm-lista"),L=r._src==="r4"?listaOtwarta(k):null;if(L){lb.href="/lista/?d="+k;lb.textContent="Zapisz się na listę";lb.hidden=false}else lb.hidden=true}catch(e){}
  document.getElementById("evm-share").textContent="Udostępnij";
  const hk="#wydarzenie/"+evKey(k,r);if(location.hash!==hk)history.replaceState(null,"",hk);
  if(evm.hidden){evmBack=document.activeElement;evm.hidden=false;document.body.classList.add("modal-on");document.getElementById("evm-x").focus()}}
@@ -480,7 +480,7 @@ function drawV(){
   const lk=document.createElement("p");lk.className="vlinks";
   const LS=r._r4&&typeof listaOtwarta==="function"?listaOtwarta(k):null;
   if(LS){const q=document.createElement("a");q.className="btn vlista";q.href="/lista/?d="+k;
-   q.innerHTML='<span>Zapisz się na listę</span><small></small>';q.querySelector("small").textContent=LS.price_list+" zł zamiast "+LS.price_door+"";lk.append(q)}
+   q.textContent="Zapisz się na listę";lk.append(q)}
   const a=document.createElement("button");a.type="button";a.className="btn"+(LS?" btn-sub":"");a.textContent="Szczegóły";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
   ph.classList.add("click");ph.onclick=()=>openEvent(k,vid);
   body.append(lk);
