@@ -48,9 +48,37 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
 2. Złóż stronę: `python3 narzedzia/kompas/raport_html.py raport.json raport.html`.
 3. Opublikuj `raport.html` jako artefakt (narzędzie artefaktów, publish_files, tytuł „Przystanek Duży Pokój – raport strony RRRR-MM-DD”).
 
-## Gdzie zapisać
-- Link do artefaktu i treść wniosków (skrót + zalecenia) jako dokument w projekcie claude.ai: `claude/raporty-ux/RRRR-MM-DD.md`.
-- Na końcu krótkie podsumowanie (2–3 zdania) z linkiem do raportu w odpowiedzi lub powiadomieniu.
+## Gdzie zapisać i co wysłać (ta sama czysta forma wszędzie)
+Jakub dostaje wszystko w tej samej formie co raport: prosty język, bez nazw tabel, funkcji i kodu. Raport zawsze jako strona HTML z szablonu – nigdy jako markdown czy tabela w wiadomości.
+
+1. **Notatka w projekcie claude.ai** `claude/raporty-ux/RRRR-MM-DD.md`:
+   ```
+   # Raport strony – D miesiąca RRRR
+   **[Otwórz raport](link do artefaktu)**
+   ## <tytuł raportu – wniosek jednym zdaniem>
+   <podtytuł, 2 zdania>
+   ## Najważniejsze liczby
+   - 4–5 punktów: **liczba** + krótki opis (jak kafelki)
+   ## W skrócie
+   3–4 krótkie akapity (jak „Najważniejsze w skrócie”)
+   ## Co zrobić
+   1. **tytuł** – dlaczego (z liczbą) · co da
+   ---
+   ### Notatki techniczne
+   zakres danych, braki, rzeczy do sprawdzenia – tylko tu nazwy techniczne
+   ```
+2. **Wiadomość do Jakuba** (na końcu, krótko):
+   ```
+   **<tytuł raportu>**
+
+   - 3 punkty, każdy jedno zdanie z liczbą (zmiana tygodnia, telefon vs komputer, rezerwacje / „Skąd o nas wiesz?”)
+
+   **Najpierw:** jedna rzecz do poprawy, jedno zdanie.
+
+   [Otwórz raport](link)
+   ```
+   Bez tabel, bez opisu, co było robione.
+3. Przed publikacją sprawdź każdą liczbę w JSON-ie z wynikami zapytań.
 
 ## U klienta
 Ten sam szablon działa dla każdej strony: w JSON zmień `marka` (nazwa i kolory klienta), a teksty pisz o jego celu (np. zapytanie ofertowe zamiast rezerwacji). Raport można wydrukować do PDF z przeglądarki.

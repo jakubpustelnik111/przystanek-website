@@ -1,8 +1,9 @@
 // Edge Function "clarity-pobierz" (Supabase, verify_jwt = false).
 // Pobiera dane z Microsoft Clarity (Data Export API) raz na dobę i zapisuje do clarity_dzien.
 // Limit Clarity: 10 zapytań na projekt dziennie, dane z ostatnich 24 h.
-// Funkcja nie zwraca danych, a drugie wywołanie w ciągu 20 h nic nie pobiera,
-// więc publiczny adres nie pozwala ani czytać danych, ani zużyć limitu.
+// Funkcja nie zwraca danych i pobiera najwyżej raz w „oknie” zaczynającym się codziennie o 4:00 UTC
+// (tuż przed porannym pobraniem o 4:07), więc publiczny adres nie pozwala ani czytać danych, ani zużyć limitu,
+// a ręczne pobranie wieczorem nie blokuje porannego.
 // Sekret: CLARITY_TOKEN. U klienta zmień SITE.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -15,9 +16,11 @@ Deno.serve(async () => {
   if (!token) return odp(500, { blad: "brak sekretu CLARITY_TOKEN" });
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
+  const okno = new Date(); okno.setUTCHours(4, 0, 0, 0);
+  if (okno.getTime() > Date.now()) okno.setUTCDate(okno.getUTCDate() - 1);
   const { data: ostatnie } = await db.from("clarity_dzien").select("pobrano")
-    .eq("site", SITE).gt("pobrano", new Date(Date.now() - 20 * 3600e3).toISOString()).limit(1);
-  if (ostatnie && ostatnie.length) return odp(200, { pominieto: "dane z ostatnich 20 h już są" });
+    .eq("site", SITE).gte("pobrano", okno.toISOString()).limit(1);
+  if (ostatnie && ostatnie.length) return odp(200, { pominieto: "w tym oknie (od 4:00 UTC) dane już pobrano" });
 
   // Dzień, którego dotyczą dane: data w Warszawie 12 h temu (przy pobraniu o 5:00 = wczoraj).
   const dzien = new Date(Date.now() - 12 * 3600e3).toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
