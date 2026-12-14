@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podgląd na telefonie – Przystanek Duży Pokój</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#14213d;color:#fff;font:500 14px/1.4 Montserrat,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 12px 28px}
+h1{font:800 18px/1.2 Arial,sans-serif;margin:0;letter-spacing:.02em}
+.bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bar button{font:700 13px Arial,sans-serif;border:1px solid #fff;background:transparent;color:#fff;padding:8px 12px;cursor:pointer}
+.bar button.on{background:#fff;color:#14213d}
+.phone{width:414px;height:860px;max-height:calc(100vh - 150px);min-height:560px;border:12px solid #0b0b0b;border-radius:44px;background:#0b0b0b;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;position:relative}
+.phone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#0b0b0b;border-radius:14px;z-index:2}
+iframe{width:390px;height:100%;border:0;border-radius:32px;background:#fff;display:block}
+.note{opacity:.75;font-size:12.5px;text-align:center;max-width:420px}
+.note a{color:#fff}
+@media(max-width:600px){.phone{border:0;border-radius:0;width:100%;height:auto;min-height:0;max-height:none;box-shadow:none;flex:1}.phone::before{display:none}iframe{width:100%;height:80vh;border-radius:0}}
+</style>
+</head>
+<body>
+<h1>Przystanek Duży Pokój · podgląd na telefonie</h1>
+<div class="bar" id="bar">
+ <button data-u="/" class="on">Start</button>
+ <button data-u="/rezerwacje/">Rezerwacje</button>
+ <button data-u="/r4b4n/">r4b4n</button>
+ <button data-u="/lista/">Lista</button>
+</div>
+<div class="phone"><iframe id="f" src="/" title="Strona na telefonie (szerokość 390 px)"></iframe></div>
+<p class="note">Szerokość 390 px, jak iPhone 13–15. W ramce działa wszystko tak jak na telefonie – można przewijać i klikać. <a href="/" target="_blank" rel="noopener">Otwórz zwykłą stronę</a></p>
+<script>
+document.getElementById("bar").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});document.getElementById("f").src=b.dataset.u});
+</script>
+</body>
+</html>

@@ -204,6 +204,7 @@ function chip(t){var s=document.createElement("span");s.className="chip";s.textC
 function stan(s){var b=$("box");b.className="sec"+(s?" st-"+s:"");document.body.dataset.st=s||"form"}
 function track(){try{if(localStorage.getItem("pdp_adm_rt")||sessionStorage.getItem("pdp_adm")||sessionStorage.getItem("pdp_seen_lista"))return;sessionStorage.setItem("pdp_seen_lista","1")}catch(e){}
  if(/^(localhost|127\.)/.test(location.hostname))return;
+ try{if(window.top!==window.self)return}catch(e){return}
  fetch(SB+"/rest/v1/rpc/track_visit",{method:"POST",headers:H,body:JSON.stringify({p_view:"lista"}),keepalive:true}).catch(function(){})}
 function rpc(n,b){return fetch(SB+"/rest/v1/rpc/"+n,{method:"POST",headers:H,body:JSON.stringify(b)})}
 

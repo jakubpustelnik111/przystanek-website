@@ -631,6 +631,7 @@ function trackView(v){
  try{if(localStorage.getItem("pdp_adm_rt")||sessionStorage.getItem("pdp_adm"))return;
   const key="pdp_seen_"+v;if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}
  if(/^(localhost|127\.)/.test(location.hostname))return;
+ try{if(window.top!==window.self)return}catch(e){return} // podgląd w ramce (/podglad-telefon/) nie liczy się do statystyk
  fetch(SUPABASE_URL+"/rest/v1/rpc/track_visit",{method:"POST",headers:HDR,body:JSON.stringify({p_view:v}),keepalive:true}).catch(()=>{})}
 const VIEW_PL={start:"Start",rezerwacje:"Rezerwacje",r4b4n:"r4b4n",prywatnosc:"Prywatność",lista:"Lista",inne:"inne"};
 async function loadStats(){const box=document.getElementById("abar-stats");if(!box)return;

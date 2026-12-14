@@ -170,6 +170,7 @@
   K.start = function (cfg) {
     if (C) return;
     if (cfg.pomin && cfg.pomin()) return;
+    try { if (window.top !== window.self) return; } catch (e) { return; } // podgląd w ramce nie trafia do analityki
     C = Object.assign({ sekcje: "section, .band, body > footer", cele: {}, formularze: [] }, cfg);
     try { sid = sessionStorage.getItem("kompas_sid") || ""; if (!sid) { sid = Math.random().toString(36).slice(2) + now().toString(36); sessionStorage.setItem("kompas_sid", sid); } }
     catch (e) { sid = Math.random().toString(36).slice(2) + now().toString(36); }
