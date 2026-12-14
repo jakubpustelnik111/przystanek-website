@@ -476,10 +476,13 @@ function drawV(){
   if(r.description){const t=document.createElement("p");t.className="vdesc";t.textContent=r.description;body.append(t)}
   if(r._r4){const t=document.createElement("p");t.className="vtag";t.textContent="r4b4n";body.insertBefore(t,body.firstChild)}
   const lk=document.createElement("p");lk.className="vlinks";
-  const a=document.createElement("button");a.type="button";a.className="btn";a.textContent="Szczegóły ↗";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
+  const LS=r._r4&&typeof listaOtwarta==="function"?listaOtwarta(k):null;
+  if(LS){const q=document.createElement("a");q.className="btn vlista";q.href="/lista/?d="+k;
+   q.innerHTML='<span>Zapisz się na listę</span><small></small>';q.querySelector("small").textContent=LS.price_list+" zł zamiast "+LS.price_door+" →";lk.append(q)}
+  const a=document.createElement("button");a.type="button";a.className="btn"+(LS?" btn-sub":"");a.textContent="Szczegóły ↗";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
   ph.classList.add("click");ph.onclick=()=>openEvent(k,vid);
   body.append(lk);
-  if(r.fb_url){const f=document.createElement("a");f.className="btn";f.href=r.fb_url;f.target="_blank";f.rel="noopener";f.textContent="Facebook ↗";lk.append(f)}
+  if(r.fb_url){const f=document.createElement("a");f.className="btn"+(LS?" btn-sub":"");f.href=r.fb_url;f.target="_blank";f.rel="noopener";f.textContent="Facebook ↗";lk.append(f)}
   if(isAdm&&!r._r4){const act=document.createElement("p");act.className="vadm";
    const e=document.createElement("button");e.className="btn";e.textContent="Edytuj";e.onclick=()=>editVenue(r);
    const x=document.createElement("button");x.className="btn";x.textContent="Usuń";x.onclick=()=>delVenue(r);act.append(e,x);
@@ -654,12 +657,12 @@ function listaOtwarta(k){const L=LISTY[k];return L&&L.active&&new Date(L.closes_
 async function loadListy(){
  try{const x=await fetch(SUPABASE_URL+"/rest/v1/guest_list_events?select=*&order=event_date.asc",{headers:HDR});
   if(x.ok){LISTY={};(await x.json()).forEach(r=>{LISTY[r.event_date]=r})}}catch(e){}
- drawListaLink();try{drawLista()}catch(e){}}
+ drawListaLink();try{drawV()}catch(e){try{drawLista()}catch(e2){}}}
 function drawListaLink(){const a=$("r4lista");if(!a)return;
  const k=Object.keys(LISTY).sort().find(d=>listaOtwarta(d));if(!k){a.hidden=true;return}
  const L=LISTY[k],t=(typeof EV!=="undefined"&&EV[k])||"najbliższą imprezę";
- $("r4lista-k").textContent="Lista na "+t+" · "+(+k.slice(8,10))+"."+k.slice(5,7);
- $("r4lista-b").textContent="Z listą wbijasz za "+L.price_list+" zł zamiast "+L.price_door;
+ $("r4lista-b").textContent=L.price_list+" zł";
+ a.setAttribute("aria-label","Zapisz się na listę na "+t+" – wejście "+L.price_list+" zł zamiast "+L.price_door);
  a.href="/lista/?d="+k;a.hidden=false}
 function lNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l")}
 async function lCall(path,method,body){
