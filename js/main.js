@@ -136,6 +136,15 @@ document.getElementById("evm-share").onclick=async()=>{if(!evmCur)return;const b
 function openFromHash(){const m=location.hash.match(/^#wydarzenie\/(\d{4}-\d{2}-\d{2})(?:\/(\d+))?$/);if(m&&eventByDate(m[1],m[2]))openEvent(m[1],m[2])}
 addEventListener("hashchange",openFromHash);
 // Pasek "jak w wiadomościach" pod nagłówkiem r4b4n: najbliższe wydarzenie z kalendarza r4b4n
+// Pasek najbliższej imprezy: buduje się dopiero przy widocznej zakładce (wcześniej szerokość 0 = za dużo powtórzeń i za szybki ruch)
+const TK_PX_S=38; // prędkość przewijania w px na sekundę
+function tkBuild(){const t=$("r4tick-t");if(!t||!t._items)return;const win=t.parentElement.clientWidth;if(!win)return;
+ t.textContent="";const g=document.createElement("span");g.className="tk-g";t.append(g);
+ const add=()=>t._items.forEach(s=>{const x=document.createElement("span");x.className="tk-i";x.textContent=s;g.append(x)});
+ add();let rep=0;while(g.scrollWidth<win+40&&rep++<8)add();
+ const g2=g.cloneNode(true);g2.setAttribute("aria-hidden","true");t.append(g2);
+ t.style.animation="none";void t.offsetWidth;t.style.animation="";
+ t.style.setProperty("--tk-dur",Math.max(10,Math.round(g.scrollWidth/TK_PX_S))+"s")}
 function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
  const n=new Date(),today=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
  const ks=Object.keys(EV).filter(k=>k>=today).sort();if(!ks.length){a.hidden=true;return}
@@ -147,13 +156,8 @@ function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
   // same ksywy: bez "Stage 1:", "line-up:", rozdzielone przecinkami, ukośnikami, "|" lub nowymi liniami
   String(r.lineup||"").replace(/\b(stage|scena)\s*\d+\s*:/gi,",").replace(/line-?up\s*:/gi,",")
    .split(/[,|\/\n;]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>items.push(s))}
- a.hidden=false;t.textContent="";
- const g=document.createElement("span");g.className="tk-g";t.append(g);
- const add=()=>items.forEach(s=>{const x=document.createElement("span");x.className="tk-i";x.textContent=s;g.append(x)});
- add();const win=t.parentElement.clientWidth||window.innerWidth;let rep=0;
- while(g.scrollWidth<win+40&&rep++<10){const sep=document.createElement("span");sep.className="tk-i tk-rep";sep.setAttribute("aria-hidden","true");g.append(sep);add()}
- const g2=g.cloneNode(true);g2.setAttribute("aria-hidden","true");t.append(g2);
- t.style.setProperty("--tk-dur",Math.max(12,Math.round(g.scrollWidth/70))+"s");
+ a.hidden=false;t._items=items;tkBuild();try{document.fonts.ready.then(tkBuild)}catch(e){}
+ if(!t._ro&&"ResizeObserver" in window){let lw=0;t._ro=new ResizeObserver(()=>{const w=t.parentElement.clientWidth;if(w&&Math.abs(w-lw)>2){lw=w;tkBuild()}});t._ro.observe(t.parentElement)}
  a.onclick=ev=>{ev.preventDefault();try{openEvent(k)}catch(e){}}}
 async function loadEvents(keep){
  if(DB_ON){try{const x=await fetch(SUPABASE_URL+"/rest/v1/r4b4n_events?select=*&order=event_date.asc",{headers:HDR});

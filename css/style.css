@@ -777,3 +777,16 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 }
 
 .vlinks .vlista{flex-direction:row;justify-content:center;align-items:center;text-align:center;padding:12px}
+
+/* Okno wydarzenia: równa siatka przycisków, „Zapisz się na listę” na całą szerokość, wyśrodkowany, Montserrat (15.12.2026) */
+.evm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.evm-links .btn{display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;margin:0;padding:11px 10px;min-height:44px;line-height:1.2}
+.evm-links .btn[hidden]{display:none!important}
+.evm-links .btn .ico{margin-left:0}
+.evm-links .evm-lista{grid-column:1/-1;justify-content:center;text-align:center;font:600 16px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.01em;padding:15px 16px;min-height:52px}
+@media(max-width:380px){.evm-links{grid-template-columns:1fr}}
+
+/* Jasny motyw: tło o ton ciemniejsze i chłodniejsze, karty bielsze – sekcje się nie zlewają (15.12.2026) */
+:root{--bg:#dadde6;--card:rgba(255,255,255,.72)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13214a;--card:rgba(255,255,255,.04)}}
+:root[data-theme="dark"]{--bg:#13214a;--card:rgba(255,255,255,.04)}
