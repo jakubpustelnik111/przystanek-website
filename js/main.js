@@ -12,6 +12,7 @@ function show(){let h=viewFromPath();const hs=location.hash.slice(1);
  else if(hs&&curView&&h===curView)return; // #wydarzenie/… albo kotwica w obrębie strony: zostajemy w zakładce
  const changed=h!==curView;curView=h;if(changed)setTimeout(()=>trackView(h),0);
  V.forEach(v=>{document.getElementById("v-"+v).classList.toggle("on",v===h)});
+ if(h==="r4b4n")setTimeout(()=>{try{tkBuild(true)}catch(e){}},0); // pasek imprezy liczony po pokazaniu zakładki
  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===h));document.body.classList.toggle("g",h==="r4b4n");document.title=TITLE[h];
  if(changed){const el=hs&&!V.includes(hs)&&hs!=="admin"&&document.getElementById(hs);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),60);else window.scrollTo(0,0)}}
 // przejścia między zakładkami bez przeładowania strony
@@ -138,7 +139,8 @@ addEventListener("hashchange",openFromHash);
 // Pasek "jak w wiadomościach" pod nagłówkiem r4b4n: najbliższe wydarzenie z kalendarza r4b4n
 // Pasek najbliższej imprezy: buduje się dopiero przy widocznej zakładce (wcześniej szerokość 0 = za dużo powtórzeń i za szybki ruch)
 const TK_PX_S=38; // prędkość przewijania w px na sekundę
-function tkBuild(){const t=$("r4tick-t");if(!t||!t._items)return;const win=t.parentElement.clientWidth;if(!win)return;
+function tkBuild(soft){const t=$("r4tick-t");if(!t||!t._items)return;const win=t.parentElement.clientWidth;if(!win)return;
+ if(soft===true&&t._w===win&&t.children.length)return;t._w=win;
  t.textContent="";const g=document.createElement("span");g.className="tk-g";t.append(g);
  const add=()=>t._items.forEach(s=>{const x=document.createElement("span");x.className="tk-i";x.textContent=s;g.append(x)});
  add();let rep=0;while(g.scrollWidth<win+40&&rep++<8)add();
@@ -156,8 +158,8 @@ function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
   // same ksywy: bez "Stage 1:", "line-up:", rozdzielone przecinkami, ukośnikami, "|" lub nowymi liniami
   String(r.lineup||"").replace(/\b(stage|scena)\s*\d+\s*:/gi,",").replace(/line-?up\s*:/gi,",")
    .split(/[,|\/\n;]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>items.push(s))}
- a.hidden=false;t._items=items;tkBuild();try{document.fonts.ready.then(tkBuild)}catch(e){}
- if(!t._ro&&"ResizeObserver" in window){let lw=0;t._ro=new ResizeObserver(()=>{const w=t.parentElement.clientWidth;if(w&&Math.abs(w-lw)>2){lw=w;tkBuild()}});t._ro.observe(t.parentElement)}
+ a.hidden=false;t._items=items;tkBuild();try{document.fonts.ready.then(()=>tkBuild())}catch(e){}
+ if(!t._ro&&"ResizeObserver" in window){let lw=0;t._ro=new ResizeObserver(()=>{const w=t.parentElement.clientWidth;if(w&&Math.abs(w-lw)>2){lw=w;tkBuild(true)}});t._ro.observe(t.parentElement)}
  a.onclick=ev=>{ev.preventDefault();try{openEvent(k)}catch(e){}}}
 async function loadEvents(keep){
  if(DB_ON){try{const x=await fetch(SUPABASE_URL+"/rest/v1/r4b4n_events?select=*&order=event_date.asc",{headers:HDR});
