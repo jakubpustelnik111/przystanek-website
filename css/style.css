@@ -740,3 +740,9 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 .vlinks .btn-sub{opacity:.55;font-size:11px;padding:6px 10px;box-shadow:none}
 .vlinks .btn-sub:hover,.vlinks .btn-sub:focus-visible{opacity:1}
 .vlinks .btn.btn-sub{padding:6px 10px!important;min-height:0!important;font-size:11px!important;flex:0 0 auto!important;width:auto!important}
+
+/* CTA listy na pasku pod kalendarzem r4b4n (14.12.2026) */
+.einfo:has(.einfo-cta){display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding-right:8px}
+.einfo-cta{margin-left:auto;display:inline-block;padding:10px 16px;border:1px solid var(--line);background:linear-gradient(90deg,#1fa35c,#a6e34a);color:#0b1a10;text-decoration:none;font:800 13px/1.1 Unbounded,sans-serif;white-space:nowrap}
+.einfo-cta:hover{background:#a6e34a}
+@media(max-width:600px){.einfo-cta{margin-left:0;flex:1 1 100%;text-align:center;padding:12px}}

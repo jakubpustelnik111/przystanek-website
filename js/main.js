@@ -55,7 +55,9 @@ function drawE(){
   else{const c=document.createElement("div");c.textContent=d;c.className="plain";cal.appendChild(c)}}
  const info=document.getElementById("einfo");info.innerHTML="";
  if(picked&&EV[picked]){info.append(fmt(picked)+" · "+EV[picked]+" ");
-  const more=document.createElement("button");more.type="button";more.className="emore";more.textContent="Szczegóły ↗";more.onclick=()=>openEvent(picked);info.append(more)}
+  const more=document.createElement("button");more.type="button";more.className="emore";more.textContent="Szczegóły ↗";more.onclick=()=>openEvent(picked);info.append(more);
+  // CTA listy na pasku pod kalendarzem (gdy wybrane wydarzenie ma otwartą listę)
+  try{if(typeof listaOtwarta==="function"&&listaOtwarta(picked)){const q=document.createElement("a");q.className="einfo-cta";q.href="/lista/?d="+picked;q.textContent="Zapisz się na listę";info.append(q)}}catch(e){}}
  else info.textContent="Brak zaplanowanych wydarzeń.";
  const isAdm=isAdmin();
  document.getElementById("eadm").hidden=!isAdm;
@@ -657,7 +659,7 @@ function listaOtwarta(k){const L=LISTY[k];return L&&L.active&&new Date(L.closes_
 async function loadListy(){
  try{const x=await fetch(SUPABASE_URL+"/rest/v1/guest_list_events?select=*&order=event_date.asc",{headers:HDR});
   if(x.ok){LISTY={};(await x.json()).forEach(r=>{LISTY[r.event_date]=r})}}catch(e){}
- drawListaLink();try{drawV()}catch(e){try{drawLista()}catch(e2){}}}
+ drawListaLink();try{drawE()}catch(e){}try{drawV()}catch(e){try{drawLista()}catch(e2){}}}
 function drawListaLink(){const a=$("r4lista");if(!a)return;
  const k=Object.keys(LISTY).sort().find(d=>listaOtwarta(d));if(!k){a.hidden=true;return}
  const L=LISTY[k],t=(typeof EV!=="undefined"&&EV[k])||"najbliższą imprezę";
