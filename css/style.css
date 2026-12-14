@@ -719,3 +719,7 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 .ladm .l-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ladm .l-add input{flex:1 1 140px;width:auto;margin:0}
 .ladm .l-empty{padding:12px 0;font-size:13px;opacity:.8}
+
+/* ikony Instagram / SoundCloud / Facebook zamiast strzałek ↗ (14.12.2026) */
+.ico{display:inline-block;width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.2em;margin-left:.4em;flex:none}
+.ico-sc{width:1.55em;height:1.55em;vertical-align:-.42em;margin-left:.3em}

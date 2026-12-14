@@ -93,7 +93,7 @@ function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  if(!dl.children.length&&!r.description){ds.textContent="Szczegóły wkrótce.";ds.hidden=false}
  const post=document.getElementById("evm-post"),ig=document.getElementById("evm-ig");
  const link=r._src==="r4"?r.post_url:r.fb_url;
- if(link){post.href=link;post.textContent=r._src==="r4"?"Zobacz post na Instagramie ↗":"Wydarzenie na Facebooku ↗";post.hidden=false}else post.hidden=true;
+ if(link){post.href=link;post.innerHTML=r._src==="r4"?'Zobacz post na Instagramie <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>':'Wydarzenie na Facebooku <svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>';post.hidden=false}else post.hidden=true;
  ig.hidden=r._src!=="r4"||!!r.post_url;
  const fbb=document.getElementById("evm-fb");if(r._src==="r4"&&r.fb_url){fbb.href=r.fb_url;fbb.hidden=false}else fbb.hidden=true;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
  try{const lb=$("evm-lista"),L=r._src==="r4"?listaOtwarta(k):null;if(L){lb.href="/lista/?d="+k;lb.textContent="Wpisz się na listę – "+L.price_list+" zł zamiast "+L.price_door+" →";lb.hidden=false}else lb.hidden=true}catch(e){}
