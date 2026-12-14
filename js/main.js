@@ -58,7 +58,7 @@ function drawE(){
  if(picked&&EV[picked]){info.append(fmt(picked)+" · "+EV[picked]+" ");
   const more=document.createElement("button");more.type="button";more.className="emore";more.textContent="Szczegóły";more.onclick=()=>openEvent(picked);info.append(more);
   // CTA listy na pasku pod kalendarzem (gdy wybrane wydarzenie ma otwartą listę)
-  try{if(typeof listaOtwarta==="function"&&listaOtwarta(picked)){const q=document.createElement("a");q.className="einfo-cta";q.href="/lista/?d="+picked;q.textContent="Zapisz się na listę";info.append(q)}}catch(e){}}
+  try{if(typeof listaOtwarta==="function"&&listaOtwarta(picked)){const q=document.createElement("a");q.className="einfo-cta lista-fx";q.dataset.text="Zapisz się na listę";q.href="/lista/?d="+picked;q.textContent="Zapisz się na listę";info.append(q)}}catch(e){}}
  else info.textContent="Brak zaplanowanych wydarzeń.";
  const isAdm=isAdmin();
  document.getElementById("eadm").hidden=!isAdm;
@@ -485,7 +485,7 @@ function drawV(){
   if(r._r4){const t=document.createElement("p");t.className="vtag";t.textContent="r4b4n";body.insertBefore(t,body.firstChild)}
   const lk=document.createElement("p");lk.className="vlinks";
   const LS=r._r4&&typeof listaOtwarta==="function"?listaOtwarta(k):null;
-  if(LS){const q=document.createElement("a");q.className="btn vlista";q.href="/lista/?d="+k;
+  if(LS){const q=document.createElement("a");q.className="btn vlista lista-fx";q.dataset.text="Zapisz się na listę";q.href="/lista/?d="+k;
    q.textContent="Zapisz się na listę";lk.append(q)}
   const a=document.createElement("button");a.type="button";a.className="btn"+(LS?" btn-sub":"");a.textContent="Szczegóły";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
   ph.classList.add("click");ph.onclick=()=>openEvent(k,vid);
@@ -742,3 +742,12 @@ function lDrukuj(rows,L){const w=window.open("","_blank");if(!w){alert("Przeglą
  w.document.close()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&isAdmin()&&LROWS!==null){LROWS=null;drawLista()}});
 loadListy();
+
+// Iskry przy najechaniu na „Zapisz się na listę” (klasa .lista-fx) – wyłączone przy ograniczeniu animacji
+(function(){const KOL=["#a6e34a","#e8ff9a","#ff2bd6","#00e5ff","#de9100","#ffffff"];
+ const red=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(hover:hover)").matches}catch(e){return true}};
+ function iskry(b){if(red()||b._iskry)return;b._iskry=1;setTimeout(()=>{b._iskry=0},450);
+  for(let i=0;i<14;i++){const s=document.createElement("i");s.className="lista-spark";const a=Math.random()*Math.PI*2,d=45+Math.random()*75;
+   s.style.setProperty("--x",Math.round(Math.cos(a)*d*1.6)+"px");s.style.setProperty("--y",Math.round(Math.sin(a)*d)+"px");s.style.setProperty("--c",KOL[i%KOL.length]);
+   s.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";b.append(s);setTimeout(()=>s.remove(),900)}}
+ document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest(".lista-fx");if(b&&!b.contains(e.relatedTarget))iskry(b)})})();

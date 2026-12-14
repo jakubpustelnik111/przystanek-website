@@ -804,3 +804,21 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 @keyframes listaShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.evm-links .evm-lista,.vlinks .vlista,.einfo-cta{animation:none}}
 @media(max-width:600px){.evm-links .evm-lista{font-size:18px!important}.vlinks .vlista{font-size:12px!important}}
+
+/* „Zapisz się na listę” – szalona animacja po najechaniu: glitch RGB, drżenie, tęczowy przelot, iskry (15.12.2026) */
+.lista-fx{position:relative;isolation:isolate}
+.lista-fx::before,.lista-fx::after{content:attr(data-text);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;font:inherit;text-transform:inherit;letter-spacing:inherit;white-space:nowrap;z-index:1}
+.lista-fx::before{color:#ff2bd6;mix-blend-mode:multiply}
+.lista-fx::after{color:#00e5ff;mix-blend-mode:multiply}
+@media(hover:hover){
+ .lista-fx:hover{animation:listaShine .7s linear infinite,listaJolt .42s steps(2,end) infinite,listaHue 1.4s linear infinite!important;background-size:250% 100%!important}
+ .lista-fx:hover::before{opacity:.9;animation:listaGlitchA .38s steps(3,end) infinite}
+ .lista-fx:hover::after{opacity:.9;animation:listaGlitchB .46s steps(3,end) infinite}
+}
+.lista-fx .lista-spark{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;z-index:2;background:var(--c,#a6e34a);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:listaSpark .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes listaJolt{0%{transform:translate(-2px,-2px) rotate(-1.2deg) scale(1.03)}25%{transform:translate(1px,-3px) rotate(1deg) scale(1.05)}50%{transform:translate(-1px,-1px) rotate(-.6deg) scale(1.04)}75%{transform:translate(2px,-2px) rotate(1.4deg) scale(1.05)}100%{transform:translate(-2px,-2px) rotate(-1.2deg) scale(1.03)}}
+@keyframes listaHue{to{filter:hue-rotate(360deg) saturate(1.4)}}
+@keyframes listaGlitchA{0%{transform:translate(-3px,1px);clip-path:inset(0 0 60% 0)}33%{transform:translate(3px,-1px);clip-path:inset(40% 0 20% 0)}66%{transform:translate(-2px,2px);clip-path:inset(70% 0 0 0)}100%{transform:translate(2px,0);clip-path:inset(10% 0 50% 0)}}
+@keyframes listaGlitchB{0%{transform:translate(3px,-1px);clip-path:inset(55% 0 5% 0)}33%{transform:translate(-3px,1px);clip-path:inset(5% 0 65% 0)}66%{transform:translate(2px,-2px);clip-path:inset(30% 0 35% 0)}100%{transform:translate(-2px,1px);clip-path:inset(80% 0 0 0)}}
+@keyframes listaSpark{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.3) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lista-fx:hover,.lista-fx:hover::before,.lista-fx:hover::after{animation:none!important}.lista-fx .lista-spark{display:none}}
