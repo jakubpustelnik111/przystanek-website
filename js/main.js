@@ -55,7 +55,7 @@ function drawE(){
   else{const c=document.createElement("div");c.textContent=d;c.className="plain";cal.appendChild(c)}}
  const info=document.getElementById("einfo");info.innerHTML="";
  if(picked&&EV[picked]){info.append(fmt(picked)+" · "+EV[picked]+" ");
-  const more=document.createElement("button");more.type="button";more.className="emore";more.textContent="Szczegóły ↗";more.onclick=()=>openEvent(picked);info.append(more);
+  const more=document.createElement("button");more.type="button";more.className="emore";more.textContent="Szczegóły";more.onclick=()=>openEvent(picked);info.append(more);
   // CTA listy na pasku pod kalendarzem (gdy wybrane wydarzenie ma otwartą listę)
   try{if(typeof listaOtwarta==="function"&&listaOtwarta(picked)){const q=document.createElement("a");q.className="einfo-cta";q.href="/lista/?d="+picked;q.textContent="Zapisz się na listę";info.append(q)}}catch(e){}}
  else info.textContent="Brak zaplanowanych wydarzeń.";
@@ -98,8 +98,8 @@ function openEvent(k,id){const r=eventByDate(k,id);if(!r)return;evmCur=r;
  if(link){post.href=link;post.innerHTML=r._src==="r4"?'Zobacz post na Instagramie <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>':'Wydarzenie na Facebooku <svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>';post.hidden=false}else post.hidden=true;
  ig.hidden=r._src!=="r4"||!!r.post_url;
  const fbb=document.getElementById("evm-fb");if(r._src==="r4"&&r.fb_url){fbb.href=r.fb_url;fbb.hidden=false}else fbb.hidden=true;   // profil r4b4n tylko, gdy wydarzenie r4b4n nie ma posta
- try{const lb=$("evm-lista"),L=r._src==="r4"?listaOtwarta(k):null;if(L){lb.href="/lista/?d="+k;lb.textContent="Wpisz się na listę – "+L.price_list+" zł zamiast "+L.price_door+" →";lb.hidden=false}else lb.hidden=true}catch(e){}
- document.getElementById("evm-share").textContent="Udostępnij ↗";
+ try{const lb=$("evm-lista"),L=r._src==="r4"?listaOtwarta(k):null;if(L){lb.href="/lista/?d="+k;lb.textContent="Wpisz się na listę – "+L.price_list+" zł zamiast "+L.price_door+"";lb.hidden=false}else lb.hidden=true}catch(e){}
+ document.getElementById("evm-share").textContent="Udostępnij";
  const hk="#wydarzenie/"+evKey(k,r);if(location.hash!==hk)history.replaceState(null,"",hk);
  if(evm.hidden){evmBack=document.activeElement;evm.hidden=false;document.body.classList.add("modal-on");document.getElementById("evm-x").focus()}}
 function closeEvent(){evm.hidden=true;evmCur=null;document.body.classList.remove("modal-on");
@@ -301,7 +301,7 @@ async function blockDate(title,who){if(!sel)return;
 // (strona bez pól hasła nie wygląda dla filtrów operatorów jak strona wyłudzająca dane).
 function openAdminLogin(){const a=$("adm");
  if(!a.dataset.built){a.dataset.built="1";
-  a.innerHTML='<h3 style="font-size:14px;margin:18px 0 0">Panel administratora</h3><label for="adm-mail">E-mail administratora</label><input id="adm-mail" type="email" autocomplete="username"><label for="adm-pass">Hasło</label><input id="adm-pass" type="password" autocomplete="current-password"><label class="chk"><input type="checkbox" id="adm-remember" checked> Zapamiętaj ten komputer (nie zaznaczaj na cudzym urządzeniu)</label><p><button class="btn" id="adm-login">Zaloguj ↗</button></p><div class="msg" id="adm-msg"></div>';
+  a.innerHTML='<h3 style="font-size:14px;margin:18px 0 0">Panel administratora</h3><label for="adm-mail">E-mail administratora</label><input id="adm-mail" type="email" autocomplete="username"><label for="adm-pass">Hasło</label><input id="adm-pass" type="password" autocomplete="current-password"><label class="chk"><input type="checkbox" id="adm-remember" checked> Zapamiętaj ten komputer (nie zaznaczaj na cudzym urządzeniu)</label><p><button class="btn" id="adm-login">Zaloguj</button></p><div class="msg" id="adm-msg"></div>';
   $("adm-login").onclick=adminLogin}
  a.dataset.open="1";a.hidden=!!adminTok;if(!adminTok){a.scrollIntoView({block:"center"});$("adm-mail").focus()}}
 $("admout").onclick=e=>{e.preventDefault();try{localStorage.removeItem("pdp_adm_rt")}catch(x){}clearTimeout(rtTimer);logoutAdmin()};
@@ -376,10 +376,10 @@ loadBusy();
 let editId=null;
 const EF={date:"edate",title:"etitle",doors:"edoors",time_text:"etime",lineup:"elineup",entry:"eentry",description:"edesc",post_url:"epost",fb_url:"efb"};
 function resetEventForm(){editId=null;Object.values(EF).forEach(i=>document.getElementById(i).value="");document.getElementById("eposter").value="";
- document.getElementById("eadd").textContent="Dodaj ↗";document.getElementById("ecancel").hidden=true;document.getElementById("eform-h").textContent="Dodaj wydarzenie (panel administratora)"}
+ document.getElementById("eadd").textContent="Dodaj";document.getElementById("ecancel").hidden=true;document.getElementById("eform-h").textContent="Dodaj wydarzenie (panel administratora)"}
 document.getElementById("eedit").onclick=()=>{const r=EVD[picked];if(!r)return;editId=r.id;
  Object.entries(EF).forEach(([k,i])=>document.getElementById(i).value=(k==="date"?r.event_date:r[k])||"");
- document.getElementById("eadd").textContent="Zapisz zmiany ↗";document.getElementById("ecancel").hidden=false;
+ document.getElementById("eadd").textContent="Zapisz zmiany";document.getElementById("ecancel").hidden=false;
  document.getElementById("eform-h").textContent="Edytujesz: "+fmt(picked)+" · "+r.title;document.getElementById("etitle").focus()};
 document.getElementById("ecancel").onclick=()=>{resetEventForm();document.getElementById("emsg").textContent=""};
 // zmniejsza plakat do maks. 1400 px (JPEG), żeby szybko ładował się na telefonach
@@ -464,7 +464,7 @@ function drawV(){
  const mobV=!isAdm&&matchMedia("(max-width:600px)").matches;
  const shown=isAdm||vAll||mobV?pub:pub.slice(0,MAXV),more=pub.length-shown.length;
  if(!rows.length){const p=document.createElement("p");p.className="vempty";p.append("Brak zaplanowanych wydarzeń. Zajrzyj na ");
-  const a=document.createElement("a");a.href=FB_PAGE;a.target="_blank";a.rel="noopener";a.textContent="nasz Facebook ↗";p.append(a);box.append(p)}
+  const a=document.createElement("a");a.href=FB_PAGE;a.target="_blank";a.rel="noopener";a.textContent="nasz Facebook";p.append(a);box.append(p)}
  shown.forEach(r=>{const k=String(r.event_date).slice(0,10);
   const c=document.createElement("article");c.className="vcard"+(k<todayKey?" past":"")+(r._r4?" r4":"");
   const ph=document.createElement("div");ph.className="vposter";
@@ -480,11 +480,11 @@ function drawV(){
   const lk=document.createElement("p");lk.className="vlinks";
   const LS=r._r4&&typeof listaOtwarta==="function"?listaOtwarta(k):null;
   if(LS){const q=document.createElement("a");q.className="btn vlista";q.href="/lista/?d="+k;
-   q.innerHTML='<span>Zapisz się na listę</span><small></small>';q.querySelector("small").textContent=LS.price_list+" zł zamiast "+LS.price_door+" →";lk.append(q)}
-  const a=document.createElement("button");a.type="button";a.className="btn"+(LS?" btn-sub":"");a.textContent="Szczegóły ↗";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
+   q.innerHTML='<span>Zapisz się na listę</span><small></small>';q.querySelector("small").textContent=LS.price_list+" zł zamiast "+LS.price_door+"";lk.append(q)}
+  const a=document.createElement("button");a.type="button";a.className="btn"+(LS?" btn-sub":"");a.textContent="Szczegóły";const vid=r._r4?null:r.id;a.onclick=()=>openEvent(k,vid);lk.append(a);
   ph.classList.add("click");ph.onclick=()=>openEvent(k,vid);
   body.append(lk);
-  if(r.fb_url){const f=document.createElement("a");f.className="btn"+(LS?" btn-sub":"");f.href=r.fb_url;f.target="_blank";f.rel="noopener";f.textContent="Facebook ↗";lk.append(f)}
+  if(r.fb_url){const f=document.createElement("a");f.className="btn"+(LS?" btn-sub":"");f.href=r.fb_url;f.target="_blank";f.rel="noopener";f.textContent="Facebook";lk.append(f)}
   if(isAdm&&!r._r4){const act=document.createElement("p");act.className="vadm";
    const e=document.createElement("button");e.className="btn";e.textContent="Edytuj";e.onclick=()=>editVenue(r);
    const x=document.createElement("button");x.className="btn";x.textContent="Usuń";x.onclick=()=>delVenue(r);act.append(e,x);
@@ -492,7 +492,7 @@ function drawV(){
    body.append(act)}
   c.append(ph,body);box.append(c)});
  if(!isAdm&&(more>0||vAll&&pub.length>MAXV)){const p=document.createElement("p");p.className="vmore";
-  const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=vAll?"Pokaż mniej":"Pokaż wszystkie ("+pub.length+") ↓";
+  const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=vAll?"Pokaż mniej":"Pokaż wszystkie ("+pub.length+")";
   b.onclick=()=>{vAll=!vAll;drawV();if(!vAll)$("start-wydarzenia").scrollIntoView({behavior:"smooth",block:"start"})};p.append(b);box.append(p)}
  vKropki(mobV&&shown.length>1?shown.length:0);
  $("vadm").hidden=!isAdm;updAdminBar();try{drawLista()}catch(e){}}
@@ -518,9 +518,9 @@ async function loadVenue(){
  drawV();try{if(sel&&VEV[sel]){sel=null;showSel()}draw();list()}catch(e){}
  try{openFromHash()}catch(e){}}
 function resetVenueForm(){vEditId=null;Object.values(VF).forEach(i=>$(i).value="");$("vposter").value="";
- $("vadd").textContent="Dodaj wydarzenie ↗";$("vcancel").hidden=true;$("vform-h").textContent="Dodaj wydarzenie (panel administratora)"}
+ $("vadd").textContent="Dodaj wydarzenie";$("vcancel").hidden=true;$("vform-h").textContent="Dodaj wydarzenie (panel administratora)"}
 function editVenue(r){vEditId=r.id;Object.entries(VF).forEach(([k,i])=>$(i).value=(k==="date"?r.event_date:r[k])||"");
- $("vadd").textContent="Zapisz zmiany ↗";$("vcancel").hidden=false;$("vform-h").textContent="Edytujesz: "+fmt(String(r.event_date))+" · "+r.title;
+ $("vadd").textContent="Zapisz zmiany";$("vcancel").hidden=false;$("vform-h").textContent="Edytujesz: "+fmt(String(r.event_date))+" · "+r.title;
  $("vadm").scrollIntoView({behavior:"smooth",block:"center"});$("vtitle").focus()}
 $("vcancel").onclick=()=>{resetVenueForm();$("vmsg").textContent=""};
 // usuwa plakat wydarzenia sali (zostaje data i nazwa); plik z folderu posters jest kasowany, jeśli tam leży
@@ -703,7 +703,7 @@ function drawLista(){const box=$("ladm");if(!box)return;
   mkBtn("Odśwież",async()=>{LROWS=null;await loadLista();drawLista()}),
   mkBtn("Drukuj listę",()=>lDrukuj(rows,L)),
   mkBtn(L.active?"Wstrzymaj zapisy":"Wznów zapisy",async()=>{if(await lCall("guest_list_events?event_date=eq."+LDATE,"PATCH",{active:!L.active})){L.active=!L.active;drawListaLink();drawLista()}}));
- const a=document.createElement("a");a.href="/lista/?d="+LDATE;a.target="_blank";a.rel="noopener";a.textContent="Strona listy ↗";a.style.fontSize="12px";a.style.color="inherit";bar.append(a);
+ const a=document.createElement("a");a.href="/lista/?d="+LDATE;a.target="_blank";a.rel="noopener";a.textContent="Strona listy";a.style.fontSize="12px";a.style.color="inherit";bar.append(a);
  const list=document.createElement("div");list.className="l-list";
  if(!rows.length){const e=document.createElement("p");e.className="l-empty";e.textContent="Nikt jeszcze się nie wpisał.";list.append(e)}
  rows.forEach(r=>{const row=document.createElement("label");row.className="l-row"+(r.checked_in?" in":"");row.dataset.q=lNorm(r.first_name+" "+r.last_name+" "+r.last_name+" "+r.first_name);
