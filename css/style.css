@@ -830,3 +830,11 @@ footer.site-foot{display:block;padding:28px 22px 18px}
 .lista-fx.go.tap{animation:listaShine .5s linear infinite,listaPunch .38s cubic-bezier(.3,1.6,.5,1) 1,listaHue .9s linear infinite!important}
 @keyframes listaPunch{0%{transform:scale(1)}35%{transform:scale(.9) rotate(-2deg)}70%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.lista-fx.go,.lista-fx.go::before,.lista-fx.go::after{animation:none!important}}
+
+/* Podtytuł zakładki Rezerwacje: jedna linia z ceną + trzy kroki (15.12.2026) */
+.r-lead{font-size:17px;text-wrap:balance;max-width:760px}
+.r-lead .r-od{font-family:Unbounded,sans-serif;font-weight:800;color:var(--acc-t);white-space:nowrap}
+.r-steps{position:relative;list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.r-steps li{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;border:1px solid var(--line);background:var(--card);font:600 13.5px/1.25 Montserrat,sans-serif}
+.r-steps li span{flex:none;display:grid;place-items:center;width:24px;height:24px;background:linear-gradient(90deg,var(--pink),var(--acc));color:#111;font:800 12px Unbounded,sans-serif}
+@media(max-width:600px){.r-lead{font-size:15px}.r-steps{flex-direction:column;gap:6px}.r-steps li{font-size:13px}}
