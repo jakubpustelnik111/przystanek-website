@@ -745,9 +745,22 @@ loadListy();
 
 // Iskry przy najechaniu na „Zapisz się na listę” (klasa .lista-fx) – wyłączone przy ograniczeniu animacji
 (function(){const KOL=["#a6e34a","#e8ff9a","#ff2bd6","#00e5ff","#de9100","#ffffff"];
- const red=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(hover:hover)").matches}catch(e){return true}};
- function iskry(b){if(red()||b._iskry)return;b._iskry=1;setTimeout(()=>{b._iskry=0},450);
-  for(let i=0;i<14;i++){const s=document.createElement("i");s.className="lista-spark";const a=Math.random()*Math.PI*2,d=45+Math.random()*75;
+ const ruchOff=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return true}};
+ const dotyk=()=>{try{return !matchMedia("(hover:hover)").matches}catch(e){return false}};
+ const red=()=>ruchOff()||dotyk();
+ function iskry(b,sila){if(ruchOff()||b._iskry)return;b._iskry=1;setTimeout(()=>{b._iskry=0},450);
+  for(let i=0;i<(sila||14);i++){const s=document.createElement("i");s.className="lista-spark";const a=Math.random()*Math.PI*2,d=45+Math.random()*75;
    s.style.setProperty("--x",Math.round(Math.cos(a)*d*1.6)+"px");s.style.setProperty("--y",Math.round(Math.sin(a)*d)+"px");s.style.setProperty("--c",KOL[i%KOL.length]);
    s.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";b.append(s);setTimeout(()=>s.remove(),900)}}
- document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest(".lista-fx");if(b&&!b.contains(e.relatedTarget))iskry(b)})})();
+ document.addEventListener("mouseover",e=>{if(dotyk())return;const b=e.target.closest&&e.target.closest(".lista-fx");if(b&&!b.contains(e.relatedTarget))iskry(b)});
+ // Telefon: krótki „wybuch” animacji, gdy przycisk jest widoczny (pierwszy po chwili, potem co ~5 s), i mocniejszy przy dotknięciu
+ function wybuch(b,tap){if(ruchOff())return;b.classList.add("go");if(tap)b.classList.add("tap");iskry(b,tap?22:12);
+  clearTimeout(b._goT);b._goT=setTimeout(()=>b.classList.remove("go","tap"),tap?700:1100)}
+ function widoczny(b){if(!b.offsetParent&&getComputedStyle(b).position!=="fixed")return false;const r=b.getBoundingClientRect();
+  return r.width>0&&r.top<innerHeight-40&&r.bottom>40&&r.left>-5&&r.right<innerWidth+5}
+ let licz=0;setInterval(()=>{if(!dotyk()||document.hidden)return;licz++;
+  document.querySelectorAll(".lista-fx").forEach(b=>{if(!widoczny(b)){b._wid=0;return}b._wid=(b._wid||0)+1;
+   if(b._wid===1||b._wid%3===0)wybuch(b,false)})},1700);
+ document.addEventListener("click",e=>{if(!dotyk()||ruchOff())return;const b=e.target.closest&&e.target.closest("a.lista-fx");if(!b||e.metaKey||e.ctrlKey)return;
+  e.preventDefault();e.stopPropagation();wybuch(b,true);try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}
+  const u=b.href;setTimeout(()=>{location.href=u},380)},true)})();
