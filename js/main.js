@@ -193,13 +193,34 @@ function showSel(){
  $("chosen").textContent=sel?new Date(sel+"T12:00:00").toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel===todayKey?" (dziś)":""):"Wybierz dzień w kalendarzu";
  $("chg-date").textContent=sel?"Zmień datę":"Wybierz datę";try{rqSteps()}catch(e){}
  $("subj").textContent=sel?"Temat: Rezerwacja – "+fmtD(sel):"";try{drawAdmBlk()}catch(e){}}
-async function loadBusy(){
- try{const x=await fetch(SUPABASE_URL+"/rest/v1/rpc/busy_dates",{method:"POST",headers:HDR,body:"{}"});
-  if(!x.ok)throw new Error("HTTP "+x.status+" "+(await x.text()).slice(0,160));
-  busy=new Map((await x.json()).map(r=>[String(r.event_date).slice(0,10),r.public_desc||""]));
-  if(sel&&((busy.has(sel)&&!isAdmin())||EV[sel]||VEV[sel])){sel=null}}
- catch(e){console.error("busy_dates:",e);$("msg").textContent="Nie udało się pobrać zajętych terminów ("+e.message+"). Odśwież stronę."}
- await loadAdmin();showSel();draw();list()}
+// Zajęte terminy: kilka prób z przerwami i limitem czasu (telefony gubią zapytania np. po powrocie z innej aplikacji – Safari pisze wtedy „Load failed”),
+// ostatnia udana lista zapamiętana w przeglądarce, a błąd pokazujemy tylko, gdy nie mamy żadnych danych. Podwójnej rezerwacji i tak pilnuje baza.
+let busyOk=false,busyLoading=null;const BUSY_MSG="Nie udało się pobrać zajętych terminów";
+async function fetchBusy(){let last;
+ for(const wait of [0,800,2000,4500]){if(wait)await new Promise(r=>setTimeout(r,wait));
+  if(navigator.onLine===false&&wait<4500){last=new Error("brak internetu");continue}
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),9000);
+  try{const x=await fetch(SUPABASE_URL+"/rest/v1/rpc/busy_dates",{method:"POST",headers:HDR,body:"{}",signal:ac.signal,cache:"no-store"});
+   if(!x.ok)throw new Error("HTTP "+x.status+" "+(await x.text()).slice(0,160));return await x.json()}
+  catch(e){last=e.name==="AbortError"?new Error("przekroczony czas"):e;if(String(last.message).startsWith("HTTP 4"))break}
+  finally{clearTimeout(t)}}
+ throw last}
+function setBusy(rows){busy=new Map(rows.map(r=>[String(r.event_date).slice(0,10),r.public_desc||""]));
+ if(sel&&((busy.has(sel)&&!isAdmin())||EV[sel]||VEV[sel])){sel=null}}
+function busyErr(show){const m=$("msg");if(!m)return;
+ if(!show){if(m.dataset.busyErr){m.textContent="";delete m.dataset.busyErr}return}
+ m.dataset.busyErr="1";m.textContent=BUSY_MSG+" – sprawdź połączenie z internetem. ";
+ const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="Spróbuj ponownie";b.style.marginLeft="6px";
+ b.onclick=()=>{m.textContent="Pobieram terminy…";loadBusy()};m.append(b)}
+function loadBusy(){if(busyLoading)return busyLoading;busyLoading=(async()=>{
+ try{const rows=await fetchBusy();setBusy(rows);busyOk=true;busyErr(false);
+  try{localStorage.setItem("pdp_busy",JSON.stringify({t:Date.now(),rows}))}catch(e){}}
+ catch(e){console.warn("busy_dates:",e);
+  if(!busyOk){let c=null;try{c=JSON.parse(localStorage.getItem("pdp_busy")||"null")}catch(x){}
+   if(c&&Array.isArray(c.rows)&&Date.now()-c.t<3*864e5){setBusy(c.rows);busyErr(false)}else busyErr(true);
+   clearTimeout(window._busyRetry);window._busyRetry=setTimeout(()=>{if(!busyOk)loadBusy()},15000)}}
+ await loadAdmin();showSel();draw();list()})().finally(()=>{busyLoading=null});return busyLoading}
+window.addEventListener("online",()=>{if(!busyOk)loadBusy()});
 function draw(){const cal=$("cal");cal.innerHTML="";
  $("mon").textContent=MN[m]+" "+y;
  ["Pn","Wt","Śr","Cz","Pt","So","Nd"].forEach(d=>{const e=document.createElement("div");e.className="dn";e.textContent=d;cal.appendChild(e)});
