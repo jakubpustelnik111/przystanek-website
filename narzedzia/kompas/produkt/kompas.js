@@ -13,7 +13,8 @@
  *   data-sekcje     selektor bloków, których oglądanie liczymy (domyślnie section, [data-kompas-sekcja], footer)
  *   data-test       „tak” = działa także na localhost (do testów)
  *   data-endpoint, data-klucz – inna baza niż domyślna
- * Rozszerzona konfiguracja (przed skryptem): window.KOMPAS = { cele: {"selektor":"nazwa"}, formularze: [...] }
+ * Rozszerzona konfiguracja (przed skryptem): window.KOMPAS = { cele: {"selektor":"nazwa"}, formularze: [...],
+ *   martwe: "selektor elementów, w które klik bez reakcji liczymy jako martwy", hashPomin: /^#okno\// (kotwice, które nie są osobną stroną) }
  *
  * W kodzie strony:
  *   data-kompas-cel="nazwa"     klik w element liczy się jako cel (np. przycisk „Zadzwoń”)
@@ -37,12 +38,16 @@
   var skrypt = d.currentScript || d.querySelector("script[data-site][src*='kompas']");
   var atr = function (n) { return skrypt ? skrypt.getAttribute("data-" + n) : null; };
 
-  var K = { wersja: "2.0.0" };
+  var K = { wersja: "2.1.0" };
   var C = null, sid = "", q = [], timer = null, path = "", maxScroll = 0, sentScroll = {}, active = 0, lastAct = Date.now(), firstView = true, sluchacze = false;
   var now = function () { return Date.now(); };
   var device = function () { return w.innerWidth < 600 ? "mobile" : w.innerWidth < 1024 ? "tablet" : "desktop"; };
   var cut = function (s, n) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n); };
-  var curPath = function () { return location.pathname + (location.hash && location.hash.length < 40 && !/[=&]/.test(location.hash) ? location.hash : ""); };
+  var curPath = function () {
+    var h = location.hash, pom = C && C.hashPomin;
+    if (!h || h.length >= 40 || /[=&]/.test(h) || (pom && pom.test(h))) h = "";
+    return location.pathname + h;
+  };
   var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
              del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -159,7 +164,7 @@
     if (c) return push("goal", c.getAttribute("data-kompas-cel"), null, { el: opis(c) });
     for (var sel in C.cele) { var m = el.closest(sel); if (m) return push("goal", C.cele[sel], null, { el: opis(m) }); }
     var i = interaktywny(el);
-    if (!i) { if (el.closest("img,h1,h2,h3,b,strong,figure,svg,.price,[class*=price],[class*=cena]")) push("deadclick", opis(el)); return; }
+    if (!i) { if (el.closest("img,h1,h2,h3,b,strong,figure,svg,.price,[class*=price],[class*=cena]" + (C.martwe ? "," + C.martwe : ""))) push("deadclick", opis(el)); return; }
     var a = i.closest("a[href]");
     if (a) {
       var href = a.getAttribute("href") || "";
@@ -259,7 +264,9 @@
     if (ls.get("kompas_pomin") || wRamce()) return;
     C = {
       endpoint: cfg.endpoint || DOMYSLNE.endpoint, apiKey: cfg.apiKey || DOMYSLNE.apiKey, site: cfg.site,
-      sekcje: cfg.sekcje || "section, [data-kompas-sekcja], footer", cele: cfg.cele || {}, formularze: cfg.formularze || []
+      sekcje: cfg.sekcje || "section, [data-kompas-sekcja], footer", cele: cfg.cele || {}, formularze: cfg.formularze || [],
+      martwe: cfg.martwe || "",
+      hashPomin: cfg.hashPomin ? (cfg.hashPomin instanceof RegExp ? cfg.hashPomin : new RegExp(cfg.hashPomin)) : null
     };
     try { sid = sessionStorage.getItem("kompas_sid") || ""; if (!sid) { sid = Math.random().toString(36).slice(2) + now().toString(36); sessionStorage.setItem("kompas_sid", sid); } }
     catch (e) { sid = Math.random().toString(36).slice(2) + now().toString(36); }
@@ -313,7 +320,7 @@
     if (wlaczone || (lokalnie && !test)) return;
     wlaczone = true;
     K.start({ site: site, endpoint: atr("endpoint") || X.endpoint, apiKey: atr("klucz") || X.klucz, sekcje: atr("sekcje") || X.sekcje,
-              cele: X.cele, formularze: X.formularze, pomin: X.pomin });
+              cele: X.cele, formularze: X.formularze, pomin: X.pomin, martwe: X.martwe, hashPomin: X.hashPomin });
     if (CLARITY && /^[a-z0-9]{6,16}$/i.test(CLARITY) && !ls.get("kompas_pomin") && !wRamce()) {
       (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(w, d, "clarity", "script", CLARITY);
       w.clarity("consent");

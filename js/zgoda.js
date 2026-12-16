@@ -1,4 +1,4 @@
-// Zgoda na analitykę (Kompas + Microsoft Clarity). Bez zgody nic nie jest zbierane.
+// Zgoda na analitykę (Kompas 2 + Microsoft Clarity). Bez zgody nic nie jest zbierane.
 // Wybór zapisujemy w localStorage („pdp_zgoda”) na 12 miesięcy; zmienić go można linkiem „Ustawienia prywatności” w stopce.
 (function () {
   "use strict";
@@ -19,6 +19,8 @@
       ".wtile": "zdjecie_galeria"
     },
     formularze: [{ nazwa: "rezerwacja", kontener: ".rq", przycisk: "#send", komunikat: "#msg", sukces: /Dziękujemy/ }],
+    martwe: ".pr-hot, .facts div",          // ceny i fakty, w które ludzie klikają
+    hashPomin: /^#wydarzenie\//,             // okno wydarzenia to nie osobna strona
     pomin: function () { try { return !!(localStorage.getItem("pdp_adm_rt") || sessionStorage.getItem("pdp_adm")); } catch (e) { return false; } }
   };
   function wybor() { try { var z = JSON.parse(localStorage.getItem(KLUCZ) || "null"); return z && Date.now() - z.t < WAZNOSC ? z.v : null; } catch (e) { return null; } }
