@@ -81,4 +81,4 @@ Jakub dostaje wszystko w tej samej formie co raport: prosty język, bez nazw tab
 3. Przed publikacją sprawdź każdą liczbę w JSON-ie z wynikami zapytań.
 
 ## U klienta
-Ten sam szablon działa dla każdej strony: w JSON zmień `marka` (nazwa i kolory klienta), a teksty pisz o jego celu (np. zapytanie ofertowe zamiast rezerwacji). Raport można wydrukować do PDF z przeglądarki.
+Raport dla klienta: `narzedzia/kompas/produkt/raport-klienta.md` (ten sam szablon, marka i lejek z tabeli `kompas_strony`). Raport można wydrukować do PDF z przeglądarki.

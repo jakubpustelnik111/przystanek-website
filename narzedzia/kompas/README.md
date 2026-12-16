@@ -1,3 +1,5 @@
+> **Wersja 2 dla klientów (jedna linijka kodu, wielu klientów w jednej bazie): [`produkt/`](produkt/README.md).** Ten plik opisuje wersję 1 używaną na przystanekduzypokoj.pl.
+
 # Kompas – analiza zachowań użytkowników
 
 Mały skrypt (≈7 KB, bez zależności) i tabela w Supabase. Zbiera, **tylko po zgodzie odwiedzającego**, jak ludzie korzystają ze strony, a raport zamienia to na wnioski o treści, funkcjach i designie.
