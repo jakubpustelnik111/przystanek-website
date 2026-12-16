@@ -14,7 +14,7 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
      Opcje w formularzu: Google, Instagram, Facebook, TikTok, Od znajomych, Byłem/am tu na wydarzeniu, Inne (z dopiskiem „Inne: …”, maks. 60 znaków – w raporcie tylko ogólny sens dopisków, bez cytowania, jeśli mogą wskazać osobę).
      To samo od 13.12 do dziś (narastająco). Jeśli są odpowiedzi: słupki „Skąd klienci o nas wiedzą” i zdanie w „Najważniejsze w skrócie”; porównaj z wejściami z Google/Instagrama w Kompasie i Clarity. Przy kilku odpowiedziach pisz, że to pojedyncze głosy. Brak odpowiedzi też jest informacją (ile zgłoszeń pole pominęło).
    - liczba rezerwacji z formularza w tym czasie: `select count(*) from reservations where created_at > now() - interval '7 days' and email <> 'przystanekduzypokoj@gmail.com';` (tylko liczba, bez danych osób)
-2. Microsoft Clarity – dane pobierane automatycznie raz na dobę do tabeli `clarity_dzien` (funkcja `clarity-pobierz`, patrz `clarity/clarity.sql`):
+2. Microsoft Clarity – dane pobierane automatycznie raz na dobę do tabeli `clarity_dzien` (funkcja `clarity-pobierz`, kod w repozytorium github.com/jakubpustelnik111/KOMPAS, folder `clarity/`):
    - `select dzien, m->>'metricName' metryka, m->'information'->0 wartosc from clarity_dzien, jsonb_array_elements(dane) m where site='przystanek' and wymiar='ogolem' and dzien > current_date - 7 order by dzien;`
    - wymiary `URL`, `Device`, `Source` – ta sama odpowiedź z rozbiciem (np. które strony mają wściekłe kliknięcia);
    - liczy się `totalSessionCount` i `distinctUserCount`; `totalBotSessionCount` to roboty – pomijaj;
@@ -81,4 +81,4 @@ Jakub dostaje wszystko w tej samej formie co raport: prosty język, bez nazw tab
 3. Przed publikacją sprawdź każdą liczbę w JSON-ie z wynikami zapytań.
 
 ## U klienta
-Raport dla klienta: `narzedzia/kompas/produkt/raport-klienta.md` (ten sam szablon, marka i lejek z tabeli `kompas_strony`). Raport można wydrukować do PDF z przeglądarki.
+Raport dla klienta: `raport/raport-klienta.md` w repozytorium github.com/jakubpustelnik111/KOMPAS (ten sam szablon, marka i lejek z tabeli `kompas_strony`). Raport można wydrukować do PDF z przeglądarki.

@@ -1,4 +1,4 @@
-// Zgoda na analitykę (Kompas 2 + Microsoft Clarity). Bez zgody nic nie jest zbierane.
+// Zgoda na analitykę (Kompas 2.1 z github.com/jakubpustelnik111/KOMPAS, kopia w /js/kompas.min.js + Microsoft Clarity). Bez zgody nic nie jest zbierane.
 // Wybór zapisujemy w localStorage („pdp_zgoda”) na 12 miesięcy; zmienić go można linkiem „Ustawienia prywatności” w stopce.
 (function () {
   "use strict";
