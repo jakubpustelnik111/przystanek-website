@@ -52,13 +52,17 @@ Claude (co tydzień / na żądanie) ── kompas_raport() ──> raport HTML w
 
 ## Adres skryptu
 
-Wersjonowany przez jsDelivr z publicznego repozytorium:
+Wersja 2.0.0, przypięta do commita (adres się nie zmieni, jsDelivr serwuje go z publicznego repozytorium):
 ```
-https://cdn.jsdelivr.net/gh/jakubpustelnik111/przystanek-website@kompas-2.0.0/narzedzia/kompas/produkt/kompas.min.js
+https://cdn.jsdelivr.net/gh/jakubpustelnik111/przystanek-website@88210140ebc6a10f23b51b1dcb37c0444fcb2764/narzedzia/kompas/produkt/kompas.min.js
 ```
-- **Nowa wersja:** zmiana w `kompas.js`, potem `npx terser kompas.js -c -m -o kompas.min.js` i nowy tag git `kompas-2.x.y`. U klientów zmienia się tylko numer w adresie.
-- **Bez numeru wersji** (`@main`) skrypt aktualizuje się sam, ale z opóźnieniem pamięci podręcznej. Dlatego u klientów zalecany jest tag.
-- **Własna domena:** gdy Kompas dostanie własne repozytorium albo domenę, wystarczy przenieść folder `produkt/` i zmienić adres w `instalacja.md`.
+- **Nowa wersja:**
+  1. Zmiana w `kompas.js`, potem `npx terser kompas.js -c -m -o kompas.min.js`.
+  2. Commit i push.
+  3. U nowych klientów nowy identyfikator commita w adresie. Starzy klienci zostają na swojej wersji, dopóki im jej nie zmienisz.
+- **Czytelniejszy adres:** możesz w GitHubie dodać tag (Releases → Draft a new release → tag `kompas-2.0.0` na commicie `8821014`). Wtedy działa też `@kompas-2.0.0`. Z sesji Claude tagów nie da się wysłać.
+- **Bez numeru wersji** (`@main`) skrypt aktualizuje się sam, ale z opóźnieniem pamięci podręcznej. Nie używaj tego u klientów.
+- **Własna domena:** gdy Kompas dostanie własne repozytorium albo domenę, wystarczy przenieść folder `produkt/` i zmienić adres w `instalacja.md` i `nowy-klient.md`.
 
 ## Zgodność z wersją 1
 
