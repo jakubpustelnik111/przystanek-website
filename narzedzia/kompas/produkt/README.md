@@ -1,4 +1,4 @@
-# Kompas 2.0
+# Kompas 2.1
 
 Kompas pokazuje, jak ludzie korzystają ze strony, i zamienia to w czytelny raport dla właściciela firmy. Raport wychodzi co tydzień, ma wnioski prostym językiem i listę poprawek.
 
@@ -52,21 +52,28 @@ Claude (co tydzień / na żądanie) ── kompas_raport() ──> raport HTML w
 
 ## Adres skryptu
 
-Wersja 2.0.0, przypięta do commita (adres się nie zmieni, jsDelivr serwuje go z publicznego repozytorium):
+Wersja 2.1.0, przypięta do commita (adres się nie zmieni, jsDelivr serwuje go z publicznego repozytorium):
 ```
-https://cdn.jsdelivr.net/gh/jakubpustelnik111/przystanek-website@88210140ebc6a10f23b51b1dcb37c0444fcb2764/narzedzia/kompas/produkt/kompas.min.js
+https://cdn.jsdelivr.net/gh/jakubpustelnik111/przystanek-website@353cf526a54f8c68cdbcc9a0e985ac4d9ccf22e8/narzedzia/kompas/produkt/kompas.min.js
 ```
+- **Wersje:**
+  - 2.0.0 (`@88210140…`);
+  - 2.1.0 (`@353cf526…`) – dodaje opcje `martwe` i `hashPomin`.
 - **Nowa wersja:**
   1. Zmiana w `kompas.js`, potem `npx terser kompas.js -c -m -o kompas.min.js`.
   2. Commit i push.
   3. U nowych klientów nowy identyfikator commita w adresie. Starzy klienci zostają na swojej wersji, dopóki im jej nie zmienisz.
-- **Czytelniejszy adres:** możesz w GitHubie dodać tag (Releases → Draft a new release → tag `kompas-2.0.0` na commicie `8821014`). Wtedy działa też `@kompas-2.0.0`. Z sesji Claude tagów nie da się wysłać.
+- **Czytelniejszy adres:** możesz w GitHubie dodać tag (Releases → Draft a new release → tag `kompas-2.1.0` na commicie `353cf52`). Wtedy działa też `@kompas-2.1.0`. Z sesji Claude tagów nie da się wysłać.
 - **Bez numeru wersji** (`@main`) skrypt aktualizuje się sam, ale z opóźnieniem pamięci podręcznej. Nie używaj tego u klientów.
 - **Własna domena:** gdy Kompas dostanie własne repozytorium albo domenę, wystarczy przenieść folder `produkt/` i zmienić adres w `instalacja.md` i `nowy-klient.md`.
 
-## Zgodność z wersją 1
+## Przystanek Duży Pokój
 
-Przystanek Duży Pokój dalej używa wersji 1 (`narzedzia/kompas/kompas.js` + `js/zgoda.js`). Wersja 2 obsługuje to samo wywołanie `Kompas.start(konfiguracja)`, więc przejście jest możliwe w każdej chwili.
+Od 17.12 Przystanek działa na Kompasie 2.1, ładowanym z własnej domeny (`/narzedzia/kompas/produkt/kompas.min.js`), w trybie biblioteki:
+- bez `data-site`;
+- baner i zapamiętaną zgodę obsługuje dotychczasowy `js/zgoda.js`, który wywołuje `Kompas.start(konfiguracja)`.
+
+Test: `test/test_przystanek.py` (11/11). Stary `narzedzia/kompas/kompas.js` (wersja 1) zostaje w repozytorium, ale strona go już nie ładuje.
 
 ## Testy
 

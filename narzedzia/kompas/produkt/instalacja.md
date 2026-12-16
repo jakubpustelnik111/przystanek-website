@@ -5,7 +5,7 @@ Dla osoby, która wgrywa kod na stronę. Instalacja zajmuje około 10 minut. Klu
 ## 1. Wklej jedną linijkę przed `</body>`
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/jakubpustelnik111/przystanek-website@88210140ebc6a10f23b51b1dcb37c0444fcb2764/narzedzia/kompas/produkt/kompas.min.js"
+<script src="https://cdn.jsdelivr.net/gh/jakubpustelnik111/przystanek-website@353cf526a54f8c68cdbcc9a0e985ac4d9ccf22e8/narzedzia/kompas/produkt/kompas.min.js"
         data-site="KLUCZ-STRONY"
         data-polityka="/polityka-prywatnosci#analityka"
         defer></script>
