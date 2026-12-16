@@ -192,6 +192,7 @@ const $=id=>document.getElementById(id);
 function showSel(){
  $("chosen").textContent=sel?new Date(sel+"T12:00:00").toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel===todayKey?" (dziś)":""):"Wybierz dzień w kalendarzu";
  $("chg-date").textContent=sel?"Zmień datę":"Wybierz datę";try{rqSteps()}catch(e){}
+ if(!sel){const h=$("go-hint");if(h)h.hidden=true}
  $("subj").textContent=sel?"Temat: Rezerwacja – "+fmtD(sel):"";try{drawAdmBlk()}catch(e){}}
 // Zajęte terminy: kilka prób z przerwami i limitem czasu (telefony gubią zapytania np. po powrocie z innej aplikacji – Safari pisze wtedy „Load failed”),
 // ostatnia udana lista zapamiętana w przeglądarce, a błąd pokazujemy tylko, gdy nie mamy żadnych danych. Podwójnej rezerwacji i tak pilnuje baza.
@@ -267,7 +268,11 @@ async function editDesc(r){
 function goToForm(){if(!window.matchMedia("(max-width:760px)").matches)return;try{if(isAdmin())return}catch(e){}
  const f=$("form-req");if(!f)return;const box=f.closest(".band");
  f.scrollIntoView({behavior:"smooth",block:"start"});
- if(box){box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash")}}
+ if(box){box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash")}
+ // telefon: potwierdzenie wolnego terminu i wskazanie pierwszego pola (bez otwierania klawiatury)
+ let h=$("go-hint");if(!h){const d=document.querySelector(".rq-date");if(d){h=document.createElement("p");h.id="go-hint";h.className="go-hint";h.setAttribute("aria-live","polite");d.after(h)}}
+ if(h){h.textContent="Ten termin jest wolny. Wpisz teraz, jaka to impreza, i zostaw kontakt – odpowiadamy zwykle w ciągu 24 h.";h.hidden=false}
+ const t=$("f-title");if(t&&!t.value.trim()){t.classList.remove("nudge");setTimeout(()=>{t.classList.add("nudge");setTimeout(()=>t.classList.remove("nudge"),2400)},450)}}
 (function(){const c=$("chg-date");if(c)c.onclick=()=>{const k=$("cal");if(k)k.scrollIntoView({behavior:"smooth",block:"center"})}})();
 function mkBtn(txt,fn){const b=document.createElement("button");b.className="btn";b.textContent=txt;b.style.padding="6px 10px";b.onclick=fn;return b}
 function list(){const l=$("list");l.innerHTML="";
