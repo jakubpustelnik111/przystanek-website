@@ -502,6 +502,10 @@ function drawV(){
   const ph=document.createElement("div");ph.className="vposter";
   if(r.poster_url){const im=document.createElement("img");im.src=r.poster_url;im.alt="Plakat: "+r.title;im.loading="lazy";ph.append(im)}
   else{ph.classList.add("noimg");const s=document.createElement("span");s.textContent=+k.slice(8,10)+"."+k.slice(5,7);ph.append(s)}
+  // plakat klikany: krótkie powiększenie, potem to samo okno co „Szczegóły”
+  {const vid0=r._r4?null:r.id;ph.classList.add("klik");ph.setAttribute("role","button");ph.tabIndex=0;ph.setAttribute("aria-label","Szczegóły: "+r.title);
+   const go=()=>{ph.classList.add("zoom");setTimeout(()=>{ph.classList.remove("zoom");openEvent(k,vid0)},180)};
+   ph.onclick=go;ph.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
   const body=document.createElement("div");body.className="vbody";
   const dt=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
   const d=document.createElement("p");d.className="vdate";d.textContent=DNE[dt.getDay()]+", "+fmt(k)+(r.time_text?" · "+r.time_text:"");
@@ -790,3 +794,9 @@ loadListy();
  document.addEventListener("click",e=>{if(!dotyk()||ruchOff())return;const b=e.target.closest&&e.target.closest("a.lista-fx");if(!b||e.metaKey||e.ctrlKey)return;
   e.preventDefault();e.stopPropagation();wybuch(b,true);try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}
   const u=b.href;setTimeout(()=>{location.href=u},380)},true)})();
+
+// Linki do pytań w FAQ (#faq-…): pytanie otwiera się samo po przejściu
+function openFaqHash(){const h=location.hash;if(!/^#faq-/.test(h))return;const d=document.getElementById(h.slice(1));
+ if(d&&d.tagName==="DETAILS"){d.open=true;setTimeout(()=>d.scrollIntoView({block:"center",behavior:"smooth"}),60)}}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="#faq-"]');if(a)setTimeout(openFaqHash,120)});
+window.addEventListener("hashchange",openFaqHash);setTimeout(openFaqHash,300);
