@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lista na wejście – 2FACES vol. 2 · r4b4n · Przystanek Duży Pokój</title>
-<meta name="description" content="Wpisz się na listę i wbijaj na 2FACES vol. 2 za 20 zł zamiast 30. Sobota 19.12, Przystanek Duży Pokój, Rondo Kaponiera. Liczba miejsc ograniczona.">
+<meta name="description" content="Wpisz się na listę i wbijaj na 2FACES vol. 2 za 15 zł zamiast 30 (−50%). Sobota 19.12, Przystanek Duży Pokój, Rondo Kaponiera. Liczba miejsc ograniczona.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#16803f">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="Przystanek Duży Pokój">
-<meta property="og:title" content="Lista na 2FACES vol. 2 – wbijasz za 20 zł zamiast 30">
+<meta property="og:title" content="Lista na 2FACES vol. 2 – wbijasz za 15 zł zamiast 30 (−50%)">
 <meta property="og:description" content="Sobota 19.12 · Przystanek Duży Pokój, Rondo Kaponiera. Zapisy do 19.12, 15:00. Liczba miejsc ograniczona.">
 <meta property="og:image" content="https://przystanekduzypokoj.pl/img/og.jpg">
 <script>try{var t=localStorage.getItem("pdp_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -129,10 +129,10 @@ body[data-st=full] #limit,body[data-st=closed] #limit,body[data-st=none] #limit,
 
    <div class="sec">
     <div class="deal">
-     <div class="now"><span id="p-list">20</span><small> zł</small></div>
-     <div class="txt"><b id="hook">Z listą taniej o dychę.</b><span>Bez listy <s><span id="p-door">30</span> zł</s></span></div>
+     <div class="now"><span id="p-list">15</span><small> zł</small></div>
+     <div class="txt"><b id="hook">Z listą −50%. Połowa ceny.</b><span>Bez listy <s><span id="p-door">30</span> zł</s></span></div>
     </div>
-    <p class="punch">Wpisz się teraz, na bramce podaj imię i nazwisko. Dycha zostaje w kieszeni.</p>
+    <p class="punch" id="punch">Wpisz się teraz, na bramce podaj imię i nazwisko. Płacisz 15 zł zamiast 30.</p>
     <div class="limit" id="limit"><i></i><span><b>Liczba miejsc na liście jest ograniczona.</b> <span id="closes">Zapisy do soboty 19.12, godz. 15:00.</span></span></div>
     <div id="left-box" hidden><p class="left" id="left"></p><div class="slots" id="slots" aria-hidden="true"></div></div>
    </div>
@@ -145,7 +145,7 @@ body[data-st=full] #limit,body[data-st=closed] #limit,body[data-st=none] #limit,
      </div>
      <div class="hp" aria-hidden="true"><label>Zostaw to pole puste<input type="text" id="www" tabindex="-1" autocomplete="off"></label></div>
      <p class="msg" id="msg" aria-live="polite"></p>
-     <button class="btn" type="submit" id="send"><span>Wpisz mnie za <span id="p-btn">20</span> zł</span></button>
+     <button class="btn" type="submit" id="send"><span>Wpisz mnie za <span id="p-btn">15</span> zł</span></button>
      <ul class="rules">
       <li>Jedna osoba = jeden wpis. Każdy z ekipy wpisuje się sam.</li>
       <li>Lista nie jest biletem – płacisz na miejscu, gotówką albo kartą.</li>
@@ -156,7 +156,7 @@ body[data-st=full] #limit,body[data-st=closed] #limit,body[data-st=none] #limit,
 
     <div class="done" aria-live="polite">
      <div class="ticket">
-      <div class="l"><div class="kick">Jesteś na liście</div><div class="n" id="t-name"></div><div id="t-when"></div><span class="p" id="t-price">Wejście 20 zł</span></div>
+      <div class="l"><div class="kick">Jesteś na liście</div><div class="n" id="t-name"></div><div id="t-when"></div><span class="p" id="t-price">Wejście 15 zł</span></div>
       <div class="r" id="t-pos"></div>
      </div>
      <p class="hint">Zrób zrzut ekranu. Na bramce wystarczy podać imię i nazwisko. Do zobaczenia pod rondem.</p>
@@ -221,7 +221,7 @@ function pokazBilet(w){
  $("t-name").textContent=w.imie+" "+w.nazwisko;$("t-pos").textContent="#"+w.pozycja;
  var dz=new Date(EV+"T12:00:00");
  $("t-when").textContent=DNK[dz.getDay()]+" "+dm(EV)+(EVD&&EVD.doors?" · bramki "+EVD.doors:(EVD&&EVD.time_text?" · "+EVD.time_text.replace(/\s*-\s*/,"–"):""))+" · Przystanek Duży Pokój";
- $("t-price").textContent="Wejście "+(ST?ST.cena_lista:20)+" zł";stan("ok")}
+ $("t-price").textContent="Wejście "+(ST?ST.cena_lista:15)+" zł";stan("ok")}
 
 function wczytaj(){
  // które wydarzenie: ?d=RRRR-MM-DD albo najbliższe z aktywną listą
@@ -247,7 +247,7 @@ function wczytaj(){
    if(ST.face1||ST.face2){var f=$("faces");f.innerHTML="";[["1st face",ST.face1],["2nd face",ST.face2]].forEach(function(p){if(!p[1])return;
      var r=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.textContent=p[0];s.textContent=p[1];r.append(b,s);f.append(r)});f.hidden=false}
    else if(EVD&&EVD.lineup){$("lineup").textContent=EVD.lineup;$("lineup").hidden=false}
-   ["p-list","p-btn"].forEach(function(i){$(i).textContent=ST.cena_lista});var oszcz=ST.cena_bramka-ST.cena_lista;$("hook").textContent=oszcz===10?"Z listą taniej o dychę.":"Z listą taniej o "+oszcz+" zł.";$("p-door").textContent=ST.cena_bramka;
+   ["p-list","p-btn"].forEach(function(i){$(i).textContent=ST.cena_lista});var oszcz=ST.cena_bramka-ST.cena_lista;var proc=Math.round(oszcz/ST.cena_bramka*100);$("hook").textContent=proc===50?"Z listą −50%. Połowa ceny.":"Z listą taniej o "+oszcz+" zł (−"+proc+"%).";$("punch").textContent="Wpisz się teraz, na bramce podaj imię i nazwisko. Płacisz "+ST.cena_lista+" zł zamiast "+ST.cena_bramka+".";$("p-door").textContent=ST.cena_bramka;
    document.querySelectorAll(".pd").forEach(function(e){e.textContent=ST.cena_bramka});
    var zt=dataZamk(ST.closes_at);$("closes").textContent="Zapisy do "+zt+".";$("r-closes").textContent="Zapisy trwają do "+zt+" albo do wyczerpania miejsc.";$("c-when").textContent=zt;
    rysujLicznik();
