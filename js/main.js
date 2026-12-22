@@ -25,10 +25,14 @@ addEventListener("popstate",show);addEventListener("hashchange",show);show();
 function initGallery(root){
  const tr=root.querySelector(".track"),sl=[...tr.children],dots=root.querySelector(".dots");
  sl.forEach((s,i)=>{const d=document.createElement("i");d.onclick=()=>go(i);dots.appendChild(d)});
- const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
- function go(i){i=(i+sl.length)%sl.length;tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})}
- tr.addEventListener("scroll",()=>[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur())));
- root.querySelector(".arrow.l").onclick=()=>go(cur()-1);root.querySelector(".arrow.r").onclick=()=>go(cur()+1);
+ // indeks trzymany w zmiennej: szybkie klikanie strzałki w trakcie płynnego przewijania nie cofa już galerii (wściekłe kliknięcia w raporcie)
+ let idx=0,t0;const cur=()=>idx;
+ const mark=()=>[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx));
+ function go(i){idx=(i+sl.length)%sl.length;mark();tr.scrollTo({left:idx*tr.clientWidth,behavior:"smooth"})}
+ tr.addEventListener("scroll",()=>{clearTimeout(t0);t0=setTimeout(()=>{const n=Math.round(tr.scrollLeft/tr.clientWidth);if(n!==idx){idx=n;mark()}},140)},{passive:true});
+ root.querySelector(".arrow.l").onclick=()=>go(idx-1);root.querySelector(".arrow.r").onclick=()=>go(idx+1);
+ // dotknięcie zdjęcia przewija do następnego (ludzie klikali w zdjęcia)
+ sl.forEach(s=>{if(s.querySelector("img")){s.style.cursor="pointer";s.addEventListener("click",()=>go(idx+1))}});
  dots.children[0].classList.add("on");
 }
 document.querySelectorAll(".gal").forEach(initGallery);
@@ -159,7 +163,7 @@ function drawTicker(){const a=$("r4tick"),t=$("r4tick-t");if(!a||!t)return;
   String(r.lineup||"").replace(/\b(stage|scena)\s*\d+\s*:/gi,",").replace(/line-?up\s*:/gi,",")
    .split(/[,|\/\n;]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>items.push(s))}
  a.hidden=false;t._items=items;tkBuild();try{document.fonts.ready.then(()=>tkBuild())}catch(e){}
- if(!t._ro&&"ResizeObserver" in window){let lw=0;t._ro=new ResizeObserver(()=>{const w=t.parentElement.clientWidth;if(w&&Math.abs(w-lw)>2){lw=w;tkBuild(true)}});t._ro.observe(t.parentElement)}
+ if(!t._ro&&"ResizeObserver" in window){let lw=0;t._ro=new ResizeObserver(()=>requestAnimationFrame(()=>{const w=t.parentElement.clientWidth;if(w&&Math.abs(w-lw)>2){lw=w;tkBuild(true)}}));t._ro.observe(t.parentElement)}
  a.onclick=ev=>{ev.preventDefault();try{openEvent(k)}catch(e){}}}
 async function loadEvents(keep){
  if(DB_ON){try{const x=await fetch(SUPABASE_URL+"/rest/v1/r4b4n_events?select=*&order=event_date.asc",{headers:HDR});
@@ -800,3 +804,9 @@ function openFaqHash(){const h=location.hash;if(!/^#faq-/.test(h))return;const d
  if(d&&d.tagName==="DETAILS"){d.open=true;setTimeout(()=>d.scrollIntoView({block:"center",behavior:"smooth"}),60)}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="#faq-"]');if(a)setTimeout(openFaqHash,120)});
 window.addEventListener("hashchange",openFaqHash);setTimeout(openFaqHash,300);
+
+// Plakat w oknie wydarzenia: kliknięcie pokazuje go na cały ekran, kolejne zamyka
+(function(){const im=document.getElementById("evm-img");if(!im)return;im.style.cursor="zoom-in";
+ im.addEventListener("click",()=>{const z=document.createElement("div");z.className="pzoom";z.setAttribute("role","dialog");z.setAttribute("aria-label","Plakat");
+  const i2=new Image();i2.src=im.src;i2.alt=im.alt;z.append(i2);z.onclick=()=>z.remove();document.body.append(z);
+  const esc=e=>{if(e.key==="Escape"){z.remove();removeEventListener("keydown",esc,true);e.stopPropagation()}};addEventListener("keydown",esc,true)})})();
