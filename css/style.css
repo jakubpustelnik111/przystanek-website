@@ -868,3 +868,6 @@ footer.site-foot{display:block;padding:28px 22px 18px}
  #v-start>.wall{order:2}
  #v-start>#opinie{order:3}
 }
+
+/* 29.12: przyciski pod hasłem także na komputerze */
+@media(min-width:601px){.h-cta{display:flex;gap:10px;margin-top:16px;position:relative}.h-cta .btn{margin:0}}
