@@ -47,6 +47,7 @@ Używaj przy raporcie tygodniowym i na żądanie („przeanalizuj stronę”).
    - `zrodla` (skąd dane i ograniczenia), `stopka`.
 2. Złóż stronę: `python3 narzedzia/kompas/raport_html.py raport.json raport.html`.
 3. Opublikuj `raport.html` jako artefakt (narzędzie artefaktów, publish_files, tytuł „Przystanek Duży Pokój – raport strony RRRR-MM-DD”).
+4. **Zawsze zrób też PDF do pobrania**: `node narzedzia/kompas/raport_pdf.js raport.html "Przystanek Duzy Pokoj - raport strony RRRR-MM-DD.pdf"` (A4, rozwinięte „Skąd są te liczby”). Obejrzyj strony PDF-a (np. `pdftoppm -r 40 -png`) i wyślij plik Jakubowi przez SendUserFile razem z wiadomością.
 
 ## Gdzie zapisać i co wysłać (ta sama czysta forma wszędzie)
 Jakub dostaje wszystko w tej samej formie co raport: prosty język, bez nazw tabel, funkcji i kodu. Raport zawsze jako strona HTML z szablonu – nigdy jako markdown czy tabela w wiadomości.
@@ -77,6 +78,7 @@ Jakub dostaje wszystko w tej samej formie co raport: prosty język, bez nazw tab
 
    [Otwórz raport](link)
    ```
+   Do wiadomości zawsze dołącz PDF raportu (SendUserFile, display „attach”).
    Bez tabel, bez opisu, co było robione.
 3. Przed publikacją sprawdź każdą liczbę w JSON-ie z wynikami zapytań.
 
